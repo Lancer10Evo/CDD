@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="CCD | Система Классов">
+  
+  <div class="mb-10 border-b border-neutral-800 pb-6 relative">
+    <div class="flex items-center gap-3 mb-3 relative z-10">
+      <span class="bg-red-900/50 text-red-500 border border-red-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ПРОТОКОЛ УГРОЗ</span>
+      <span class="bg-neutral-800 text-neutral-400 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ДОКУМЕНТ ВВОДНОГО ИНСТРУКТАЖА #002</span>
+    </div>
+    <h1 class="text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10">Система Классификации Объектов</h1>
+    <p class="text-neutral-500 font-mono mt-2 text-sm max-w-3xl">В отличие от устаревших систем других организаций, стандарты CCD базируются на утилитарном принципе оценки угрозы: результате прямого физического контакта и поведении объекта в изоляции.</p>
+  </div>
+
+  <!-- Сетка карточек классов -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10 pb-12">
+    
+    <!-- 1. БЕЗОПАСНЫЙ -->
+    <div class="bg-neutral-900/40 border border-neutral-800 rounded p-6 relative overflow-hidden group hover:bg-neutral-900/80 transition-colors">
+      <div class="absolute left-0 top-0 w-1 h-full bg-neutral-500"></div>
+      <div class="flex justify-between items-start mb-4">
+        <h2 class="text-2xl font-mono font-bold text-neutral-300">БЕЗОПАСНЫЙ</h2>
+        <span class="text-[10px] font-mono text-neutral-600 border border-neutral-700 px-2 py-1 rounded">БАЗОВЫЙ</span>
+      </div>
+      <div class="space-y-3 font-mono text-sm">
+        <div class="bg-black/50 p-2 rounded border border-neutral-800">
+          <span class="text-neutral-500 block text-xs mb-1">ФИЗИЧЕСКИЙ КОНТАКТ:</span>
+          <span class="text-neutral-300">Контакт не наносит вреда субъекту.</span>
+        </div>
+        <div class="bg-black/50 p-2 rounded border border-neutral-800">
+          <span class="text-neutral-500 block text-xs mb-1">ПОВЕДЕНИЕ:</span>
+          <span class="text-neutral-300">Объект стабилен, угрозы не представляет.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. ГАЛИЛЕСУС -->
+    <div class="bg-neutral-900/40 border border-neutral-800 rounded p-6 relative overflow-hidden group hover:bg-neutral-900/80 transition-colors">
+      <div class="absolute left-0 top-0 w-1 h-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
+      <div class="flex justify-between items-start mb-4">
+        <h2 class="text-2xl font-mono font-bold text-blue-400">ГАЛИЛЕСУС</h2>
+        <span class="text-[10px] font-mono text-neutral-600 border border-neutral-700 px-2 py-1 rounded">СВЯЗУЮЩИЙ</span>
+      </div>
+      <div class="space-y-3 font-mono text-sm">
+        <div class="bg-blue-950/20 p-2 rounded border border-blue-900/30">
+          <span class="text-blue-500/70 block text-xs mb-1">ФИЗИЧЕСКИЙ КОНТАКТ:</span>
+          <span class="text-neutral-300">Контакт приводит к установлению связи (ментальной/информационной/иной).</span>
+        </div>
+        <div class="bg-blue-950/20 p-2 rounded border border-blue-900/30">
+          <span class="text-blue-500/70 block text-xs mb-1">ПОВЕДЕНИЕ:</span>
+          <span class="text-neutral-300">Объект готов к осознанному или неосознанному контакту.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. ТАУМПЕР -->
+    <div class="bg-neutral-900/40 border border-neutral-800 rounded p-6 relative overflow-hidden group hover:bg-neutral-900/80 transition-colors">
+      <div class="absolute left-0 top-0 w-1 h-full bg-yellow-600 shadow-[0_0_10px_rgba(202,138,4,0.5)]"></div>
+      <div class="flex justify-between items-start mb-4">
+        <h2 class="text-2xl font-mono font-bold text-yellow-500">ТАУМПЕР</h2>
+        <span class="text-[10px] font-mono text-neutral-600 border border-neutral-700 px-2 py-1 rounded">НЕПРЕДСКАЗУЕМЫЙ</span>
+      </div>
+      <div class="space-y-3 font-mono text-sm">
+        <div class="bg-yellow-950/20 p-2 rounded border border-yellow-900/30">
+          <span class="text-yellow-600/70 block text-xs mb-1">ФИЗИЧЕСКИЙ КОНТАКТ:</span>
+          <span class="text-neutral-300">Возможен, но крайне нежелателен.</span>
+        </div>
+        <div class="bg-yellow-950/20 p-2 rounded border border-yellow-900/30">
+          <span class="text-yellow-600/70 block text-xs mb-1">ПОВЕДЕНИЕ:</span>
+          <span class="text-neutral-300">Последствия контакта непредсказуемы или несут косвенный/отложенный вред.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. ПЕРСИЛО -->
+    <div class="bg-neutral-900/40 border border-neutral-800 rounded p-6 relative overflow-hidden group hover:bg-neutral-900/80 transition-colors">
+      <div class="absolute left-0 top-0 w-1 h-full bg-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.6)]"></div>
+      <div class="flex justify-between items-start mb-4">
+        <h2 class="text-2xl font-mono font-bold text-amber-500">ПЕРСИЛО</h2>
+        <span class="text-[10px] font-mono text-amber-500/50 border border-amber-900/50 px-2 py-1 rounded">ЛАТ. PERSILUS</span>
+      </div>
+      <div class="space-y-3 font-mono text-sm">
+        <div class="bg-amber-950/20 p-2 rounded border border-amber-900/30">
+          <span class="text-amber-500/70 block text-xs mb-1">ФИЗИЧЕСКИЙ КОНТАКТ:</span>
+          <span class="text-amber-200">Контакт неминуемо приводит к летальному исходу.</span>
+        </div>
+        <div class="bg-amber-950/20 p-2 rounded border border-amber-900/30">
+          <span class="text-amber-500/70 block text-xs mb-1">ПОВЕДЕНИЕ:</span>
+          <span class="text-neutral-300">Представляет пассивную или строго локализованную угрозу. Не пытается покинуть зону.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. НИМИСПЕР -->
+    <div class="bg-neutral-900/40 border border-neutral-800 rounded p-6 relative overflow-hidden group hover:bg-neutral-900/80 transition-colors">
+      <div class="absolute left-0 top-0 w-1 h-full bg-red-600 shadow-[0_0_15px_rgba(220,38,38,0.8)]"></div>
+      <div class="flex justify-between items-start mb-4">
+        <h2 class="text-2xl font-mono font-bold text-red-500">НИМИСПЕР</h2>
+        <span class="text-[10px] font-mono text-red-500/50 border border-red-900/50 px-2 py-1 rounded">АНГЛ. NIMIS PERILOUS</span>
+      </div>
+      <div class="space-y-3 font-mono text-sm">
+        <div class="bg-red-950/20 p-2 rounded border border-red-900/30">
+          <span class="text-red-500/70 block text-xs mb-1">ФИЗИЧЕСКИЙ КОНТАКТ:</span>
+          <span class="text-red-400 font-bold">Контакт приводит к летальному исходу.</span>
+        </div>
+        <div class="bg-red-950/20 p-2 rounded border border-red-900/30">
+          <span class="text-red-500/70 block text-xs mb-1">ПОВЕДЕНИЕ:</span>
+          <span class="text-neutral-300">Агрессивен. Объект активно ищет выход и перманентно пытается вырваться из условий содержания.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. ЭКВАС -->
+    <div class="bg-neutral-900/40 border border-neutral-800 rounded p-6 relative overflow-hidden group hover:bg-neutral-900/80 transition-colors">
+      <div class="absolute left-0 top-0 w-1 h-full bg-purple-600 shadow-[0_0_20px_rgba(147,51,234,0.9)]"></div>
+      <div class="flex justify-between items-start mb-4">
+        <h2 class="text-2xl font-mono font-bold text-purple-500 animate-pulse">ЭКВАС</h2>
+        <span class="text-[10px] font-mono text-purple-500/50 border border-purple-900/50 px-2 py-1 rounded bg-purple-950/30">КРИТИЧЕСКАЯ УГРОЗА</span>
+      </div>
+      <div class="space-y-3 font-mono text-sm">
+        <div class="bg-purple-950/20 p-2 rounded border border-purple-900/30">
+          <span class="text-purple-500/70 block text-xs mb-1">ФИЗИЧЕСКИЙ КОНТАКТ:</span>
+          <span class="text-purple-300 font-bold">Инициирует сценарий конца света (ЭС-сценарий).</span>
+        </div>
+        <div class="bg-purple-950/20 p-2 rounded border border-purple-900/30">
+          <span class="text-purple-500/70 block text-xs mb-1">ПОВЕДЕНИЕ:</span>
+          <span class="text-neutral-300">Представляет глобальную угрозу самому факту существования реальности или человечества.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</Layout>

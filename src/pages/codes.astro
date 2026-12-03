@@ -1,0 +1,206 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="База Данных | Коды Угроз">
+  
+  <div class="max-w-6xl mx-auto">
+    <!-- Заголовок документа -->
+    <div class="mb-10 border-b border-neutral-800 pb-6">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-red-500 bg-red-950/30 border border-red-900/50 px-2 py-0.5 text-xs font-mono rounded">SYS-006</span>
+        <span class="text-neutral-500 font-mono text-xs uppercase tracking-widest">Оперативная Сводка</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-mono font-bold text-neutral-100 uppercase tracking-tight mb-4">
+        Цветовая Классификация Угроз
+      </h1>
+      <p class="text-neutral-400 text-sm leading-relaxed max-w-3xl">
+        Данные коды транслируются по внутренней системе связи комплекса, чтобы оперативные группы МОД могли сформировать тактику еще на этапе спуска в комплекс.
+      </p>
+    </div>
+
+    <!-- Сетка кодов -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      
+      <!-- ЖЁЛТЫЙ -->
+      <div class="bg-neutral-900/30 border border-yellow-900/30 p-5 rounded relative">
+        <div class="absolute left-0 top-0 w-1 h-full bg-yellow-500 shadow-[0_0_10px_rgba(234,179,8,0.5)]"></div>
+        <h2 class="text-xl font-mono font-bold text-yellow-500 mb-2">КОД: ЖЁЛТЫЙ</h2>
+        <p class="text-sm text-neutral-300 mb-4 h-[72px] overflow-hidden text-ellipsis">Присутствие меметической, когнитивной или информационной угрозы. Риск заражения сознания.</p>
+        <div class="space-y-2 font-mono text-xs">
+          <div class="bg-black/50 p-2 rounded border border-neutral-800">
+            <span class="text-neutral-500 block text-[10px] mb-1">УКАЗАНИЯ:</span>
+            <span class="text-neutral-400">Прекратить вербальные контакты. Закрыть глаза и уши.</span>
+          </div>
+          <div class="bg-black/50 p-2 rounded border border-neutral-800">
+            <span class="text-yellow-600/70 block text-[10px] mb-1">НАЗНАЧЕННЫЕ МОД:</span>
+            <span class="text-neutral-300">Рудольф-5, Око-17</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- СИНИЙ -->
+      <div class="bg-neutral-900/30 border border-blue-900/30 p-5 rounded relative">
+        <div class="absolute left-0 top-0 w-1 h-full bg-blue-500"></div>
+        <h2 class="text-xl font-mono font-bold text-blue-400 mb-2">КОД: СИНИЙ</h2>
+        <p class="text-sm text-neutral-300 mb-4 h-[72px] overflow-hidden text-ellipsis">Побег разумного физического объекта («Нимиспер») с интеллектом ниже человеческого.</p>
+        <div class="space-y-2 font-mono text-xs">
+          <div class="bg-black/50 p-2 rounded border border-neutral-800">
+            <span class="text-neutral-500 block text-[10px] mb-1">УКАЗАНИЯ:</span>
+            <span class="text-neutral-400">Заблокироваться в безопасном помещении 2-3 этажа.</span>
+          </div>
+          <div class="bg-black/50 p-2 rounded border border-neutral-800">
+            <span class="text-blue-500/70 block text-[10px] mb-1">НАЗНАЧЕННЫЕ МОД:</span>
+            <span class="text-neutral-300">Борис-7</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ТЁМНО-СИНИЙ -->
+      <div class="bg-neutral-900/30 border border-indigo-900/30 p-5 rounded relative">
+        <div class="absolute left-0 top-0 w-1 h-full bg-indigo-500"></div>
+        <h2 class="text-xl font-mono font-bold text-indigo-400 mb-2">КОД: ТЁМНО-СИНИЙ</h2>
+        <p class="text-sm text-neutral-300 mb-4 h-[72px] overflow-hidden text-ellipsis">Побег объекта с высоким интеллектом. Способен взламывать терминалы и двери.</p>
+        <div class="space-y-2 font-mono text-xs">
+          <div class="bg-black/50 p-2 rounded border border-neutral-800">
+            <span class="text-neutral-500 block text-[10px] mb-1">УКАЗАНИЯ:</span>
+            <span class="text-neutral-400">Полное радиомолчание. Жестовые команды.</span>
+          </div>
+          <div class="bg-black/50 p-2 rounded border border-neutral-800">
+            <span class="text-indigo-500/70 block text-[10px] mb-1">НАЗНАЧЕННЫЕ МОД:</span>
+            <span class="text-neutral-300">Борис-7, Егор-18</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЗЕЛЁНЫЙ -->
+      <div class="bg-neutral-900/30 border border-green-900/30 p-5 rounded relative">
+        <div class="absolute left-0 top-0 w-1 h-full bg-green-500"></div>
+        <h2 class="text-xl font-mono font-bold text-green-500 mb-2">КОД: ЗЕЛЁНЫЙ</h2>
+        <p class="text-sm text-neutral-300 mb-4 h-[72px] overflow-hidden text-ellipsis">Биологическая угроза, вирусы или радиационный пробой на 6 этаже.</p>
+        <div class="space-y-2 font-mono text-xs">
+          <div class="bg-black/50 p-2 rounded border border-neutral-800">
+            <span class="text-neutral-500 block text-[10px] mb-1">УКАЗАНИЯ:</span>
+            <span class="text-neutral-400">Противогазы. Запрет на перемещение между этажами.</span>
+          </div>
+          <div class="bg-black/50 p-2 rounded border border-neutral-800">
+            <span class="text-green-500/70 block text-[10px] mb-1">НАЗНАЧЕННЫЕ МОД:</span>
+            <span class="text-neutral-300">Денис-13</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- КРАСНЫЙ -->
+      <div class="bg-neutral-900/30 border border-red-900/30 p-5 rounded relative">
+        <div class="absolute left-0 top-0 w-1 h-full bg-red-600 shadow-[0_0_15px_rgba(220,38,38,0.8)]"></div>
+        <h2 class="text-xl font-mono font-bold text-red-500 mb-2">КОД: КРАСНЫЙ</h2>
+        <p class="text-sm text-neutral-300 mb-4 h-[72px] overflow-hidden text-ellipsis">Побег КАС. Критическая физическая угроза структуре Территории-1.</p>
+        <div class="space-y-2 font-mono text-xs">
+          <div class="bg-black/50 p-2 rounded border border-neutral-800">
+            <span class="text-neutral-500 block text-[10px] mb-1">УКАЗАНИЯ:</span>
+            <span class="text-neutral-400">Эвакуация на 1 этаж. Оборона у грузовых лифтов.</span>
+          </div>
+          <div class="bg-black/50 p-2 rounded border border-neutral-800">
+            <span class="text-red-500/70 block text-[10px] mb-1">НАЗНАЧЕННЫЕ МОД:</span>
+            <span class="text-neutral-300">Юра-3, Иридий-22</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЧЁРНЫЙ -->
+      <div class="bg-black border border-neutral-700 p-5 rounded relative">
+        <div class="absolute left-0 top-0 w-1 h-full bg-neutral-400"></div>
+        <h2 class="text-xl font-mono font-bold text-neutral-300 mb-2">КОД: ЧЁРНЫЙ</h2>
+        <p class="text-sm text-neutral-400 mb-4 h-[72px] overflow-hidden text-ellipsis">Нарушение содержания НЛУ. Сущность неуязвима для стандартного оружия.</p>
+        <div class="space-y-2 font-mono text-xs">
+          <div class="bg-neutral-900/50 p-2 rounded border border-neutral-800">
+            <span class="text-neutral-500 block text-[10px] mb-1">УКАЗАНИЯ:</span>
+            <span class="text-neutral-300">Запрет на огонь. Цель — выживание и изоляция шлюзами.</span>
+          </div>
+          <div class="bg-neutral-900/50 p-2 rounded border border-neutral-800">
+            <span class="text-neutral-400/70 block text-[10px] mb-1">НАЗНАЧЕННЫЕ МОД:</span>
+            <span class="text-neutral-300">Иридий-22, Захар-1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- БЕЛЫЙ -->
+      <div class="bg-neutral-900/30 border border-white/20 p-5 rounded relative">
+        <div class="absolute left-0 top-0 w-1 h-full bg-white"></div>
+        <h2 class="text-xl font-mono font-bold text-white mb-2">КОД: БЕЛЫЙ</h2>
+        <p class="text-sm text-neutral-300 mb-4 h-[72px] overflow-hidden text-ellipsis">Внешнее вторжение хорошо вооруженных сил.</p>
+        <div class="space-y-2 font-mono text-xs">
+          <div class="bg-black/50 p-2 rounded border border-neutral-800">
+            <span class="text-neutral-500 block text-[10px] mb-1">УКАЗАНИЯ:</span>
+            <span class="text-neutral-400">Блокировка архивов. Разрешено применять летальное оружие.</span>
+          </div>
+          <div class="bg-black/50 p-2 rounded border border-neutral-800">
+            <span class="text-white/70 block text-[10px] mb-1">НАЗНАЧЕННЫЕ МОД:</span>
+            <span class="text-neutral-300">Борис-7, Фурия-6, Анна-1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- СЕРЫЙ -->
+      <div class="bg-neutral-900/30 border border-neutral-600/50 p-5 rounded relative">
+        <div class="absolute left-0 top-0 w-1 h-full bg-neutral-500"></div>
+        <h2 class="text-xl font-mono font-bold text-neutral-400 mb-2">КОД: СЕРЫЙ</h2>
+        <p class="text-sm text-neutral-300 mb-4 h-[72px] overflow-hidden text-ellipsis">Внутреннее вторжение (предательство высшего командного состава, саботаж).</p>
+        <div class="space-y-2 font-mono text-xs">
+          <div class="bg-black/50 p-2 rounded border border-neutral-700">
+            <span class="text-neutral-500 block text-[10px] mb-1">УКАЗАНИЯ:</span>
+            <span class="text-neutral-400">Никому не доверять. Система переходит в ручное управление.</span>
+          </div>
+          <div class="bg-black/50 p-2 rounded border border-neutral-700">
+            <span class="text-neutral-400/70 block text-[10px] mb-1">НАЗНАЧЕННЫЕ МОД:</span>
+            <span class="text-neutral-300">Анна-1, ОВР, Трибунал</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ПУРПУРНЫЙ -->
+      <div class="bg-purple-950/10 border border-purple-900/30 p-5 rounded relative">
+        <div class="absolute left-0 top-0 w-1 h-full bg-purple-500"></div>
+        <h2 class="text-xl font-mono font-bold text-purple-400 mb-2">КОД: ПУРПУРНЫЙ</h2>
+        <p class="text-sm text-neutral-300 mb-4 h-[72px] overflow-hidden text-ellipsis">Экстрамерная угроза (искривление геометрии, пространственные аномалии).</p>
+        <div class="space-y-2 font-mono text-xs">
+          <div class="bg-black/50 p-2 rounded border border-neutral-800">
+            <span class="text-neutral-500 block text-[10px] mb-1">УКАЗАНИЯ:</span>
+            <span class="text-neutral-400">Не верить плану помещений и указателям.</span>
+          </div>
+          <div class="bg-black/50 p-2 rounded border border-neutral-800">
+            <span class="text-purple-400/70 block text-[10px] mb-1">НАЗНАЧЕННЫЕ МОД:</span>
+            <span class="text-neutral-300">Захар-1, Невер-11</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ПУСТОТА -->
+      <div class="bg-transparent border border-dashed border-neutral-700 p-5 rounded relative">
+        <div class="absolute left-0 top-0 w-1 h-full bg-neutral-700 border-r border-dashed border-black"></div>
+        <h2 class="text-xl font-mono font-bold text-neutral-500 mb-2 tracking-widest">КОД: ПУСТОТА</h2>
+        <p class="text-sm text-neutral-400 mb-4 h-[72px] overflow-hidden text-ellipsis">Неизвестная угроза. Отсутствие данных о природе нарушителя.</p>
+        <div class="space-y-2 font-mono text-xs">
+          <div class="bg-black/20 p-2 rounded border border-neutral-800/50">
+            <span class="text-neutral-600 block text-[10px] mb-1">НАЗНАЧЕННЫЕ МОД:</span>
+            <span class="text-neutral-500">Группы разведки CCD.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- СВИНЕЦ -->
+      <div class="bg-slate-900/40 border border-slate-700/50 p-5 rounded relative md:col-span-2 lg:col-span-2">
+        <div class="absolute left-0 top-0 w-1 h-full bg-slate-400 animate-pulse"></div>
+        <h2 class="text-xl font-mono font-bold text-slate-300 mb-2 flex items-center gap-2">
+          КОД: СВИНЕЦ (Хладное Серебро)
+          <span class="text-[10px] bg-slate-300 text-slate-900 px-2 py-0.5 rounded ml-auto">ФАТАЛЬНО</span>
+        </h2>
+        <p class="text-sm text-slate-400 mb-4">Сценарий падения CCD Territory. Фатальное нарушение работы всего комплекса или глобальный ЭС-сценарий (Конец света).</p>
+        <div class="bg-black/80 p-3 rounded border border-slate-700 text-center font-mono">
+          <span class="text-red-500 block text-xs font-bold animate-pulse uppercase tracking-widest">Ожидайте протоколов полного уничтожения. Спасение не планируется.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</Layout>

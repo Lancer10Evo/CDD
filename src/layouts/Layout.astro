@@ -1,0 +1,155 @@
+---
+// src/layouts/Layout.astro
+const { title = "База Данных | Терминал CCD" } = Astro.props;
+---
+
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  </head>
+  
+  <body class="bg-[#050505] text-neutral-300 font-sans min-h-screen flex flex-col selection:bg-red-900 selection:text-white relative">
+    
+    <!-- Верхняя панель -->
+    <header class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-neutral-800">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center gap-4">
+        
+        <!-- Логотип (Кликабелен, ведет на главную) -->
+        <a href="/" class="flex items-center gap-3 w-full sm:w-auto hover:opacity-80 transition-opacity">
+          <div class="w-3 h-3 rounded-full bg-red-600 animate-pulse shadow-[0_0_10px_rgba(220,38,38,0.8)]"></div>
+          <span class="font-mono font-bold text-neutral-100 tracking-wider">CCD // TERRITORY</span>
+        </a>
+
+        <!-- УМНАЯ ПОИСКОВАЯ СТРОКА -->
+        <div class="w-full sm:w-[500px] relative group" id="search-container">
+          <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+            <span class="text-neutral-500 font-mono text-sm">></span>
+          </div>
+          
+          <input 
+            type="text" 
+            id="search-input"
+            autocomplete="off"
+            class="bg-neutral-900/80 border border-neutral-700 text-neutral-200 text-sm rounded focus:ring-red-500 focus:border-red-500 block w-full pl-8 p-1.5 font-mono placeholder-neutral-600 outline-none transition-all shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]" 
+            placeholder="Введите ID документа (напр. SYS-001) или ключевое слово..."
+          >
+          
+          <!-- ВЫПАДАЮЩИЙ СПИСОК (Скрыт по умолчанию) -->
+          <div id="search-results" class="hidden absolute top-full left-0 w-full mt-1 bg-neutral-900/95 border border-neutral-700 rounded shadow-[0_5px_20px_rgba(0,0,0,0.8)] backdrop-blur-md overflow-hidden z-50">
+            <!-- Сюда скрипт будет вставлять результаты -->
+          </div>
+        </div>
+
+        <!-- Статус -->
+        <div class="font-mono text-xs hidden sm:flex items-center">
+          <span class="text-red-500/70 border border-red-900/50 px-2 py-0.5 rounded bg-red-950/20">ДОПУСК: 4</span>
+        </div>
+
+      </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-8 w-full">
+      <slot />
+    </main>
+
+    <footer class="border-t border-neutral-900 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 py-4 font-mono text-[10px] text-neutral-600 flex flex-col sm:flex-row justify-between items-center gap-2">
+        <span>СИСТЕМА: СТАБИЛЬНА</span>
+        <span>ШИФРОВАНИЕ: AES-256-GCM</span>
+        <span>СЕССИЯ: АКТИВНА // УЗЕЛ: ТЕРРИТОРИЯ-1</span>
+      </div>
+    </footer>
+
+  </body>
+</html>
+
+<style is:global>
+  :root { font-family: 'Inter', sans-serif; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #050505; }
+  ::-webkit-scrollbar-thumb { background: #262626; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #404040; }
+</style>
+
+<script>
+const database = [
+    { id: "SYS-001", tags: ["лор", "организация", "территория", "история"], title: "Директива Альфа (Общая информация)", url: "/about", class: "СИСТЕМНЫЙ" },
+    { id: "SYS-002", tags: ["классы", "персило", "нимиспер", "эквас", "угрозы"], title: "Система Классификации Объектов", url: "/classes", class: "СИСТЕМНЫЙ" },
+    { id: "SYS-003", tags: ["амнезиаки", "память", "медицина", "стирание"], title: "Протокол Амнезиаков", url: "/amnestics", class: "СИСТЕМНЫЙ" },
+    { id: "SYS-004", tags: ["мод", "отряды", "спецназ", "оперативники", "оружие"], title: "Мобильный Оперативный Департамент", url: "/mod", class: "СИСТЕМНЫЙ" },
+    // НОВЫЕ СТРАНИЦЫ:
+    { id: "SYS-005", tags: ["приоритет", "упр", "уровень", "реагирование", "угроза", "альфа", "бета"], title: "Система Уровней Приоритета (УПР)", url: "/priority", class: "СИСТЕМНЫЙ" },
+    { id: "SYS-006", tags: ["коды", "цвета", "красный", "желтый", "свинец", "угрозы", "черный"], title: "Цветовая Классификация Угроз", url: "/codes", class: "СИСТЕМНЫЙ" },
+    { id: "SYS-007", tags: ["сапр", "автоматика", "судный день", "механизмы", "защита", "протоколы"], title: "Системы САПР", url: "/sapr", class: "СИСТЕМНЫЙ" },
+    { id: "SYS-008", tags: ["враги", "фих", "повстанцы", "враг"], title: "Фронт Истинного Хаоса", url: "/fih", class: "ВРАЖДЕБНЫЙ" },
+    { id: "SYS-009", tags: ["wso", "всо", "враги", "уничтожение", "меченые", "оружие", "напалм", "снайперы", "радикалы"], title: "Военизированный Синдикат WSO", url: "/wso", class: "ВРАЖДЕБНЫЙ" },
+  ];
+
+  const searchInput = document.getElementById('search-input');
+  const searchResults = document.getElementById('search-results');
+  let hideTimeout;
+
+  // Функция поиска
+  searchInput.addEventListener('input', function(e) {
+    // @ts-ignore
+    const query = e.target.value.toLowerCase().trim();
+    
+    if (query.length < 2) {
+      searchResults.classList.add('hidden');
+      return;
+    }
+
+    // Ищем совпадения по ID, названию или тегам
+    const results = database.filter(item => 
+      item.id.toLowerCase().includes(query) || 
+      item.title.toLowerCase().includes(query) ||
+      item.tags.some(tag => tag.includes(query))
+    );
+
+    // Отрисовка результатов
+    if (results.length > 0) {
+      searchResults.innerHTML = results.map(item => `
+        <a href="${item.url}" class="block px-4 py-3 border-b border-neutral-800 hover:bg-neutral-800 transition-colors cursor-pointer group">
+          <div class="flex justify-between items-center">
+            <span class="font-mono font-bold text-red-500 group-hover:text-red-400">${item.id}</span>
+            <span class="text-[10px] font-mono border border-neutral-600 text-neutral-500 px-1 rounded">${item.class}</span>
+          </div>
+          <div class="text-sm text-neutral-300 mt-1">${item.title}</div>
+        </a>
+      `).join('');
+      searchResults.classList.remove('hidden');
+    } else {
+      searchResults.innerHTML = `
+        <div class="px-4 py-3 font-mono text-sm text-neutral-500">
+          > Запрос отклонен. Документ не найден.
+        </div>
+      `;
+      searchResults.classList.remove('hidden');
+    }
+  });
+
+  // Скрытие результатов при клике вне поиска
+  document.addEventListener('click', (e) => {
+    // @ts-ignore
+    if (!document.getElementById('search-container').contains(e.target)) {
+      searchResults.classList.add('hidden');
+    }
+  });
+
+  // Показ при фокусе, если что-то введено
+  searchInput.addEventListener('focus', () => {
+    // @ts-ignore
+    if (searchInput.value.length >= 2) {
+      searchResults.classList.remove('hidden');
+    }
+  });
+</script>

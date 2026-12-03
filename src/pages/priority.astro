@@ -1,0 +1,97 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="База Данных | Уровни Приоритета">
+  
+  <div class="max-w-4xl mx-auto">
+    <!-- Заголовок документа -->
+    <div class="mb-12 border-b border-neutral-800 pb-6 relative">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-red-500 bg-red-950/30 border border-red-900/50 px-2 py-0.5 text-xs font-mono rounded">SYS-005</span>
+        <span class="text-neutral-500 font-mono text-xs uppercase tracking-widest">Тактическая Директива</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-mono font-bold text-neutral-100 uppercase tracking-tight mb-4">
+        Система Уровней Приоритета (УПР)
+      </h1>
+      <p class="text-neutral-400 text-sm leading-relaxed max-w-3xl">
+        Приоритет определяет скорость, жесткость и масштаб развертывания сил. Код угрозы (цвет) задает тип опасности, а приоритет (буква) — срочность принятия мер.
+      </p>
+    </div>
+
+    <!-- Контент -->
+    <div class="space-y-6">
+      
+      <!-- A (Альфа) -->
+      <div class="bg-red-950/10 border border-red-900/30 p-5 rounded relative overflow-hidden group">
+        <div class="absolute top-0 left-0 w-1 h-full bg-red-600 shadow-[0_0_15px_rgba(220,38,38,0.8)]"></div>
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-3">
+          <h2 class="text-2xl font-mono font-bold text-red-500">ПРИОРИТЕТ A (Альфа)</h2>
+          <span class="text-[10px] font-mono text-red-400 bg-red-950/50 border border-red-900 px-2 py-1 rounded animate-pulse w-fit">НЕЗАМЕДЛИТЕЛЬНО (< 1 ЧАСА)</span>
+        </div>
+        <p class="text-sm text-neutral-300 mb-4 leading-relaxed">Наивысший уровень угрозы. Подразумевает риск потери комплекса или прорыв объектов класса «Эквас» / агрессивных «Нимиспер».</p>
+        <div class="bg-black/50 p-3 rounded border border-red-900/20 font-mono">
+          <span class="text-[10px] text-red-500/70 block mb-1">МЕРЫ РЕАГИРОВАНИЯ:</span>
+          <p class="text-xs text-neutral-400">Применяются тяжелые МОД (Юра-3, Иридий-22) без согласования потерь среди Уровня 0 (расходный материал) и Уровня 1.</p>
+        </div>
+      </div>
+
+      <!-- B (Бета) -->
+      <div class="bg-orange-950/5 border border-orange-900/30 p-5 rounded relative overflow-hidden group">
+        <div class="absolute top-0 left-0 w-1 h-full bg-orange-500"></div>
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-3">
+          <h2 class="text-2xl font-mono font-bold text-orange-400">ПРИОРИТЕТ B (Бета)</h2>
+          <span class="text-[10px] font-mono text-orange-400 border border-orange-900/50 px-2 py-1 rounded w-fit">СРОЧНО (< 2 ЧАСОВ)</span>
+        </div>
+        <p class="text-sm text-neutral-300 mb-4 leading-relaxed">Высокий риск распространения угрозы или множественные жертвы среди персонала.</p>
+        <div class="bg-black/50 p-3 rounded border border-orange-900/20 font-mono">
+          <span class="text-[10px] text-orange-400/70 block mb-1">МЕРЫ РЕАГИРОВАНИЯ:</span>
+          <p class="text-xs text-neutral-400">Задействуются основные зачистные группы (Борис-7, Денис-13) и протоколы блокировки секторов.</p>
+        </div>
+      </div>
+
+      <!-- C (Гамма) -->
+      <div class="bg-yellow-950/5 border border-yellow-900/30 p-5 rounded relative overflow-hidden group">
+        <div class="absolute top-0 left-0 w-1 h-full bg-yellow-500"></div>
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-3">
+          <h2 class="text-2xl font-mono font-bold text-yellow-500">ПРИОРИТЕТ C (Гамма)</h2>
+          <span class="text-[10px] font-mono text-yellow-500 border border-yellow-900/50 px-2 py-1 rounded w-fit">УМЕРЕННО (< 5 ЧАСОВ)</span>
+        </div>
+        <p class="text-sm text-neutral-300 mb-4 leading-relaxed">Угроза локализована в рамках одного яруса (например, на 5 этаже ЗСН), активного прорыва не наблюдается.</p>
+        <div class="bg-black/50 p-3 rounded border border-yellow-900/20 font-mono">
+          <span class="text-[10px] text-yellow-500/70 block mb-1">МЕРЫ РЕАГИРОВАНИЯ:</span>
+          <p class="text-xs text-neutral-400">Требуется вмешательство МОД для восстановления условий содержания.</p>
+        </div>
+      </div>
+
+      <!-- D (Дельта) -->
+      <div class="bg-blue-950/5 border border-blue-900/30 p-5 rounded relative overflow-hidden group">
+        <div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-3">
+          <h2 class="text-2xl font-mono font-bold text-blue-400">ПРИОРИТЕТ D (Дельта)</h2>
+          <span class="text-[10px] font-mono text-blue-400 border border-blue-900/50 px-2 py-1 rounded w-fit">СТАНДАРТНО (< 24 ЧАСОВ)</span>
+        </div>
+        <p class="text-sm text-neutral-300 mb-4 leading-relaxed">Объект не представляет сиюминутной угрозы побега или жертв.</p>
+        <div class="bg-black/50 p-3 rounded border border-blue-900/20 font-mono">
+          <span class="text-[10px] text-blue-400/70 block mb-1">МЕРЫ РЕАГИРОВАНИЯ:</span>
+          <p class="text-xs text-neutral-400">Применяется для ликвидации остаточных последствий (очистка помещений от биологического следа, работа группы Егор-18 по удалению вредоносного кода).</p>
+        </div>
+      </div>
+
+      <!-- E (Эпсилон) -->
+      <div class="bg-neutral-900/20 border border-neutral-800 p-5 rounded relative overflow-hidden group">
+        <div class="absolute top-0 left-0 w-1 h-full bg-neutral-500"></div>
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-3">
+          <h2 class="text-2xl font-mono font-bold text-neutral-300">ПРИОРИТЕТ E (Эпсилон)</h2>
+          <span class="text-[10px] font-mono text-neutral-400 border border-neutral-700 px-2 py-1 rounded w-fit">ОТЛОЖЕННО (< 72 ЧАСОВ)</span>
+        </div>
+        <p class="text-sm text-neutral-300 mb-4 leading-relaxed">Непрямая угроза, не требующая экстренных мер.</p>
+        <div class="bg-black/50 p-3 rounded border border-neutral-800 font-mono">
+          <span class="text-[10px] text-neutral-500 block mb-1">МЕРЫ РЕАГИРОВАНИЯ:</span>
+          <p class="text-xs text-neutral-400">Требует длительного аналитического решения (например, разработка антидота Отделом Науки, мониторинг спящей угрозы или информационная зачистка группой Рудольф-5 в массах).</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,124 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="База Данных | Фронт Истинного Хаоса">
+  
+  <div class="max-w-4xl mx-auto">
+    <!-- Заголовок документа -->
+    <div class="mb-12 border-b border-red-900/30 pb-6 relative">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-red-100 bg-red-900 border border-red-500 px-2 py-0.5 text-xs font-mono rounded font-bold shadow-[0_0_10px_rgba(220,38,38,0.5)]">ORG-001</span>
+        <span class="text-red-500 font-mono text-xs uppercase tracking-widest animate-pulse">Враждебная Организация</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-mono font-bold text-neutral-100 uppercase tracking-tight mb-4">
+        Фронт Истинного Хаоса (ФИХ)
+      </h1>
+      
+      <div class="bg-red-950/20 border-l-4 border-red-600 p-4 text-sm text-neutral-300 leading-relaxed">
+        <strong>Статус:</strong> Активная угроза (КОД: БЕЛЫЙ / КОД: СЕРЫЙ).<br><br>
+        <strong>Происхождение:</strong> Радикальная эко-террористическая группировка, сформированная из дезертировавших оперативников всех спецподразделений МОД и бывших сотрудников комплекса.<br><br>
+        <strong>Цель:</strong> Полное уничтожение структуры CCD Territory и целенаправленный прорыв условий содержания всех объектов. Идеология ФИХ гласит, что аномалии — это естественный процесс эволюции, и их удержание взаперти является преступлением против природы. Стремятся «выпустить хаос в мир людей».
+      </div>
+    </div>
+
+    <h2 class="text-xl font-mono font-bold text-neutral-200 mb-6 flex items-center gap-2">
+      <span class="text-red-500">></span> Иерархия и Классификация Сил
+    </h2>
+
+    <!-- Контент: Классы -->
+    <div class="space-y-4 relative">
+      
+      <!-- Линия соединения сбоку (визуальный эффект иерархии) -->
+      <div class="absolute left-[15px] top-4 bottom-4 w-px bg-gradient-to-b from-neutral-800 via-red-900/50 to-red-600 z-0 hidden sm:block"></div>
+
+      <!-- Класс: Широ -->
+      <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded relative group z-10 sm:ml-8">
+        <div class="absolute -left-[38px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-neutral-800 border-2 border-neutral-600 hidden sm:block group-hover:bg-neutral-400 transition-colors"></div>
+        
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-lg font-mono font-bold text-neutral-400">КЛАСС: ШИРО (Shiro)</h3>
+          <span class="text-[10px] font-mono text-neutral-500 border border-neutral-700 px-2 py-0.5 rounded">НИЗШИЙ ЭШЕЛОН</span>
+        </div>
+        <p class="text-sm text-neutral-300 mb-3 leading-relaxed">
+          Самый низший класс организации. Состоит в основном из бывших сотрудников класса «Борис» (расходный персонал, подобранный и завербованный в фонде во время бунтов).
+        </p>
+        <div class="bg-black/50 p-2.5 rounded border border-neutral-800 font-mono text-xs">
+          <span class="text-neutral-500">ЭКИПИРОВКА:</span> Минимальная/импровизированная.<br>
+          <span class="text-neutral-500">РОЛЬ:</span> Пушечное мясо, отвлечение автоматических систем САПР и изматывание обороны CCD.
+        </div>
+      </div>
+
+      <!-- Класс: Электроник -->
+      <div class="bg-neutral-900/60 border border-blue-900/20 p-5 rounded relative group z-10 sm:ml-8">
+        <div class="absolute -left-[38px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-black border-2 border-blue-900 hidden sm:block group-hover:border-blue-500 transition-colors"></div>
+        
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-lg font-mono font-bold text-blue-400">КЛАСС: ЭЛЕКТРОНИК (Electronic)</h3>
+          <span class="text-[10px] font-mono text-blue-400 border border-blue-900/50 px-2 py-0.5 rounded bg-blue-950/20">ОФИЦЕРСКИЙ СОСТАВ</span>
+        </div>
+        <p class="text-sm text-neutral-300 mb-3 leading-relaxed">
+          Среднее звено группировки. Опытные дезертиры, выступающие в роли полевых сержантов. Возглавляют группы «Широ» и следят за выполнением локальных задач при вторжении.
+        </p>
+        <div class="bg-black/50 p-2.5 rounded border border-blue-900/30 font-mono text-xs">
+          <span class="text-neutral-500">ЭКИПИРОВКА:</span> Солидное тактическое вооружение, украденное со складов МОД.<br>
+          <span class="text-neutral-500">РОЛЬ:</span> Полевое командование мелкими отрядами, контроль периметра.
+        </div>
+      </div>
+
+      <!-- Класс: Зевс -->
+      <div class="bg-orange-950/10 border border-orange-900/30 p-5 rounded relative group z-10 sm:ml-8">
+        <div class="absolute -left-[38px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-black border-2 border-orange-700 hidden sm:block group-hover:border-orange-400 transition-colors"></div>
+        
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-lg font-mono font-bold text-orange-500">КЛАСС: ЗЕВС (Zeus)</h3>
+          <span class="text-[10px] font-mono text-orange-400 border border-orange-900/50 px-2 py-0.5 rounded bg-orange-950/30">ШТУРМОВОЕ КОМАНДОВАНИЕ</span>
+        </div>
+        <p class="text-sm text-neutral-300 mb-3 leading-relaxed">
+          Высокопоставленные полевые командиры. Как правило, это бывшие бойцы тяжелых подразделений (например, Юра-3 или Иридий-22), обладающие колоссальным боевым опытом. 
+        </p>
+        <div class="bg-black/50 p-2.5 rounded border border-orange-900/30 font-mono text-xs">
+          <span class="text-neutral-500">ЭКИПИРОВКА:</span> Сверхтяжелая броня, крупнокалиберное оружие, ПТРК.<br>
+          <span class="text-neutral-500">РОЛЬ:</span> Непосредственное руководство штурмом, прорыв гермодверей, огневое подавление сил ОВБ комплекса.
+        </div>
+      </div>
+
+      <!-- Класс: Бит -->
+      <div class="bg-purple-950/10 border border-purple-900/30 p-5 rounded relative group z-10 sm:ml-8">
+        <div class="absolute -left-[38px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-black border-2 border-purple-700 hidden sm:block group-hover:border-purple-400 transition-colors"></div>
+        
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-lg font-mono font-bold text-purple-400">КЛАСС: БИТ (Bit)</h3>
+          <span class="text-[10px] font-mono text-purple-400 border border-purple-900/50 px-2 py-0.5 rounded bg-purple-950/30">ШТАБНОЙ УЗЕЛ</span>
+        </div>
+        <p class="text-sm text-neutral-300 mb-3 leading-relaxed">
+          Координационный и аналитический центр организации. Физически находятся за пределами зоны боевых действий, в защищенных мобильных штабах.
+        </p>
+        <div class="bg-black/50 p-2.5 rounded border border-purple-900/30 font-mono text-xs">
+          <span class="text-neutral-500">ЭКИПИРОВКА:</span> Серверные мощности, системы взлома сетей CCD.<br>
+          <span class="text-neutral-500">РОЛЬ:</span> Кибер-атаки, контроль камер, логистика, передача разведданных «Зевсам» в режиме реального времени.
+        </div>
+      </div>
+
+      <!-- Класс: Симпл -->
+      <div class="bg-red-950/30 border border-red-600/50 p-5 rounded relative group z-10 sm:ml-8 overflow-hidden">
+        <!-- Декоративная подсветка для самого высшего класса -->
+        <div class="absolute right-0 top-0 w-32 h-32 bg-red-600/10 blur-3xl rounded-full pointer-events-none"></div>
+        <div class="absolute -left-[38px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-red-600 border-2 border-red-500 shadow-[0_0_10px_red] hidden sm:block animate-pulse"></div>
+        
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-lg font-mono font-bold text-red-500">КЛАСС: СИМПЛ (Simple)</h3>
+          <span class="text-[10px] font-mono text-red-100 border border-red-500 px-2 py-0.5 rounded bg-red-900 font-bold">ВЕРХОВНЫЙ СОВЕТ</span>
+        </div>
+        <p class="text-sm text-neutral-300 mb-3 leading-relaxed">
+          Главы организации ФИХ. Группа состоит <span class="text-red-400 font-mono font-bold border-b border-red-900 border-dashed">строго из 45 человек</span> — основателей группировки. Имена и прошлое большинства неизвестны. 
+        </p>
+        <div class="bg-black/60 p-3 rounded border border-red-900/50 font-mono text-xs">
+          <span class="text-neutral-500">ЭКИПИРОВКА:</span> Тяжелое, экспериментальное, а в некоторых случаях — аномальное вооружение.<br>
+          <span class="text-neutral-500">РОЛЬ:</span> Полное стратегическое управление. Редко появляются на поле боя, но если вступают в бой — операция носит критический характер (Сценарий КОД: СВИНЕЦ). Способны в одиночку ликвидировать целые отряды МОД.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,174 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="CCD | Департамент МОД">
+  
+  <div class="max-w-6xl mx-auto">
+
+    <div class="mb-10 border-b border-neutral-800 pb-6 relative">
+      <div class="absolute top-0 right-0 opacity-10 pointer-events-none font-mono text-9xl font-bold text-red-500 overflow-hidden">
+        МОД
+      </div>
+      <div class="flex items-center gap-3 mb-3 relative z-10">
+        <span class="bg-red-900/50 text-red-500 border border-red-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded animate-pulse">ТАКТИЧЕСКИЙ РЕЕСТР</span>
+        <span class="bg-neutral-800 text-neutral-400 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">SYS-004</span>
+      </div>
+      <h1 class="text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10">Мобильный Оперативный Департамент (МОД)</h1>
+      <p class="text-neutral-500 font-mono mt-2 text-sm max-w-3xl relative z-10">Элита комплекса «Территория-1». На данный момент активны 25 оперативных групп. Остальные находятся в резерве или полностью уничтожены. Доступ к полному списку имеют только Руководители.</p>
+    </div>
+
+    <!-- Раздел: Ударные и Защитные группы -->
+    <div class="mb-12 relative z-10">
+      <h2 class="text-xl font-mono font-bold text-red-500 mb-4 border-b border-neutral-800 pb-2">I. УДАРНЫЕ И ЗАЩИТНЫЕ ОТРЯДЫ</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-600 transition-colors relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-red-600"></div>
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-mono font-bold text-white">Борис-7</h3>
+            <span class="text-[10px] font-mono text-neutral-500 border border-neutral-700 px-2 py-0.5 rounded">ЧИСТИЛЬЩИКИ</span>
+          </div>
+          <p class="text-sm text-neutral-400">Группа немедленного реагирования. Приходит на зачистку от незваных гостей или при нарушении условий содержания аномалий. Становой хребет обороны комплекса.</p>
+        </div>
+
+        <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-600 transition-colors relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-neutral-600"></div>
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-mono font-bold text-white">Анна-1</h3>
+            <span class="text-[10px] font-mono text-neutral-500 border border-neutral-700 px-2 py-0.5 rounded">ГВАРДИЯ</span>
+          </div>
+          <p class="text-sm text-neutral-400">Секретная МОГ, чья единственная цель — защита высших Руководителей 1-25. Их местонахождение, экипировка и численность неизвестны остальным отделам.</p>
+        </div>
+
+        <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-600 transition-colors relative overflow-hidden md:col-span-2">
+          <div class="absolute top-0 left-0 w-1 h-full bg-orange-600"></div>
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-mono font-bold text-white">Юра-3</h3>
+            <span class="text-[10px] font-mono text-neutral-500 border border-neutral-700 px-2 py-0.5 rounded">ТЯЖЕЛАЯ ПЕХОТА</span>
+          </div>
+          <p class="text-sm text-neutral-400">Служит «ударом молотка» по всему, что движется. Используется для подавления масштабных угроз. Имеет на вооружении тяжелую технику и стандарты ВС РФ.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Раздел: Специализированные группы -->
+    <div class="mb-12 relative z-10">
+      <h2 class="text-xl font-mono font-bold text-amber-500 mb-4 border-b border-neutral-800 pb-2">II. ОТРЯДЫ СПЕЦИАЛИЗИРОВАННОГО НАЗНАЧЕНИЯ</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-600 transition-colors relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-green-500"></div>
+          <h3 class="text-xl font-mono font-bold text-white mb-2">Денис-13</h3>
+          <p class="text-sm text-neutral-400 mb-2">Оперирует исключительно в костюмах высшей химзащиты. Занимается токсичными вирусами, спорами и биологическими аномальными угрозами.</p>
+          <span class="text-[10px] font-mono text-green-500 bg-green-950/30 px-2 py-0.5 rounded border border-green-900/50">БИО-УГРОЗЫ</span>
+        </div>
+
+        <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-600 transition-colors relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-purple-500"></div>
+          <h3 class="text-xl font-mono font-bold text-white mb-2">Рудольф-5</h3>
+          <p class="text-sm text-neutral-400 mb-2">Занимается меметическими и когнитивными угрозами (то, что убивает через мысль или текст). Отвечает за сокрытие фактов и распространение дезинформации в массы.</p>
+          <span class="text-[10px] font-mono text-purple-500 bg-purple-950/30 px-2 py-0.5 rounded border border-purple-900/50">ИНФОРМАЦИЯ</span>
+        </div>
+
+        <!-- ОКО-17 С ШЕВРОНОМ -->
+        <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-600 transition-colors relative overflow-hidden flex gap-4">
+          <div class="absolute top-0 left-0 w-1 h-full bg-pink-500"></div>
+          
+          <div class="hidden sm:block flex-shrink-0 mt-1">
+            <img src="./oko.png" alt="Шеврон Око-17" class="w-16 h-16 object-contain opacity-70 mix-blend-screen filter grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+          </div>
+
+          <div>
+            <h3 class="text-xl font-mono font-bold text-white mb-1">Око-17</h3>
+            <p class="text-[10px] font-mono text-pink-500/70 mb-2 tracking-widest uppercase">Девиз: "Зрячий гнев"</p>
+            <p class="text-sm text-neutral-400 mb-2">Специализируется на аномалиях, воздействующих на зрение, и галлюциногенных угрозах. Оперативники часто работают "вслепую", используя эхолокацию и датчики.</p>
+            <span class="text-[10px] font-mono text-pink-500 bg-pink-950/30 px-2 py-0.5 rounded border border-pink-900/50 mt-1 inline-block">ЗРИТЕЛЬНЫЕ УГРОЗЫ</span>
+          </div>
+        </div>
+
+        <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-600 transition-colors relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
+          <h3 class="text-xl font-mono font-bold text-white mb-2">Даниил-17</h3>
+          <p class="text-sm text-neutral-400 mb-2">Водолазы-экстремалы. Специализируются на захвате глубоководных аномалий. Имеют доступ к батискафам и подводным дронам Территории-1.</p>
+          <span class="text-[10px] font-mono text-blue-500 bg-blue-950/30 px-2 py-0.5 rounded border border-blue-900/50">ГЛУБОКОВОДНЫЕ</span>
+        </div>
+
+        <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-600 transition-colors relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-neutral-400"></div>
+          <h3 class="text-xl font-mono font-bold text-white mb-2">Захар-1</h3>
+          <p class="text-sm text-neutral-400 mb-2">Архитекторы Евклидовой геометрии. Специализируются на захвате пространственных аномалий (расширяющиеся комнаты, невозмо здания, порталы).</p>
+          <span class="text-[10px] font-mono text-neutral-400 bg-neutral-800/50 px-2 py-0.5 rounded border border-neutral-700">ПРОСТРАНСТВО</span>
+        </div>
+
+        <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-600 transition-colors relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-cyan-500"></div>
+          <h3 class="text-xl font-mono font-bold text-white mb-2">Егор-18</h3>
+          <p class="text-sm text-neutral-400 mb-2">Хакеры CCD. Захват киберугроз. Используют ИИ-агентов и цифровых расследователей для изоляции аномального кода.</p>
+          <span class="text-[10px] font-mono text-cyan-500 bg-cyan-950/30 px-2 py-0.5 rounded border border-cyan-900/50">КИБЕР-УГРОЗЫ</span>
+        </div>
+        
+        <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-600 transition-colors relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-yellow-500"></div>
+          <h3 class="text-xl font-mono font-bold text-white mb-2">Невер-11</h3>
+          <p class="text-sm text-neutral-400 mb-2">Акустический отряд. Задержание звуковых аномалий. Работают в абсолютной тишине, используют системы активного шумоподавления и язык жестов.</p>
+          <span class="text-[10px] font-mono text-yellow-500 bg-yellow-950/30 px-2 py-0.5 rounded border border-yellow-900/50">АКУСТИКА</span>
+        </div>
+        
+        <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-600 transition-colors relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-indigo-500"></div>
+          <h3 class="text-xl font-mono font-bold text-white mb-2">Париж-14</h3>
+          <p class="text-sm text-neutral-400 mb-2">Перехват логистики. Специализируются на захвате почтовых аномалий и посылок, несущих угрозу. Работают под прикрытием курьерских служб.</p>
+          <span class="text-[10px] font-mono text-indigo-500 bg-indigo-950/30 px-2 py-0.5 rounded border border-indigo-900/50">ЛОГИСТИКА</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Раздел: Экспериментальные / Внешние -->
+    <div class="mb-12 relative z-10">
+      <h2 class="text-xl font-mono font-bold text-purple-500 mb-4 border-b border-neutral-800 pb-2">III. ЭКСПЕРИМЕНТАЛЬНЫЕ И ВНЕШНИЕ ОТРЯДЫ</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <!-- ИРИДИЙ-22 С ШЕВРОНОМ -->
+        <div class="bg-purple-950/10 border border-purple-900/30 p-5 rounded hover:border-purple-900/50 transition-colors relative overflow-hidden flex gap-4 md:col-span-2">
+          <div class="absolute top-0 left-0 w-1 h-full bg-purple-500 animate-pulse"></div>
+          
+          <div class="hidden sm:block flex-shrink-0">
+            <img src="/iridium.png" alt="Шеврон Иридий-22" class="w-24 h-24 object-contain opacity-80 mix-blend-screen filter grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+          </div>
+
+          <div>
+            <h3 class="text-xl font-mono font-bold text-purple-400 mb-2">Иридий-22 <span class="text-xs font-normal text-purple-500/50 ml-2">(от 25.07.2015)</span></h3>
+            <p class="text-[10px] font-mono text-purple-300 mb-2 tracking-widest border-b border-purple-900/50 pb-1 uppercase">Девиз: "Когда надежда мертва"</p>
+            <p class="text-sm text-purple-200/70">Экспериментальная МОГ. Десантируется исключительно тогда, когда Борис-7 полностью уничтожен или не справляется с ситуацией. Вооружение засекречено.</p>
+          </div>
+        </div>
+
+        <div class="bg-orange-950/10 border border-orange-900/30 p-5 rounded hover:border-orange-900/50 transition-colors relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-orange-500"></div>
+          <h3 class="text-xl font-mono font-bold text-orange-400 mb-2">Игорь-22 <span class="text-xs font-normal text-orange-500/50 ml-2">(от 19.01.1999)</span></h3>
+          <p class="text-sm text-orange-200/70">Группа зачистки огнем. Используют экспериментальные термальные смеси для полного выжигания зон, где биологическое сдерживание провалилось.</p>
+        </div>
+
+        <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-neutral-600"></div>
+          <h3 class="text-xl font-mono font-bold text-neutral-400 mb-2">Ольга-19</h3>
+          <p class="text-sm text-neutral-500">Агенты под прикрытием. Группа разведки, действующая за рубежом. Сбор информации о других аномальных организациях на мировой арене.</p>
+        </div>
+
+        <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded relative overflow-hidden md:col-span-2">
+          <div class="absolute top-0 left-0 w-1 h-full bg-neutral-500"></div>
+          <h3 class="text-xl font-mono font-bold text-neutral-400 mb-2">Фурия-6</h3>
+          <p class="text-sm text-neutral-500">Интегрированная группа ФСБ. Обеспечивают политическое и силовое прикрытие на территории Российской Федерации.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</Layout>
