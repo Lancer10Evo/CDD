@@ -39,7 +39,7 @@ const { title = "База Данных | Терминал CCD" } = Astro.props;
             id="search-input"
             autocomplete="off"
             class="bg-neutral-900/80 border border-neutral-700 text-neutral-200 text-sm rounded focus:ring-red-500 focus:border-red-500 block w-full pl-8 p-1.5 font-mono placeholder-neutral-600 outline-none transition-all shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]" 
-            placeholder="Введите ID документа (напр. SYS-001) или ключевое слово..."
+            placeholder="Полнотекстовый поиск по базе документов..."
           >
           
           <!-- ВЫПАДАЮЩИЙ СПИСОК (Скрыт по умолчанию) -->
@@ -81,101 +81,138 @@ const { title = "База Данных | Терминал CCD" } = Astro.props;
 </style>
 
 <script>
-const database = [
-    { id: "SYS-001", tags: ["лор", "организация", "территория", "история"], title: "Директива Альфа (Общая информация)", url: "/about", class: "СИСТЕМНЫЙ" },
-    { id: "SYS-001-F", tags: ["этажи", "комплекс", "территория", "реактор", "микро-хид", "лаборатория", "збс", "анатомия"], title: "Анатомия комплекса (Этажи 1–6)", url: "/floors", class: "СИСТЕМНЫЙ" },
-    { id: "SYS-002", tags: ["классы", "персило", "нимиспер", "эквас", "угрозы"], title: "Система Классификации Объектов", url: "/classes", class: "СИСТЕМНЫЙ" },
-    { id: "SYS-003", tags: ["амнезиаки", "память", "медицина", "стирание"], title: "Протокол Амнезиаков", url: "/amnestics", class: "СИСТЕМНЫЙ" },
-    { id: "SYS-004", tags: ["мод", "отряды", "спецназ", "оперативники", "оружие"], title: "Мобильный Оперативный Департамент", url: "/mod", class: "СИСТЕМНЫЙ" },
-    // НОВЫЕ СТРАНИЦЫ:
-    { id: "SYS-005", tags: ["приоритет", "упр", "уровень", "реагирование", "угроза", "альфа", "бета"], title: "Система Уровней Приоритета (УПР)", url: "/priority", class: "СИСТЕМНЫЙ" },
-    { id: "SYS-006", tags: ["коды", "цвета", "красный", "желтый", "свинец", "угрозы", "черный"], title: "Цветовая Классификация Угроз", url: "/codes", class: "СИСТЕМНЫЙ" },
-    { id: "SYS-007", tags: ["сапр", "автоматика", "судный день", "механизмы", "защита", "протоколы"], title: "Системы САПР", url: "/sapr", class: "СИСТЕМНЫЙ" },
-    { id: "SYS-008", tags: ["враги", "фих", "повстанцы", "враг"], title: "Фронт Истинного Хаоса", url: "/fih", class: "ВРАЖДЕБНЫЙ" },
-    { id: "SYS-009", tags: ["wso", "всо", "враги", "уничтожение", "меченые", "оружие", "напалм", "снайперы", "радикалы"], title: "Военизированный Синдикат WSO", url: "/wso", class: "ВРАЖДЕБНЫЙ" },
-    { id: "SYS-004-D17", tags: ["даниил", "даниил-17", "водолазы", "глубоководные", "батискаф", "арктика", "баренцево", "карское", "лаптевых", "байкал", "охотское", "берингово", "чукотское", "балтийское", "мод"], title: "МОГ Даниил-17 (Глубоководные операции)", url: "/daniil-17", class: "МОД" },
-    { id: "SYS-004-B07", tags: ["борис", "борис-7", "чистильщики", "реагирование", "зачистка", "мод"], title: "МОГ Борис-7 (Чистильщики)", url: "/boris-7", class: "МОД" },
-    { id: "SYS-004-A01", tags: ["анна", "анна-1", "гвардия", "руководители", "защита", "мод"], title: "МОГ Анна-1 (Гвардия)", url: "/anna-1", class: "МОД" },
-    { id: "SYS-004-Y03", tags: ["юра", "юра-3", "тяжелая", "пехота", "молот", "мод"], title: "МОГ Юра-3 (Тяжёлая пехота)", url: "/yura-3", class: "МОД" },
-    { id: "SYS-004-D13", tags: ["денис", "денис-13", "био", "вирус", "плесень", "химзащита", "мод"], title: "МОГ Денис-13 (Био-угрозы)", url: "/denis-13", class: "МОД" },
-    { id: "SYS-004-R05", tags: ["рудольф", "рудольф-5", "мем", "когнитив", "дезинформация", "информация", "мод"], title: "МОГ Рудольф-5 (Информация)", url: "/rudolf-5", class: "МОД" },
-    { id: "SYS-004-O17", tags: ["око", "око-17", "зрение", "галлюцинации", "слепой", "мод"], title: "МОГ Око-17 (Зрительные угрозы)", url: "/oko-17", class: "МОД" },
-    { id: "SYS-004-Z01", tags: ["захар", "захар-1", "пространство", "геометрия", "портал", "мод"], title: "МОГ Захар-1 (Пространство)", url: "/zakhar-1", class: "МОД" },
-    { id: "SYS-004-E18", tags: ["егор", "егор-18", "кибер", "хакер", "ии", "сеть", "мод"], title: "МОГ Егор-18 (Кибер-угрозы)", url: "/egor-18", class: "МОД" },
-    { id: "SYS-004-N11", tags: ["невер", "невер-11", "акустика", "звук", "тишина", "гул", "мод"], title: "МОГ Невер-11 (Акустика)", url: "/never-11", class: "МОД" },
-    { id: "SYS-004-P14", tags: ["париж", "париж-14", "логистика", "почта", "посылка", "курьер", "мод"], title: "МОГ Париж-14 (Логистика)", url: "/parizh-14", class: "МОД" },
-    { id: "SYS-004-I22", tags: ["иридий", "иридий-22", "экспериментальная", "последний", "шанс", "мод"], title: "МОГ Иридий-22 (Экспериментальная)", url: "/iridiy-22", class: "МОД" },
-    { id: "SYS-004-IG22", tags: ["игорь", "игорь-22", "огонь", "выжигание", "термальные", "мод"], title: "МОГ Игорь-22 (Огненная зачистка)", url: "/igor-22", class: "МОД" },
-    { id: "SYS-004-OL19", tags: ["ольга", "ольга-19", "разведка", "прикрытие", "зарубеж", "мод"], title: "МОГ Ольга-19 (Внешняя разведка)", url: "/olga-19", class: "МОД" },
-    { id: "SYS-004-F06", tags: ["фурия", "фурия-6", "фсб", "прикрытие", "политика", "мод"], title: "МОГ Фурия-6 (ФСБ прикрытие)", url: "/furiya-6", class: "МОД" },
-    { id: "CCD-217", tags: ["голос", "лёд", "карское", "даниил", "глубоководные"], title: "CCD-217 «Голос под льдом»", url: "/daniil-17", class: "ОБЪЕКТ" },
-    { id: "CCD-334", tags: ["слепой", "коридор", "око", "захар", "пространство", "зрение"], title: "CCD-334 «Слепой коридор»", url: "/oko-17", class: "ОБЪЕКТ" },
-    { id: "CCD-412", tags: ["письмо", "читает", "рудольф", "париж", "мем", "почта"], title: "CCD-412 «Письмо, которое читает тебя»", url: "/rudolf-5", class: "ОБЪЕКТ" },
-    { id: "CCD-156", tags: ["чёрная", "плесень", "денис", "био", "камчатка"], title: "CCD-156 «Чёрная плесень»", url: "/denis-13", class: "ОБЪЕКТ" },
-    { id: "CCD-501", tags: ["эхо", "сервер", "егор", "кибер", "сеть"], title: "CCD-501 «Эхо-сервер»", url: "/egor-18", class: "ОБЪЕКТ" },
-    { id: "CCD-088", tags: ["гул", "шахта", "невер", "акустика"], title: "CCD-088 «Гул в шахте»", url: "/never-11", class: "ОБЪЕКТ" },
-    { id: "CCD-673", tags: ["огненный", "след", "игорь", "огонь"], title: "CCD-673 «Огненный след»", url: "/igor-22", class: "ОБЪЕКТ" },
-    { id: "CCD-029", tags: ["тень", "руководитель", "анна", "гвардия"], title: "CCD-029 «Тень Руководителя»", url: "/anna-1", class: "ОБЪЕКТ" },
-    { id: "CCD-741", tags: ["молот", "юра", "борис", "тяжёлая"], title: "CCD-741 «Молот»", url: "/yura-3", class: "ОБЪЕКТ" },
-    { id: "CCD-950", tags: ["последний", "шанс", "иридий"], title: "CCD-950 «Последний шанс»", url: "/iridiy-22", class: "ОБЪЕКТ" },
-  ];
+  function norm(s) {
+    return (s || "").toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
+  }
+
+  function levenshtein(a, b) {
+    if (a === b) return 0;
+    if (!a.length) return b.length;
+    if (!b.length) return a.length;
+    const m = a.length, n = b.length;
+    if (Math.abs(m - n) > 2) return 99;
+    let prev = Array.from({length: n + 1}, (_, j) => j);
+    let cur = new Array(n + 1);
+    for (let i = 1; i <= m; i++) {
+      cur[0] = i;
+      for (let j = 1; j <= n; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        cur[j] = Math.min(cur[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
+      }
+      [prev, cur] = [cur, prev];
+    }
+    return prev[n];
+  }
+
+  function tokenScore(token, word) {
+    if (!token || !word) return 0;
+    if (word === token) return 20;
+    if (word.startsWith(token)) return 14;
+    if (word.includes(token)) return 10;
+    if (token.length >= 3 && word.length >= 3) {
+      const d = levenshtein(token, word);
+      if (d === 1) return 7;
+      if (d === 2 && Math.max(token.length, word.length) >= 6) return 3;
+    }
+    return 0;
+  }
+
+  function scoreDoc(doc, query) {
+    const q = norm(query);
+    if (!q) return 0;
+    const tokens = q.split(/[\s,./\-_+]+/).filter(t => t.length > 0);
+    const id = norm(doc.id);
+    const title = norm(doc.title);
+    const body = norm(doc.text || "");
+    const words = (id + " " + title + " " + body).split(/[\s,./\-_+«»"'():;]+/).filter(Boolean);
+
+    let score = 0;
+    if (id.includes(q)) score += 80;
+    if (title.includes(q)) score += 50;
+    if (body.includes(q)) score += 20;
+
+    for (const tok of tokens) {
+      let best = tokenScore(tok, id) * 2;
+      for (const w of title.split(/\s+/)) best = Math.max(best, tokenScore(tok, w) * 1.6);
+      for (const w of words) best = Math.max(best, tokenScore(tok, w));
+      // also scan body chunks for includes
+      if (body.includes(tok)) best = Math.max(best, 8);
+      score += best;
+    }
+    return score;
+  }
+
+  let INDEX = [];
+  let indexLoaded = false;
+  let indexError = false;
+
+  async function ensureIndex() {
+    if (indexLoaded || indexError) return;
+    try {
+      const res = await fetch('/search-index.json', { cache: 'force-cache' });
+      if (!res.ok) throw new Error('status ' + res.status);
+      INDEX = await res.json();
+      indexLoaded = true;
+    } catch (e) {
+      console.warn('search index', e);
+      indexError = true;
+      INDEX = [];
+    }
+  }
 
   const searchInput = document.getElementById('search-input');
   const searchResults = document.getElementById('search-results');
-  let hideTimeout;
 
-  // Функция поиска
-  searchInput.addEventListener('input', function(e) {
-    // @ts-ignore
-    const query = e.target.value.toLowerCase().trim();
-    
-    if (query.length < 2) {
+  async function runSearch() {
+    const query = searchInput.value.trim();
+    if (query.length < 1) {
       searchResults.classList.add('hidden');
       return;
     }
+    await ensureIndex();
 
-    // Ищем совпадения по ID, названию или тегам
-    const results = database.filter(item => 
-      item.id.toLowerCase().includes(query) || 
-      item.title.toLowerCase().includes(query) ||
-      item.tags.some(tag => tag.includes(query))
-    );
+    const ranked = INDEX
+      .map(doc => ({ doc, score: scoreDoc(doc, query) }))
+      .filter(x => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 15);
 
-    // Отрисовка результатов
-    if (results.length > 0) {
-      searchResults.innerHTML = results.map(item => `
-        <a href="${item.url}" class="block px-4 py-3 border-b border-neutral-800 hover:bg-neutral-800 transition-colors cursor-pointer group">
+    if (ranked.length > 0) {
+      searchResults.innerHTML = ranked.map(({ doc }) => `
+        <a href="${doc.url}" class="block px-4 py-3 border-b border-neutral-800 hover:bg-neutral-800 transition-colors cursor-pointer group">
           <div class="flex justify-between items-center">
-            <span class="font-mono font-bold text-red-500 group-hover:text-red-400">${item.id}</span>
-            <span class="text-[10px] font-mono border border-neutral-600 text-neutral-500 px-1 rounded">${item.class}</span>
+            <span class="font-mono font-bold text-red-500 group-hover:text-red-400">${doc.id}</span>
+            <span class="text-[10px] font-mono border border-neutral-600 text-neutral-500 px-1 rounded">${doc.class}</span>
           </div>
-          <div class="text-sm text-neutral-300 mt-1">${item.title}</div>
+          <div class="text-sm text-neutral-300 mt-1">${doc.title}</div>
         </a>
       `).join('');
       searchResults.classList.remove('hidden');
     } else {
-      searchResults.innerHTML = `
-        <div class="px-4 py-3 font-mono text-sm text-neutral-500">
-          > Запрос отклонен. Документ не найден.
-        </div>
-      `;
+      const msg = indexError
+        ? '> Ошибка загрузки индекса. Повторите запрос.'
+        : `> По запросу «${query.replace(/[<>&]/g, '')}» документов не найдено.`;
+      searchResults.innerHTML = `<div class="px-4 py-3 font-mono text-sm text-neutral-500">${msg}</div>`;
       searchResults.classList.remove('hidden');
     }
+  }
+
+  let debounce;
+  searchInput.addEventListener('input', () => {
+    clearTimeout(debounce);
+    debounce = setTimeout(runSearch, 120);
   });
 
-  // Скрытие результатов при клике вне поиска
   document.addEventListener('click', (e) => {
-    // @ts-ignore
     if (!document.getElementById('search-container').contains(e.target)) {
       searchResults.classList.add('hidden');
     }
   });
 
-  // Показ при фокусе, если что-то введено
   searchInput.addEventListener('focus', () => {
-    // @ts-ignore
-    if (searchInput.value.length >= 2) {
-      searchResults.classList.remove('hidden');
-    }
+    if (searchInput.value.length >= 1) runSearch();
   });
+
+  // preload index
+  ensureIndex();
 </script>
