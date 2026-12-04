@@ -18,7 +18,7 @@ import DocHeader from '../components/DocHeader.astro';
     />
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
-      <div class="absolute top-0 right-0 opacity-10 pointer-events-none font-mono text-9xl font-bold text-neutral-400 overflow-hidden">
+      <div class="absolute top-0 right-0 opacity-10 pointer-events-none font-mono text-6xl sm:text-8xl md:text-9xl font-bold text-neutral-400 overflow-hidden">
         01
       </div>
       <div class="flex items-center gap-3 mb-3 relative z-10 flex-wrap">
@@ -26,7 +26,7 @@ import DocHeader from '../components/DocHeader.astro';
         <span class="bg-neutral-800 text-neutral-400 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">SYS-004-Z01</span>
         <span class="bg-neutral-900 text-neutral-400 border border-neutral-800 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ОТ 05.02.1981</span>
       </div>
-      <h1 class="text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10">«Захар-1»</h1>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl break-words font-mono font-bold text-white uppercase tracking-tight relative z-10">«Захар-1»</h1>
       <p class="text-neutral-500 font-mono mt-2 text-sm max-w-3xl relative z-10">Архитекторы евклидовой геометрии. Пространственные аномалии.</p>
     </div>
 
@@ -35,9 +35,9 @@ import DocHeader from '../components/DocHeader.astro';
       <section>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-neutral-400"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">1. НАЗНАЧЕНИЕ</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">1. НАЗНАЧЕНИЕ</h2>
         </div>
-        <div class="space-y-4 text-justify">
+        <div class="space-y-4 text-left md:text-justify">
           <p>Подразделение «Захар-1» осуществляет работу с пространственными аномалиями, включая изменение геометрии помещений, формирование порталов, замкнутых петель и зон с нарушением метрических свойств пространства.</p>
           <p>В деятельности группы применяются инженерные, расчётные и силовые методы. При необходимости производится установка пространственных якорей либо принудительное устранение аномальных объёмов.</p>
         </div>
@@ -46,7 +46,7 @@ import DocHeader from '../components/DocHeader.astro';
       <section>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-neutral-400"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">2. СНАРЯЖЕНИЕ</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">2. СНАРЯЖЕНИЕ</h2>
         </div>
         <ul class="list-disc list-inside space-y-2 text-sm text-neutral-400 ml-2">
           <li>Портативные генераторы пространственных якорей и временные реперные маяки, замедляющие просадку КМЖ в зонах <a href="/sls" class="text-purple-400 hover:underline">СЛС (SYS-012)</a></li>
@@ -60,7 +60,7 @@ import DocHeader from '../components/DocHeader.astro';
       <section>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-neutral-400"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">3. ИЗВЕСТНЫЕ ОБЪЕКТЫ</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">3. ИЗВЕСТНЫЕ ОБЪЕКТЫ</h2>
         </div>
         <div class="space-y-3">
           <div class="bg-neutral-900/50 border border-neutral-800 p-4 rounded">
@@ -73,19 +73,19 @@ import DocHeader from '../components/DocHeader.astro';
       <section>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-neutral-400"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">4. СТАТУС</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">4. СТАТУС</h2>
         </div>
         <div class="bg-neutral-900/60 border border-neutral-800 p-5 rounded">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-            <div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0 sm:divide-x divide-y sm:divide-y-0 divide-neutral-800 text-center">
+            <div class="pt-0 sm:px-3">
               <p class="text-[10px] font-mono text-neutral-500 uppercase mb-1">Активных оперативников</p>
               <p class="text-2xl font-mono font-bold text-white">640</p>
             </div>
-            <div>
+            <div class="pt-3 sm:pt-0 sm:px-3">
               <p class="text-[10px] font-mono text-neutral-500 uppercase mb-1">Якорей в резерве</p>
               <p class="text-2xl font-mono font-bold text-white">210</p>
             </div>
-            <div>
+            <div class="pt-3 sm:pt-0 sm:px-3">
               <p class="text-[10px] font-mono text-neutral-500 uppercase mb-1">Открытых дел</p>
               <p class="text-2xl font-mono font-bold text-neutral-300">27</p>
             </div>

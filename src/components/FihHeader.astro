@@ -34,44 +34,44 @@ const trophyColor = tpUpper.includes('КЛИНОК')
       : 'text-neutral-400';
 ---
 
-<div class="mb-3 bg-black/85 border border-dashed border-red-900/70 rounded overflow-hidden font-mono">
-  <div class="px-3 py-1 bg-red-950/30 border-b border-dashed border-red-900/60 flex items-center justify-between text-[10px] text-red-400/90 tracking-widest uppercase">
-    <span>ПЕРЕХВАЧЕННАЯ ЗАКЛАДКА ФИХ // ФОРМА-F6</span>
-    <span class="text-neutral-500 hidden sm:inline">СТЕПЕНЬ ЗАСВЕТКИ: COMPROMISE (C-0 — C-3)</span>
+<div class="mb-4 bg-black/85 border border-dashed border-red-900/70 rounded overflow-hidden font-mono">
+  <div class="px-3 py-1 bg-red-950/30 border-b border-dashed border-red-900/60 flex items-center justify-between gap-2 text-[9px] sm:text-[10px] text-red-400/90 tracking-wider sm:tracking-widest uppercase">
+    <span class="truncate">ЗАКЛАДКА ФИХ // ФОРМА-F6</span>
+    <span class="text-neutral-500 hidden sm:inline shrink-0">COMPROMISE (C-0 — C-3)</span>
   </div>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:gap-px bg-red-950/40">
-    <div class="bg-[#0a0707] px-3 py-1.5">
-      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase">1. ЯЧЕЙКА</span>
-      <span class="text-xs font-bold text-red-300">{cell}</span>
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-px bg-red-950/40">
+    <div class="bg-[#0a0707] px-2.5 sm:px-3 py-1.5 min-w-0">
+      <span class="block text-[8px] sm:text-[9px] text-neutral-500 tracking-wider uppercase">1. ЯЧЕЙКА</span>
+      <span class="text-[11px] sm:text-xs font-bold text-red-300 break-words leading-snug block">{cell}</span>
     </div>
-    <div class="bg-[#0a0707] px-3 py-1.5">
-      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase">2. РАЙОН</span>
-      <span class="text-xs font-bold text-neutral-200">{district}</span>
+    <div class="bg-[#0a0707] px-2.5 sm:px-3 py-1.5 min-w-0">
+      <span class="block text-[8px] sm:text-[9px] text-neutral-500 tracking-wider uppercase">2. РАЙОН</span>
+      <span class="text-[11px] sm:text-xs font-bold text-neutral-200 break-words leading-snug block">{district}</span>
     </div>
-    <div class="bg-[#0a0707] px-3 py-1.5">
-      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase">3. КОНТУР</span>
-      <span class="text-xs font-bold text-orange-300">{contour}</span>
+    <div class="bg-[#0a0707] px-2.5 sm:px-3 py-1.5 min-w-0">
+      <span class="block text-[8px] sm:text-[9px] text-neutral-500 tracking-wider uppercase">3. КОНТУР</span>
+      <span class="text-[11px] sm:text-xs font-bold text-orange-300 break-words leading-snug block">{contour}</span>
     </div>
-    <div class="bg-[#0a0707] px-3 py-1.5">
-      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase">4. ПРОФИЛЬ ТРОФЕЯ</span>
-      <span class={`text-xs font-bold ${trophyColor}`}>{trophyProfile}</span>
+    <div class="bg-[#0a0707] px-2.5 sm:px-3 py-1.5 min-w-0">
+      <span class="block text-[8px] sm:text-[9px] text-neutral-500 tracking-wider uppercase">4. ПРОФИЛЬ ТРОФЕЯ</span>
+      <span class={`text-[11px] sm:text-xs font-bold break-words leading-snug block ${trophyColor}`}>{trophyProfile}</span>
     </div>
-    <div class="bg-[#0a0707] px-3 py-1.5">
-      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase">5. ИСТОЧНИК</span>
-      <span class="text-xs font-bold text-neutral-300">{source}</span>
+    <div class="bg-[#0a0707] px-2.5 sm:px-3 py-1.5 min-w-0">
+      <span class="block text-[8px] sm:text-[9px] text-neutral-500 tracking-wider uppercase">5. ИСТОЧНИК</span>
+      <span class="text-[11px] sm:text-xs font-bold text-neutral-300 break-words leading-snug block">{source}</span>
     </div>
-    <div class="bg-[#0a0707] px-3 py-1.5 flex items-center justify-between gap-2">
-      <div>
-        <span class="block text-[9px] text-neutral-500 tracking-widest uppercase">6. ИНДЕКС C</span>
-        <span class="text-[10px] text-neutral-400 leading-tight block" title={indexDescriptions[indexC]}>
+    <div class="bg-[#0a0707] px-2.5 sm:px-3 py-1.5 flex items-center justify-between gap-1.5 min-w-0">
+      <div class="min-w-0">
+        <span class="block text-[8px] sm:text-[9px] text-neutral-500 tracking-wider uppercase">6. ИНДЕКС C</span>
+        <span class="text-[9px] sm:text-[10px] text-neutral-400 leading-tight block truncate" title={indexDescriptions[indexC]}>
           {indexC === 'C-0' && 'Ячейка чиста'}
-          {indexC === 'C-1' && 'Замечен интерес ОВР / «хвост»'}
-          {indexC === 'C-2' && 'Срочная смена частот и точек'}
-          {indexC === 'C-3' && 'Сжечь всё и уйти на дно'}
+          {indexC === 'C-1' && 'Замечен «хвост»'}
+          {indexC === 'C-2' && 'Смена частот'}
+          {indexC === 'C-3' && 'Сжечь всё'}
         </span>
       </div>
       <span
-        class={`px-2 py-0.5 rounded border text-xs font-bold shrink-0 cursor-help ${indexColors[indexC]}`}
+        class={`px-1.5 sm:px-2 py-0.5 rounded border text-[11px] sm:text-xs font-bold shrink-0 cursor-help ${indexColors[indexC]}`}
         title={indexDescriptions[indexC]}
       >
         {indexC}

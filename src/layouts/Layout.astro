@@ -39,6 +39,7 @@ const ccdHubs = [
     id: "home" as HubId,
     href: "/",
     label: "ТЕРМИНАЛ Т-01",
+    shortLabel: "Т-01",
     activeCls: "bg-neutral-800/80 text-white border-neutral-600",
     dotCls: "bg-red-500",
   },
@@ -46,6 +47,7 @@ const ccdHubs = [
     id: "admin" as HubId,
     href: "/hub/admin",
     label: "I. АДМИНИСТРАЦИЯ",
+    shortLabel: "I. АДМ",
     activeCls: "bg-slate-800/80 text-slate-100 border-slate-500",
     dotCls: "bg-slate-300",
   },
@@ -53,6 +55,7 @@ const ccdHubs = [
     id: "science" as HubId,
     href: "/hub/science",
     label: "II. НАУКА И ПРОСВЕЩЕНИЕ",
+    shortLabel: "II. НАУКА",
     activeCls: "bg-cyan-950/60 text-cyan-300 border-cyan-700/70",
     dotCls: "bg-cyan-400",
   },
@@ -60,6 +63,7 @@ const ccdHubs = [
     id: "force" as HubId,
     href: "/hub/force",
     label: "III. СИЛОВОЙ КОНТУР (МОД/ОБВ)",
+    shortLabel: "III. МОД",
     activeCls: "bg-orange-950/60 text-orange-300 border-orange-700/70",
     dotCls: "bg-orange-500",
   },
@@ -67,6 +71,7 @@ const ccdHubs = [
     id: "ovr" as HubId,
     href: "/hub/ovr",
     label: "IV. ОВР И НАДЗОР",
+    shortLabel: "IV. ОВР",
     activeCls: "bg-rose-950/70 text-rose-300 border-rose-800/80",
     dotCls: "bg-rose-600",
   },
@@ -105,6 +110,13 @@ const hubSubLinks: Record<Exclude<HubId, "home">, { href: string; label: string 
   ],
 };
 
+const drawerHubs: { id: Exclude<HubId, "home">; title: string; dot: string; accent: string }[] = [
+  { id: "admin", title: "I. Администрация и инфраструктура", dot: "bg-slate-300", accent: "text-slate-200" },
+  { id: "science", title: "II. Наука и Просвещение", dot: "bg-cyan-400", accent: "text-cyan-300" },
+  { id: "force", title: "III. Силовой контур (МОД / ОБВ)", dot: "bg-orange-500", accent: "text-orange-300" },
+  { id: "ovr", title: "IV. ОВР и внутренний надзор", dot: "bg-rose-600", accent: "text-rose-300" },
+];
+
 const wsoSubLinks = [
   { href: "/wso#dogmas", label: "1. ДОГМЫ" },
   { href: "/wso#doctrine", label: "2. ДОКТРИНА" },
@@ -136,7 +148,10 @@ const headerBorder =
     ? "border-b border-slate-700/80 bg-[#05080f]/95"
     : contour === "fih"
       ? "border-b border-dashed border-red-900/80 bg-[#0b0404]/95"
-      : "border-b border-neutral-800 bg-black/90";
+      : "border-b border-neutral-800 bg-black/95";
+
+const themeColor =
+  contour === "wso" ? "#04070c" : contour === "fih" ? "#080404" : "#050505";
 ---
 
 <!doctype html>
@@ -144,7 +159,11 @@ const headerBorder =
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content={themeColor} />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
 
@@ -155,24 +174,38 @@ const headerBorder =
     <style is:global>
       :root { font-family: 'Inter', sans-serif; }
       .font-mono { font-family: 'JetBrains Mono', monospace; }
-      html { scroll-behavior: smooth; }
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+        overflow-x: clip;
+      }
+      body {
+        overflow-x: clip;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
       ::-webkit-scrollbar { width: 6px; height: 6px; }
       ::-webkit-scrollbar-track { background: #050505; }
       ::-webkit-scrollbar-thumb { background: #262626; border-radius: 4px; }
       ::-webkit-scrollbar-thumb:hover { background: #404040; }
+      details > summary { list-style: none; }
+      details > summary::-webkit-details-marker { display: none; }
     </style>
   </head>
 
   <body class={`font-sans min-h-screen flex flex-col relative ${bodyTheme}`}>
 
     <!-- Верхняя панель -->
-    <header class={`sticky top-0 z-50 backdrop-blur-md ${headerBorder}`}>
+    <header class={`sticky top-0 z-40 backdrop-blur-md ${headerBorder}`}>
 
-      <!-- УРОВЕНЬ 1: Переключатель сетевых контуров (CCD / WSO / ФИХ) -->
-      <div class="border-b border-neutral-900/90 bg-black/90">
-        <div class="max-w-7xl mx-auto px-4 py-1.5 flex items-center justify-between gap-2 overflow-x-auto whitespace-nowrap font-mono text-[10px] sm:text-[11px]">
+      <!-- УРОВЕНЬ 1 (Планшеты и ПК: md+): Переключатель сетевых контуров -->
+      <div class="hidden md:block border-b border-neutral-900/90 bg-black/90">
+        <div class="max-w-7xl mx-auto px-4 py-1.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar whitespace-nowrap font-mono text-[11px]">
           <div class="flex items-center gap-1.5">
-            <span class="text-neutral-600 hidden md:inline mr-1">КОНТУР:</span>
+            <span class="text-neutral-600 hidden lg:inline mr-1">КОНТУР:</span>
             <a
               href="/"
               class:list={[
@@ -207,7 +240,7 @@ const headerBorder =
               [ ТЁМНАЯ СЕТЬ ФИХ // ДЕШИФРОВКА ]
             </a>
           </div>
-          <span class="text-[10px] text-neutral-600 hidden lg:inline">
+          <span class="text-[10px] text-neutral-600 hidden xl:inline">
             {contour === "ccd" && "ИНТРАНЕТ: АКТИВЕН"}
             {contour === "wso" && "ПЕСОЧНИЦА ОВР · ТОЛЬКО ЧТЕНИЕ"}
             {contour === "fih" && "СНИФФЕР ОВР · ДЕШИФРОВКА"}
@@ -215,40 +248,47 @@ const headerBorder =
         </div>
       </div>
 
-      <!-- Основная строка: логотип + поиск + статус -->
-      <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <!-- ОСНОВНАЯ СТРОКА: компактная на телефонах, полная на планшетах и ПК -->
+      <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2.5 sm:gap-4">
 
         <!-- Логотип -->
-        <a href="/" class="flex items-center gap-3 w-full sm:w-auto hover:opacity-80 transition-opacity shrink-0">
+        <a href="/" class="flex items-center gap-2.5 hover:opacity-80 transition-opacity shrink-0 min-h-[36px]">
           <div class:list={[
-            "w-3 h-3 rounded-full animate-pulse",
+            "w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full animate-pulse shrink-0",
             contour === "wso"
               ? "bg-slate-400 shadow-[0_0_10px_rgba(148,163,184,0.8)]"
               : "bg-red-600 shadow-[0_0_10px_rgba(220,38,38,0.8)]",
           ]}></div>
-          <span class="font-mono font-bold text-neutral-100 tracking-wider">
-            {contour === "wso"
-              ? "ОВР // ДАМП WSO"
-              : contour === "fih"
-                ? "ОВР // СЕТЬ ФИХ"
-                : "CCD // TERRITORY"}
-          </span>
+          <div class="flex flex-col leading-none">
+            <span class="font-mono font-bold text-sm sm:text-base text-neutral-100 tracking-wider">
+              {contour === "wso"
+                ? "ОВР // ДАМП WSO"
+                : contour === "fih"
+                  ? "ОВР // СЕТЬ ФИХ"
+                  : "CCD // TERRITORY"}
+            </span>
+            <span class="md:hidden font-mono text-[9px] text-neutral-500 mt-0.5 uppercase tracking-widest">
+              {contour === "ccd" && "ИНТРАНЕТ Т-01 · УР. 4"}
+              {contour === "wso" && "ПЕСОЧНИЦА ОВР · УР. 5+"}
+              {contour === "fih" && "ДЕШИФРОВКА ОВР · УР. 5+"}
+            </span>
+          </div>
         </a>
 
-        <!-- ПОЛНОТЕКСТОВАЯ ПОИСКОВАЯ СТРОКА -->
-        <div class="w-full sm:w-[480px] relative group" id="search-container">
+        <!-- ПОИСКОВАЯ СТРОКА (видна постоянно на планшетах/ПК, на телефонах раскрывается кнопкой) -->
+        <div class="hidden md:block flex-grow max-w-[480px] relative group" id="search-container">
           <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
             <span class="text-neutral-500 font-mono text-sm">&gt;</span>
           </div>
 
           <input
-            type="text"
+            type="search"
             id="search-input"
             autocomplete="off"
             spellcheck="false"
             aria-label="Поиск по базе документов CCD"
-            class="bg-neutral-900/80 border border-neutral-700 text-neutral-200 text-sm rounded focus:ring-red-500 focus:border-red-500 block w-full pl-8 pr-8 p-1.5 font-mono placeholder-neutral-600 outline-none transition-all shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]"
-            placeholder="Поиск по всем контурам: CCD-512, СЛС, Ковальских, WSO..."
+            class="bg-neutral-900/80 border border-neutral-700 text-neutral-200 text-sm rounded focus:ring-red-500 focus:border-red-500 block w-full pl-8 pr-8 py-1.5 font-mono placeholder-neutral-600 outline-none transition-all shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]"
+            placeholder="Поиск: CCD-512, СЛС, Ковальских, WSO, ФИХ..."
           />
 
           <button
@@ -260,50 +300,112 @@ const headerBorder =
             ✕
           </button>
 
-          <!-- ВЫПАДАЮЩИЙ СПИСОК -->
           <div
             id="search-results"
             class="hidden absolute top-full left-0 w-full mt-1 bg-neutral-900/95 border border-neutral-700 rounded shadow-[0_5px_25px_rgba(0,0,0,0.9)] backdrop-blur-md max-h-[70vh] overflow-y-auto z-50"
           ></div>
         </div>
 
-        <!-- Статус допуска / режима песочницы -->
-        <div class="font-mono text-xs hidden sm:flex items-center shrink-0">
-          {contour === "ccd" && (
-            <span class="text-red-500/80 border border-red-900/50 px-2 py-0.5 rounded bg-red-950/20">ДОПУСК: 4</span>
-          )}
-          {contour === "wso" && (
-            <span class="text-slate-200 border border-slate-500 px-2 py-0.5 rounded bg-slate-800/70">ПЕСОЧНИЦА ОВР · УР. 5+</span>
-          )}
-          {contour === "fih" && (
-            <span class="text-red-300 border border-dashed border-red-700 px-2 py-0.5 rounded bg-red-950/40">ДЕШИФРОВКА ОВР · УР. 5+</span>
-          )}
+        <!-- Правая группа: статус (lg+) + кнопки Поиска (mobile) и Меню (mobile/tablet) -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Статус допуска на широких экранах -->
+          <div class="font-mono text-xs hidden lg:flex items-center">
+            {contour === "ccd" && (
+              <span class="text-red-500/80 border border-red-900/50 px-2 py-0.5 rounded bg-red-950/20">ДОПУСК: 4</span>
+            )}
+            {contour === "wso" && (
+              <span class="text-slate-200 border border-slate-500 px-2 py-0.5 rounded bg-slate-800/70">ПЕСОЧНИЦА ОВР · УР. 5+</span>
+            )}
+            {contour === "fih" && (
+              <span class="text-red-300 border border-dashed border-red-700 px-2 py-0.5 rounded bg-red-950/40">ДЕШИФРОВКА ОВР · УР. 5+</span>
+            )}
+          </div>
+
+          <!-- Кнопка поиска для телефонов (< md) -->
+          <button
+            type="button"
+            id="mobile-search-toggle"
+            aria-label="Открыть поиск"
+            aria-expanded="false"
+            class="md:hidden inline-flex items-center justify-center gap-1.5 px-2.5 min-h-[38px] rounded border border-neutral-700 bg-neutral-900/80 text-neutral-200 active:bg-neutral-800 font-mono text-xs"
+          >
+            <svg class="w-3.5 h-3.5 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <span class="hidden sm:inline">ПОИСК</span>
+          </button>
+
+          <!-- Кнопка меню-дравера для телефонов и планшетов (< lg) -->
+          <button
+            type="button"
+            id="drawer-open-btn"
+            aria-label="Открыть меню терминала"
+            aria-controls="mobile-drawer"
+            aria-expanded="false"
+            class="lg:hidden inline-flex items-center justify-center gap-1.5 px-3 min-h-[38px] rounded border border-neutral-700 bg-neutral-900/90 text-neutral-100 active:bg-neutral-800 hover:border-neutral-500 font-mono text-xs"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            <span>МЕНЮ</span>
+          </button>
         </div>
 
       </div>
 
+      <!-- РАСКРЫВАЮЩАЯСЯ СТРОКА ПОИСКА ДЛЯ ТЕЛЕФОНОВ (< md) — text-base (16px) исключает зум в iOS -->
+      <div id="mobile-search-panel" class="hidden md:hidden border-t border-neutral-800 bg-black/95 px-3 py-2.5">
+        <div class="relative" id="mobile-search-container">
+          <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+            <span class="text-red-500 font-mono text-base">&gt;</span>
+          </div>
+          <input
+            type="search"
+            id="mobile-search-input"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Мобильный поиск по базе CCD"
+            class="bg-neutral-900 border border-neutral-700 text-neutral-100 text-base rounded focus:ring-red-500 focus:border-red-500 block w-full pl-8 pr-10 py-2 font-mono placeholder-neutral-500 outline-none"
+            placeholder="CCD-512, СЛС, Ковальских, WSO..."
+          />
+          <button
+            type="button"
+            id="mobile-search-clear"
+            aria-label="Очистить поиск"
+            class="hidden absolute inset-y-0 right-0 flex items-center px-3 text-neutral-400 active:text-white font-mono text-sm"
+          >
+            ✕
+          </button>
+        </div>
+        <div
+          id="mobile-search-results"
+          class="hidden mt-2 bg-neutral-950 border border-neutral-700 rounded max-h-[60vh] overflow-y-auto divide-y divide-neutral-800"
+        ></div>
+      </div>
+
       <!-- Плашка изолированной песочницы для внешних контуров WSO / ФИХ -->
       {contour === "wso" && (
-        <div class="bg-slate-900/90 border-t border-slate-700/70 px-4 py-1.5 font-mono text-[11px] text-slate-300">
-          <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <span><strong class="text-amber-300">⚠ РЕЖИМ ПЕСОЧНИЦЫ ОВР · УР. 5+</strong> — изолированное зеркало перехваченных массивов Синдиката WSO (Форма-W6).</span>
-            <a href="/hub/ovr" class="text-slate-400 hover:text-white underline">← Выйти в Хаб ОВР</a>
+        <div class="bg-slate-900/90 border-t border-slate-700/70 px-3 sm:px-4 py-1.5 font-mono text-[10px] sm:text-[11px] text-slate-300">
+          <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+            <span class="truncate"><strong class="text-amber-300">⚠ ПЕСОЧНИЦА ОВР · УР. 5+</strong> <span class="hidden sm:inline">— изолированное зеркало Синдиката WSO (Форма-W6).</span></span>
+            <a href="/hub/ovr" class="text-slate-300 hover:text-white underline shrink-0">← Хаб ОВР</a>
           </div>
         </div>
       )}
 
       {contour === "fih" && (
-        <div class="bg-red-950/40 border-t border-dashed border-red-900/80 px-4 py-1.5 font-mono text-[11px] text-red-200/90">
-          <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <span><strong class="text-red-400">⚠ КОНТУР ДЕШИФРОВКИ ОВР · УР. 5+</strong> — разрозненные узлы и мёртвые дропы ячеек «Осколков» ФИХ (Форма-F6).</span>
-            <a href="/hub/ovr" class="text-red-300/80 hover:text-white underline">← Выйти в Хаб ОВР</a>
+        <div class="bg-red-950/40 border-t border-dashed border-red-900/80 px-3 sm:px-4 py-1.5 font-mono text-[10px] sm:text-[11px] text-red-200/90">
+          <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+            <span class="truncate"><strong class="text-red-400">⚠ ДЕШИФРОВКА ОВР · УР. 5+</strong> <span class="hidden sm:inline">— мёртвые дропы ячеек «Осколков» ФИХ (Форма-F6).</span></span>
+            <a href="/hub/ovr" class="text-red-300 hover:text-white underline shrink-0">← Хаб ОВР</a>
           </div>
         </div>
       )}
 
-      <!-- УРОВЕНЬ 2: Внутренние хабы сети CCD (4 хаба) ИЛИ разделы песочницы WSO / ФИХ -->
-      <nav aria-label="Навигация контура" class="border-t border-neutral-900/90 bg-black/70">
-        <div class="max-w-7xl mx-auto px-4 py-1.5 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+      <!-- УРОВЕНЬ 2 (Планшеты и ПК: md+): 4 хаба CCD или якорные разделы WSO / ФИХ -->
+      <nav aria-label="Навигация контура" class="hidden md:block border-t border-neutral-900/90 bg-black/70">
+        <div class="max-w-7xl mx-auto px-4 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap">
           {contour === "ccd" && ccdHubs.map((hub) => {
             const isActive = activeHub === hub.id;
             return (
@@ -317,7 +419,8 @@ const headerBorder =
                 ]}
               >
                 <span class={`w-1.5 h-1.5 rounded-full ${hub.dotCls}`}></span>
-                <span>{hub.label}</span>
+                <span class="hidden lg:inline">{hub.label}</span>
+                <span class="lg:hidden">{hub.shortLabel}</span>
               </a>
             );
           })}
@@ -342,20 +445,20 @@ const headerBorder =
         </div>
       </nav>
 
-      <!-- КОНТЕКСТНАЯ ПОДСТРОКА АКТИВНОГО ХАБА CCD -->
+      <!-- КОНТЕКСТНАЯ ПОДСТРОКА АКТИВНОГО ХАБА (компактно на всех экранах при активном хабе) -->
       {contour === "ccd" && activeHub !== "home" && (
         <div class="border-t border-neutral-900/80 bg-[#080808]">
-          <div class="max-w-7xl mx-auto px-4 py-1 flex items-center gap-1 overflow-x-auto whitespace-nowrap">
+          <div class="max-w-7xl mx-auto px-3 sm:px-4 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap">
             {hubSubLinks[activeHub].map((sub) => {
               const isSubActive = currentPath === sub.href;
               return (
                 <a
                   href={sub.href}
                   class:list={[
-                    "font-mono text-[10px] px-2 py-0.5 rounded transition-colors",
+                    "font-mono text-[10px] px-2.5 py-1 rounded transition-colors",
                     isSubActive
-                      ? "bg-neutral-800 text-white font-bold"
-                      : "text-neutral-500 hover:text-neutral-200 hover:bg-neutral-900",
+                      ? "bg-neutral-800 text-white font-bold border border-neutral-700"
+                      : "text-neutral-500 hover:text-neutral-200 hover:bg-neutral-900 border border-transparent",
                   ]}
                 >
                   {sub.label}
@@ -367,42 +470,263 @@ const headerBorder =
       )}
     </header>
 
-    <main class="flex-grow max-w-7xl mx-auto px-4 py-8 w-full">
+    <!-- ВЫДВИЖНОЕ ТЕРМИНАЛЬНОЕ МЕНЮ ДЛЯ ТЕЛЕФОНОВ И ПЛАНШЕТОВ (Drawer) -->
+    <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden" role="dialog" aria-modal="true" aria-label="Навигация терминала">
+      <!-- Подложка -->
+      <div id="drawer-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+
+      <!-- Панель меню -->
+      <aside class="relative ml-auto w-[88vw] max-w-sm h-full bg-[#070707] border-l border-neutral-800 flex flex-col shadow-2xl">
+        <div class="px-4 py-3 border-b border-neutral-800 flex items-center justify-between bg-black">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+            <span class="font-mono font-bold text-xs text-white tracking-widest uppercase">ТЕРМИНАЛ // НАВИГАЦИЯ</span>
+          </div>
+          <button
+            type="button"
+            id="drawer-close-btn"
+            aria-label="Закрыть меню"
+            class="w-9 h-9 rounded border border-neutral-700 text-neutral-300 active:bg-neutral-800 font-mono text-sm flex items-center justify-center"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto px-4 py-4 space-y-5 pb-safe">
+
+          <!-- Блок 1: Переключатель 3 сетевых контуров -->
+          <div class="space-y-2">
+            <span class="font-mono text-[10px] text-neutral-500 uppercase tracking-widest block">СЕТЕВОЙ КОНТУР</span>
+            <div class="grid grid-cols-1 gap-2 font-mono text-xs">
+              <a
+                href="/"
+                class:list={[
+                  "px-3 py-2.5 rounded border flex items-center justify-between min-h-[44px]",
+                  contour === "ccd"
+                    ? "bg-red-950/50 text-red-200 border-red-700 font-bold"
+                    : "bg-neutral-900/60 text-neutral-400 border-neutral-800 active:bg-neutral-800",
+                ]}
+              >
+                <span>[ СЕТЬ CCD // ИНТРАНЕТ Т-01 ]</span>
+                {contour === "ccd" && <span class="text-[10px] text-red-400">АКТИВЕН</span>}
+              </a>
+              <a
+                href="/wso"
+                class:list={[
+                  "px-3 py-2.5 rounded border flex items-center justify-between min-h-[44px]",
+                  contour === "wso"
+                    ? "bg-slate-800 text-slate-100 border-slate-400 font-bold"
+                    : "bg-slate-950/60 text-slate-400 border-slate-800 active:bg-slate-900",
+                ]}
+              >
+                <span>[ ДАМП WSO // ПЕРЕХВАТ ОВР ]</span>
+                {contour === "wso" && <span class="text-[10px] text-amber-300">ПЕСОЧНИЦА</span>}
+              </a>
+              <a
+                href="/fih"
+                class:list={[
+                  "px-3 py-2.5 rounded border border-dashed flex items-center justify-between min-h-[44px]",
+                  contour === "fih"
+                    ? "bg-red-950/60 text-red-200 border-red-600 font-bold"
+                    : "bg-black text-red-400/70 border-red-950 active:bg-red-950/30",
+                ]}
+              >
+                <span>[ ТЁМНАЯ СЕТЬ ФИХ // ДЕШИФРОВКА ]</span>
+                {contour === "fih" && <span class="text-[10px] text-red-400">СНИФФЕР</span>}
+              </a>
+            </div>
+          </div>
+
+          <!-- Блок 2: Если открыт WSO — быстрые якоря -->
+          {contour === "wso" && (
+            <div class="space-y-2 border-t border-slate-800 pt-4">
+              <span class="font-mono text-[10px] text-slate-400 uppercase tracking-widest block">РАЗДЕЛЫ ДАМПА WSO</span>
+              <div class="grid grid-cols-2 gap-1.5 font-mono text-[11px]">
+                {wsoSubLinks.map((item) => (
+                  <a href={item.href} class="drawer-link px-2.5 py-2 rounded bg-slate-900/70 border border-slate-800 text-slate-300 active:bg-slate-800">
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <!-- Блок 2b: Если открыт ФИХ — быстрые якоря -->
+          {contour === "fih" && (
+            <div class="space-y-2 border-t border-red-950 pt-4">
+              <span class="font-mono text-[10px] text-red-400 uppercase tracking-widest block">РАЗДЕЛЫ СЕТИ ФИХ</span>
+              <div class="grid grid-cols-1 gap-1.5 font-mono text-[11px]">
+                {fihSubLinks.map((item) => (
+                  <a href={item.href} class="drawer-link px-3 py-2 rounded bg-red-950/20 border border-dashed border-red-900/70 text-red-300 active:bg-red-950/50">
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <!-- Блок 3: Все 4 внутренних хаба интранета CCD -->
+          <div class="space-y-2 border-t border-neutral-800 pt-4">
+            <span class="font-mono text-[10px] text-neutral-500 uppercase tracking-widest block">ХАБЫ ИНТРАНЕТА CCD</span>
+
+            <a
+              href="/"
+              class:list={[
+                "block px-3 py-2.5 rounded border font-mono text-xs min-h-[42px] flex items-center justify-between",
+                currentPath === "/"
+                  ? "bg-neutral-800 text-white border-neutral-600 font-bold"
+                  : "bg-neutral-900/50 text-neutral-300 border-neutral-800 active:bg-neutral-800",
+              ]}
+            >
+              <span>ТЕРМИНАЛ Т-01 (ГЛАВНАЯ)</span>
+              <span class="text-neutral-500">→</span>
+            </a>
+
+            {drawerHubs.map((hub) => {
+              const isOpen = activeHub === hub.id;
+              return (
+                <details open={isOpen} class="bg-neutral-900/40 border border-neutral-800 rounded overflow-hidden">
+                  <summary class="px-3 py-2.5 cursor-pointer flex items-center justify-between gap-2 min-h-[44px] active:bg-neutral-800/80 select-none">
+                    <span class={`font-mono text-xs font-bold flex items-center gap-2 ${hub.accent}`}>
+                      <span class={`w-2 h-2 rounded-full shrink-0 ${hub.dot}`}></span>
+                      <span>{hub.title}</span>
+                    </span>
+                    <span class="font-mono text-[10px] text-neutral-500">▾</span>
+                  </summary>
+                  <div class="border-t border-neutral-800/80 bg-black/50 p-1.5 space-y-1 font-mono text-[11px]">
+                    {hubSubLinks[hub.id].map((sub) => {
+                      const isSubActive = currentPath === sub.href;
+                      return (
+                        <a
+                          href={sub.href}
+                          class:list={[
+                            "drawer-link block px-2.5 py-2 rounded transition-colors",
+                            isSubActive
+                              ? "bg-neutral-800 text-white font-bold"
+                              : "text-neutral-400 active:bg-neutral-900 hover:text-neutral-200",
+                          ]}
+                        >
+                          {sub.label}
+                        </a>
+                      );
+                    })}
+                  </div>
+                </details>
+              );
+            })}
+          </div>
+
+        </div>
+      </aside>
+    </div>
+
+    <main class="flex-grow max-w-7xl mx-auto px-3 sm:px-4 md:px-6 py-5 sm:py-8 w-full">
       <slot />
     </main>
 
     <footer class:list={[
-      "mt-auto",
+      "mt-auto pb-20 md:pb-0",
       contour === "wso"
         ? "border-t border-slate-800"
         : contour === "fih"
           ? "border-t border-dashed border-red-950"
           : "border-t border-neutral-900",
     ]}>
-      <div class="max-w-7xl mx-auto px-4 py-4 font-mono text-[10px] text-neutral-600 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div class="max-w-7xl mx-auto px-4 py-4 font-mono text-[10px] text-neutral-600 flex flex-col sm:flex-row justify-between items-center gap-1.5 text-center sm:text-left">
         {contour === "ccd" && (
           <>
             <span>СИСТЕМА: СТАБИЛЬНА // ИНТРАНЕТ Т-01</span>
-            <span>ШИФРОВАНИЕ: AES-256-GCM</span>
-            <span>СЕССИЯ: АКТИВНА // УЗЕЛ: ТЕРРИТОРИЯ-1</span>
+            <span class="hidden sm:inline">ШИФРОВАНИЕ: AES-256-GCM</span>
+            <span>УЗЕЛ: ТЕРРИТОРИЯ-1</span>
           </>
         )}
         {contour === "wso" && (
           <>
-            <span class="text-slate-500">КОНТУР: ДАМП WSO (ПЕСОЧНИЦА ОВР · ТОЛЬКО ЧТЕНИЕ)</span>
-            <span class="text-slate-500">ИЗОЛЯЦИЯ ВОЗДУШНОГО ЗАЗОРА: АКТИВНА</span>
+            <span class="text-slate-500">ДАМП WSO (ПЕСОЧНИЦА ОВР · ТОЛЬКО ЧТЕНИЕ)</span>
             <span class="text-slate-500">ПРОТОКОЛ ПЕРЕХВАТА: ОВР-W6</span>
           </>
         )}
         {contour === "fih" && (
           <>
-            <span class="text-red-900">КОНТУР: ТЁМНАЯ СЕТЬ ФИХ (ДЕШИФРОВКА ОВР)</span>
-            <span class="text-neutral-600">ФИЛЬТРАЦИЯ МЕТАДАННЫХ: АКТИВНА</span>
+            <span class="text-red-900">ТЁМНАЯ СЕТЬ ФИХ (ДЕШИФРОВКА ОВР)</span>
             <span class="text-neutral-600">КАНАЛ: МЁРТВЫЕ ДРОПЫ «ОСКОЛКОВ»</span>
           </>
         )}
       </div>
     </footer>
+
+    <!-- Кнопка «Наверх» для длинных документов на телефонах и планшетах -->
+    <button
+      type="button"
+      id="back-to-top"
+      aria-label="Вернуться наверх"
+      class="hidden fixed bottom-20 md:bottom-6 right-4 z-30 w-10 h-10 rounded-full bg-neutral-900/90 border border-neutral-700 text-neutral-300 hover:text-white hover:border-red-600 active:bg-neutral-800 shadow-lg backdrop-blur-sm font-mono text-sm items-center justify-center transition-opacity"
+    >
+      ↑
+    </button>
+
+    <!-- НИЖНЯЯ ПАНЕЛЬ БЫСТРОГО ДОСТУПА ДЛЯ ТЕЛЕФОНОВ (< md) -->
+    <nav
+      aria-label="Нижняя мобильная панель"
+      class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-black/95 backdrop-blur-md border-t border-neutral-800 pb-safe"
+    >
+      <div class="grid grid-cols-5 h-14 font-mono text-[9px] tracking-wider">
+        <a
+          href="/"
+          class:list={[
+            "flex flex-col items-center justify-center gap-1 active:bg-neutral-900",
+            currentPath === "/" ? "text-red-400 font-bold" : "text-neutral-400",
+          ]}
+        >
+          <span class="text-sm leading-none">◉</span>
+          <span>Т-01</span>
+        </a>
+
+        <a
+          href="/objects"
+          class:list={[
+            "flex flex-col items-center justify-center gap-1 active:bg-neutral-900",
+            currentPath === "/objects" || currentPath.startsWith("/obj/") ? "text-cyan-400 font-bold" : "text-neutral-400",
+          ]}
+        >
+          <span class="text-sm leading-none">▤</span>
+          <span>ОБЪЕКТЫ</span>
+        </a>
+
+        <button
+          type="button"
+          id="bottom-search-btn"
+          class="flex flex-col items-center justify-center gap-1 text-neutral-300 active:bg-neutral-900"
+        >
+          <span class="text-sm leading-none">⌕</span>
+          <span>ПОИСК</span>
+        </button>
+
+        <a
+          href={contour === "ccd" ? "/wso" : contour === "wso" ? "/fih" : "/"}
+          class:list={[
+            "flex flex-col items-center justify-center gap-1 active:bg-neutral-900",
+            contour === "wso"
+              ? "text-slate-200 font-bold"
+              : contour === "fih"
+                ? "text-red-400 font-bold"
+                : "text-neutral-400",
+          ]}
+        >
+          <span class="text-sm leading-none">⇄</span>
+          <span>{contour === "ccd" ? "WSO" : contour === "wso" ? "ФИХ" : "CCD"}</span>
+        </a>
+
+        <button
+          type="button"
+          id="bottom-menu-btn"
+          class="flex flex-col items-center justify-center gap-1 text-neutral-300 active:bg-neutral-900"
+        >
+          <span class="text-sm leading-none">☰</span>
+          <span>ХАБЫ</span>
+        </button>
+      </div>
+    </nav>
 
     <script>
       import RAW_INDEX from '../data/search-index.json';
@@ -579,98 +903,101 @@ const headerBorder =
         }
 
         if (idx === -1) {
-          return clean.slice(0, 110) + (clean.length > 110 ? "…" : "");
+          return clean.slice(0, 100) + (clean.length > 100 ? "…" : "");
         }
-        const start = Math.max(0, idx - 40);
-        const end = Math.min(clean.length, idx + 85);
+        const start = Math.max(0, idx - 36);
+        const end = Math.min(clean.length, idx + 78);
         const prefix = start > 0 ? "…" : "";
         const suffix = end < clean.length ? "…" : "";
         return prefix + clean.slice(start, end) + suffix;
       }
 
-      const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
-      const searchResults = document.getElementById('search-results') as HTMLDivElement | null;
-      const searchContainer = document.getElementById('search-container') as HTMLDivElement | null;
-      const searchClear = document.getElementById('search-clear') as HTMLButtonElement | null;
-
-      let activeIdx = -1;
-      let currentLinks: HTMLAnchorElement[] = [];
-
-      function updateActiveHighlight() {
-        currentLinks.forEach((el, idx) => {
-          if (idx === activeIdx) {
-            el.classList.add('bg-neutral-800');
-            el.scrollIntoView({ block: 'nearest' });
-          } else {
-            el.classList.remove('bg-neutral-800');
-          }
-        });
-      }
-
-      function runSearch() {
-        if (!searchInput || !searchResults) return;
-        const query = searchInput.value.trim();
-
-        if (searchClear) {
-          searchClear.classList.toggle('hidden', query.length === 0);
-        }
-
-        if (query.length < 1) {
-          searchResults.classList.add('hidden');
-          currentLinks = [];
-          activeIdx = -1;
-          return;
-        }
-
+      function renderResultsHtml(query: string): string {
         const ranked = INDEX
           .map((item) => ({ doc: item.doc, score: scoreDoc(item, query) }))
           .filter((x) => x.score > 0)
           .sort((a, b) => b.score - a.score)
           .slice(0, 12);
 
-        if (ranked.length > 0) {
-          searchResults.innerHTML = ranked
-            .map(({ doc }) => {
-              const snippet = buildSnippet(doc.text, query);
-              return `
-                <a href="${escapeHtml(doc.url)}" class="search-result-item block px-4 py-3 border-b border-neutral-800 last:border-b-0 hover:bg-neutral-800 transition-colors cursor-pointer group">
-                  <div class="flex justify-between items-center gap-2">
-                    <span class="font-mono font-bold text-red-500 group-hover:text-red-400 text-xs">${escapeHtml(doc.id)}</span>
-                    <span class="text-[10px] font-mono border border-neutral-600 text-neutral-400 px-1.5 py-0.5 rounded shrink-0">${escapeHtml(doc.class)}</span>
-                  </div>
-                  <div class="text-sm text-neutral-200 font-semibold mt-1">${escapeHtml(doc.title)}</div>
-                  ${snippet ? `<div class="text-xs text-neutral-500 mt-1 line-clamp-1">${escapeHtml(snippet)}</div>` : ""}
-                </a>
-              `;
-            })
-            .join('');
-          searchResults.classList.remove('hidden');
-          currentLinks = Array.from(searchResults.querySelectorAll<HTMLAnchorElement>('a.search-result-item'));
-          activeIdx = -1;
-        } else {
-          searchResults.innerHTML = `<div class="px-4 py-3 font-mono text-sm text-neutral-500">&gt; По запросу «${escapeHtml(query)}» документов не найдено.</div>`;
-          searchResults.classList.remove('hidden');
-          currentLinks = [];
-          activeIdx = -1;
+        if (ranked.length === 0) {
+          return `<div class="px-4 py-3 font-mono text-sm text-neutral-500">&gt; По запросу «${escapeHtml(query)}» документов не найдено.</div>`;
         }
+
+        return ranked
+          .map(({ doc }) => {
+            const snippet = buildSnippet(doc.text, query);
+            return `
+              <a href="${escapeHtml(doc.url)}" class="search-result-item block px-4 py-3 border-b border-neutral-800 last:border-b-0 hover:bg-neutral-800 active:bg-neutral-800 transition-colors cursor-pointer group">
+                <div class="flex justify-between items-center gap-2">
+                  <span class="font-mono font-bold text-red-500 group-hover:text-red-400 text-xs">${escapeHtml(doc.id)}</span>
+                  <span class="text-[10px] font-mono border border-neutral-600 text-neutral-400 px-1.5 py-0.5 rounded shrink-0">${escapeHtml(doc.class)}</span>
+                </div>
+                <div class="text-sm text-neutral-200 font-semibold mt-1">${escapeHtml(doc.title)}</div>
+                ${snippet ? `<div class="text-xs text-neutral-500 mt-1 line-clamp-1">${escapeHtml(snippet)}</div>` : ""}
+              </a>
+            `;
+          })
+          .join('');
       }
 
-      if (searchInput && searchResults) {
+      function attachSearchWidget(
+        inputId: string,
+        resultsId: string,
+        clearId: string,
+        containerId: string
+      ) {
+        const input = document.getElementById(inputId) as HTMLInputElement | null;
+        const results = document.getElementById(resultsId) as HTMLDivElement | null;
+        const clearBtn = document.getElementById(clearId) as HTMLButtonElement | null;
+        const container = document.getElementById(containerId) as HTMLElement | null;
+        if (!input || !results) return;
+
+        let activeIdx = -1;
+        let currentLinks: HTMLAnchorElement[] = [];
         let debounce: ReturnType<typeof setTimeout> | undefined;
 
-        searchInput.addEventListener('input', () => {
+        function updateActiveHighlight() {
+          currentLinks.forEach((el, idx) => {
+            if (idx === activeIdx) {
+              el.classList.add('bg-neutral-800');
+              el.scrollIntoView({ block: 'nearest' });
+            } else {
+              el.classList.remove('bg-neutral-800');
+            }
+          });
+        }
+
+        function runSearch() {
+          if (!input || !results) return;
+          const query = input.value.trim();
+          if (clearBtn) clearBtn.classList.toggle('hidden', query.length === 0);
+
+          if (query.length < 1) {
+            results.classList.add('hidden');
+            currentLinks = [];
+            activeIdx = -1;
+            return;
+          }
+
+          results.innerHTML = renderResultsHtml(query);
+          results.classList.remove('hidden');
+          currentLinks = Array.from(results.querySelectorAll<HTMLAnchorElement>('a.search-result-item'));
+          activeIdx = -1;
+        }
+
+        input.addEventListener('input', () => {
           if (debounce) clearTimeout(debounce);
           debounce = setTimeout(runSearch, 90);
         });
 
-        searchInput.addEventListener('focus', () => {
-          if (searchInput.value.trim().length >= 1) runSearch();
+        input.addEventListener('focus', () => {
+          if (input.value.trim().length >= 1) runSearch();
         });
 
-        searchInput.addEventListener('keydown', (e: KeyboardEvent) => {
+        input.addEventListener('keydown', (e: KeyboardEvent) => {
           if (e.key === 'Escape') {
-            searchResults.classList.add('hidden');
-            searchInput.blur();
+            results.classList.add('hidden');
+            input.blur();
             return;
           }
           if (currentLinks.length === 0) return;
@@ -690,18 +1017,98 @@ const headerBorder =
           }
         });
 
-        if (searchClear) {
-          searchClear.addEventListener('click', () => {
-            searchInput.value = '';
+        if (clearBtn) {
+          clearBtn.addEventListener('click', () => {
+            input.value = '';
             runSearch();
-            searchInput.focus();
+            input.focus();
           });
         }
 
         document.addEventListener('click', (e: MouseEvent) => {
-          if (searchContainer && !searchContainer.contains(e.target as Node)) {
-            searchResults.classList.add('hidden');
+          if (container && !container.contains(e.target as Node)) {
+            results.classList.add('hidden');
           }
+        });
+      }
+
+      attachSearchWidget('search-input', 'search-results', 'search-clear', 'search-container');
+      attachSearchWidget('mobile-search-input', 'mobile-search-results', 'mobile-search-clear', 'mobile-search-panel');
+
+      // Mobile Search Panel Toggle
+      const mobileSearchPanel = document.getElementById('mobile-search-panel');
+      const mobileSearchToggle = document.getElementById('mobile-search-toggle');
+      const mobileSearchInput = document.getElementById('mobile-search-input') as HTMLInputElement | null;
+      const bottomSearchBtn = document.getElementById('bottom-search-btn');
+
+      function toggleMobileSearch(forceOpen?: boolean) {
+        if (!mobileSearchPanel) return;
+        const isHidden = mobileSearchPanel.classList.contains('hidden');
+        const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : isHidden;
+        mobileSearchPanel.classList.toggle('hidden', !shouldOpen);
+        mobileSearchToggle?.setAttribute('aria-expanded', String(shouldOpen));
+        if (shouldOpen && mobileSearchInput) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setTimeout(() => mobileSearchInput.focus(), 60);
+        }
+      }
+
+      mobileSearchToggle?.addEventListener('click', () => toggleMobileSearch());
+      bottomSearchBtn?.addEventListener('click', () => {
+        closeDrawer();
+        toggleMobileSearch(true);
+      });
+
+      // Mobile & Tablet Slide-Over Drawer
+      const drawer = document.getElementById('mobile-drawer');
+      const drawerOpenBtn = document.getElementById('drawer-open-btn');
+      const drawerCloseBtn = document.getElementById('drawer-close-btn');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const bottomMenuBtn = document.getElementById('bottom-menu-btn');
+
+      function openDrawer() {
+        if (!drawer) return;
+        drawer.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        drawerOpenBtn?.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        if (!drawer) return;
+        drawer.classList.add('hidden');
+        document.body.style.overflow = '';
+        drawerOpenBtn?.setAttribute('aria-expanded', 'false');
+      }
+
+      drawerOpenBtn?.addEventListener('click', openDrawer);
+      bottomMenuBtn?.addEventListener('click', () => {
+        toggleMobileSearch(false);
+        openDrawer();
+      });
+      drawerCloseBtn?.addEventListener('click', closeDrawer);
+      drawerBackdrop?.addEventListener('click', closeDrawer);
+
+      drawer?.querySelectorAll('a.drawer-link').forEach((link) => {
+        link.addEventListener('click', closeDrawer);
+      });
+
+      document.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          closeDrawer();
+          toggleMobileSearch(false);
+        }
+      });
+
+      // Back to Top Button
+      const backToTop = document.getElementById('back-to-top');
+      if (backToTop) {
+        window.addEventListener('scroll', () => {
+          const show = window.scrollY > 400;
+          backToTop.classList.toggle('hidden', !show);
+          backToTop.classList.toggle('flex', show);
+        }, { passive: true });
+        backToTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
     </script>

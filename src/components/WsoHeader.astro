@@ -25,44 +25,44 @@ const statusColors: Record<Props['statusC'], string> = {
 };
 ---
 
-<div class="mb-3 bg-slate-950/80 border border-slate-700/70 rounded overflow-hidden font-mono">
-  <div class="px-3 py-1 bg-slate-900/90 border-b border-slate-700/70 flex items-center justify-between text-[10px] text-slate-400 tracking-widest uppercase">
-    <span>ПЕРЕХВАЧЕННЫЙ ЗАГОЛОВОК WSO // ФОРМА-W6</span>
-    <span class="text-slate-500 hidden sm:inline">СТАТУС ЗАЧИСТКИ: CLEANSE (C-0 / C-1 / C-2 / C-X)</span>
+<div class="mb-4 bg-slate-950/80 border border-slate-700/70 rounded overflow-hidden font-mono">
+  <div class="px-3 py-1 bg-slate-900/90 border-b border-slate-700/70 flex items-center justify-between gap-2 text-[9px] sm:text-[10px] text-slate-400 tracking-wider sm:tracking-widest uppercase">
+    <span class="truncate">ПЕРЕХВАТ WSO // ФОРМА-W6</span>
+    <span class="text-slate-500 hidden sm:inline shrink-0">CLEANSE (C-0 / C-1 / C-2 / C-X)</span>
   </div>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:gap-px bg-slate-800/70">
-    <div class="bg-[#080b10] px-3 py-1.5">
-      <span class="block text-[9px] text-slate-500 tracking-widest uppercase">1. УЗЕЛ / СЕКТОР</span>
-      <span class="text-xs font-bold text-slate-200">{node}</span>
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-px bg-slate-800/70">
+    <div class="bg-[#080b10] px-2.5 sm:px-3 py-1.5 min-w-0">
+      <span class="block text-[8px] sm:text-[9px] text-slate-500 tracking-wider uppercase">1. УЗЕЛ / СЕКТОР</span>
+      <span class="text-[11px] sm:text-xs font-bold text-slate-200 break-words leading-snug block">{node}</span>
     </div>
-    <div class="bg-[#080b10] px-3 py-1.5">
-      <span class="block text-[9px] text-slate-500 tracking-widest uppercase">2. КВАДРАТ / ТВД</span>
-      <span class="text-xs font-bold text-slate-200">{square}</span>
+    <div class="bg-[#080b10] px-2.5 sm:px-3 py-1.5 min-w-0">
+      <span class="block text-[8px] sm:text-[9px] text-slate-500 tracking-wider uppercase">2. КВАДРАТ / ТВД</span>
+      <span class="text-[11px] sm:text-xs font-bold text-slate-200 break-words leading-snug block">{square}</span>
     </div>
-    <div class="bg-[#080b10] px-3 py-1.5">
-      <span class="block text-[9px] text-slate-500 tracking-widest uppercase">3. КАТЕГОРИЯ</span>
-      <span class="text-xs font-bold text-slate-300">{category}</span>
+    <div class="bg-[#080b10] px-2.5 sm:px-3 py-1.5 min-w-0">
+      <span class="block text-[8px] sm:text-[9px] text-slate-500 tracking-wider uppercase">3. КАТЕГОРИЯ</span>
+      <span class="text-[11px] sm:text-xs font-bold text-slate-300 break-words leading-snug block">{category}</span>
     </div>
-    <div class="bg-[#080b10] px-3 py-1.5">
-      <span class="block text-[9px] text-slate-500 tracking-widest uppercase">4. КОД ПОРАЖЕНИЯ</span>
-      <span class="text-xs font-bold text-red-400">{strikeCode}</span>
+    <div class="bg-[#080b10] px-2.5 sm:px-3 py-1.5 min-w-0">
+      <span class="block text-[8px] sm:text-[9px] text-slate-500 tracking-wider uppercase">4. КОД ПОРАЖЕНИЯ</span>
+      <span class="text-[11px] sm:text-xs font-bold text-red-400 break-words leading-snug block">{strikeCode}</span>
     </div>
-    <div class="bg-[#080b10] px-3 py-1.5">
-      <span class="block text-[9px] text-slate-500 tracking-widest uppercase">5. ДИРЕКТОРАТ</span>
-      <span class="text-xs font-bold text-amber-300">{directorate}</span>
+    <div class="bg-[#080b10] px-2.5 sm:px-3 py-1.5 min-w-0">
+      <span class="block text-[8px] sm:text-[9px] text-slate-500 tracking-wider uppercase">5. ДИРЕКТОРАТ</span>
+      <span class="text-[11px] sm:text-xs font-bold text-amber-300 break-words leading-snug block">{directorate}</span>
     </div>
-    <div class="bg-[#080b10] px-3 py-1.5 flex items-center justify-between gap-2">
-      <div>
-        <span class="block text-[9px] text-slate-500 tracking-widest uppercase">6. СТАТУС C</span>
-        <span class="text-[10px] text-slate-400 leading-tight block" title={statusDescriptions[statusC]}>
+    <div class="bg-[#080b10] px-2.5 sm:px-3 py-1.5 flex items-center justify-between gap-1.5 min-w-0">
+      <div class="min-w-0">
+        <span class="block text-[8px] sm:text-[9px] text-slate-500 tracking-wider uppercase">6. СТАТУС C</span>
+        <span class="text-[9px] sm:text-[10px] text-slate-400 leading-tight block truncate" title={statusDescriptions[statusC]}>
           {statusC === 'C-0' && 'Цель активна'}
-          {statusC === 'C-1' && 'Идёт огневой контакт'}
-          {statusC === 'C-2' && 'Объект и свидетели ликвидированы'}
-          {statusC === 'C-X' && 'Цель перехвачена CCD'}
+          {statusC === 'C-1' && 'Огневой контакт'}
+          {statusC === 'C-2' && 'Ликвидировано'}
+          {statusC === 'C-X' && 'Перехват CCD'}
         </span>
       </div>
       <span
-        class={`px-2 py-0.5 rounded border text-xs font-bold shrink-0 cursor-help ${statusColors[statusC]}`}
+        class={`px-1.5 sm:px-2 py-0.5 rounded border text-[11px] sm:text-xs font-bold shrink-0 cursor-help ${statusColors[statusC]}`}
         title={statusDescriptions[statusC]}
       >
         {statusC}

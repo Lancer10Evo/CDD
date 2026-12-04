@@ -41,44 +41,44 @@ const threatColor = tcUpper.includes('ЭКВАС')
 ---
 
 <div class="mb-6 bg-black/75 border border-neutral-800 rounded overflow-hidden font-mono relative z-10">
-  <div class="px-3 py-1.5 bg-neutral-950 border-b border-neutral-800/90 flex items-center justify-between text-[10px] text-neutral-500 tracking-widest uppercase">
-    <span>РЕКВИЗИТ ДОКУМЕНТА CCD // СТАНДАРТ-6</span>
-    <span class="text-neutral-600 hidden sm:inline">КЛАССИФИКАЦИЯ ОБРАЩЕНИЯ: CLASSIFIED (C-0 — C-4)</span>
+  <div class="px-3 py-1.5 bg-neutral-950 border-b border-neutral-800/90 flex items-center justify-between gap-2 text-[9px] sm:text-[10px] text-neutral-500 tracking-wider sm:tracking-widest uppercase">
+    <span class="truncate">РЕКВИЗИТ CCD // СТАНДАРТ-6</span>
+    <span class="text-neutral-600 hidden sm:inline shrink-0">CLASSIFIED (C-0 — C-4)</span>
   </div>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:gap-px bg-neutral-800/70">
-    <div class="bg-[#090909] px-3 py-2">
-      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase mb-0.5">1. КОМПЛЕКС</span>
-      <span class="text-xs font-bold text-neutral-200">{complex}</span>
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-px bg-neutral-800/70">
+    <div class="bg-[#090909] px-2.5 sm:px-3 py-2 min-w-0">
+      <span class="block text-[8px] sm:text-[9px] text-neutral-500 tracking-wider sm:tracking-widest uppercase mb-0.5">1. КОМПЛЕКС</span>
+      <span class="text-[11px] sm:text-xs font-bold text-neutral-200 break-words leading-snug block">{complex}</span>
     </div>
-    <div class="bg-[#090909] px-3 py-2">
-      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase mb-0.5">2. ЗОНА</span>
-      <span class="text-xs font-bold text-neutral-200">{zone}</span>
+    <div class="bg-[#090909] px-2.5 sm:px-3 py-2 min-w-0">
+      <span class="block text-[8px] sm:text-[9px] text-neutral-500 tracking-wider sm:tracking-widest uppercase mb-0.5">2. ЗОНА</span>
+      <span class="text-[11px] sm:text-xs font-bold text-neutral-200 break-words leading-snug block">{zone}</span>
     </div>
-    <div class="bg-[#090909] px-3 py-2">
-      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase mb-0.5">3. ДОПУСК</span>
-      <span class="text-xs font-bold text-amber-400">{clearance}</span>
+    <div class="bg-[#090909] px-2.5 sm:px-3 py-2 min-w-0">
+      <span class="block text-[8px] sm:text-[9px] text-neutral-500 tracking-wider sm:tracking-widest uppercase mb-0.5">3. ДОПУСК</span>
+      <span class="text-[11px] sm:text-xs font-bold text-amber-400 break-words leading-snug block">{clearance}</span>
     </div>
-    <div class="bg-[#090909] px-3 py-2">
-      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase mb-0.5">4. КЛАСС УГРОЗЫ</span>
-      <span class={`text-xs font-bold ${threatColor}`}>{threatClass}</span>
+    <div class="bg-[#090909] px-2.5 sm:px-3 py-2 min-w-0">
+      <span class="block text-[8px] sm:text-[9px] text-neutral-500 tracking-wider sm:tracking-widest uppercase mb-0.5">4. КЛАСС УГРОЗЫ</span>
+      <span class={`text-[11px] sm:text-xs font-bold break-words leading-snug block ${threatColor}`}>{threatClass}</span>
     </div>
-    <div class="bg-[#090909] px-3 py-2">
-      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase mb-0.5">5. АДРЕСАТ</span>
-      <span class="text-xs font-bold text-neutral-300">{recipient}</span>
+    <div class="bg-[#090909] px-2.5 sm:px-3 py-2 min-w-0">
+      <span class="block text-[8px] sm:text-[9px] text-neutral-500 tracking-wider sm:tracking-widest uppercase mb-0.5">5. АДРЕСАТ</span>
+      <span class="text-[11px] sm:text-xs font-bold text-neutral-300 break-words leading-snug block">{recipient}</span>
     </div>
-    <div class="bg-[#090909] px-3 py-2 flex items-center justify-between gap-2">
-      <div>
-        <span class="block text-[9px] text-neutral-500 tracking-widest uppercase mb-0.5">6. ИНДЕКС C</span>
-        <span class="text-[10px] text-neutral-500 leading-tight block" title={indexDescriptions[indexC]}>
-          {indexC === 'C-0' && 'Открытый в комплексе'}
-          {indexC === 'C-1' && 'Профильный отдел'}
-          {indexC === 'C-2' && 'Без копирования'}
-          {indexC === 'C-3' && 'Шифр + лог доступа'}
-          {indexC === 'C-4' && 'Бумага / уничтожение'}
+    <div class="bg-[#090909] px-2.5 sm:px-3 py-2 flex items-center justify-between gap-1.5 min-w-0">
+      <div class="min-w-0">
+        <span class="block text-[8px] sm:text-[9px] text-neutral-500 tracking-wider sm:tracking-widest uppercase mb-0.5">6. ИНДЕКС C</span>
+        <span class="text-[9px] sm:text-[10px] text-neutral-500 leading-tight block truncate" title={indexDescriptions[indexC]}>
+          {indexC === 'C-0' && 'Открытый'}
+          {indexC === 'C-1' && 'Профильный'}
+          {indexC === 'C-2' && 'Без копий'}
+          {indexC === 'C-3' && 'Шифр + лог'}
+          {indexC === 'C-4' && 'Уничтожить'}
         </span>
       </div>
       <span
-        class={`px-2 py-0.5 rounded border text-xs font-bold shrink-0 cursor-help ${indexColors[indexC]}`}
+        class={`px-1.5 sm:px-2 py-0.5 rounded border text-[11px] sm:text-xs font-bold shrink-0 cursor-help ${indexColors[indexC]}`}
         title={indexDescriptions[indexC]}
       >
         {indexC}

@@ -23,17 +23,17 @@ import DocHeader from '../../components/DocHeader.astro';
             <span class="bg-rose-900/50 text-rose-300 border border-rose-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ЛИЧНОЕ ДЕЛО #02</span>
             <span class="bg-red-950/40 text-red-400 border border-red-900/60 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ОСОБЫЙ КОНТРОЛЬ ОВР (УР. 5)</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-mono font-bold text-white uppercase tracking-tight">д-р Мрия Ковальских</h1>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl break-words font-mono font-bold text-white uppercase tracking-tight">д-р Мрия Ковальских</h1>
           <p class="text-rose-400 font-mono mt-1 text-sm">35 лет (1991 г. р.) · Сектор биохимии и нейроаномалий</p>
           <p class="text-neutral-400 font-mono mt-2 text-xs max-w-2xl">
             Старший научный сотрудник Отдела Науки (Ярус 02 комплекса «Территория-1»)
           </p>
         </div>
 
-        <div class="w-36 h-40 shrink-0 bg-neutral-950 border border-neutral-700 rounded flex flex-col items-center justify-center p-3 text-center font-mono">
-          <div class="w-12 h-12 rounded-full border border-dashed border-neutral-600 flex items-center justify-center text-neutral-600 text-lg mb-2">✕</div>
+        <div class="w-full sm:w-36 h-auto sm:h-40 shrink-0 bg-neutral-950 border border-neutral-700 rounded flex flex-row sm:flex-col items-center justify-start sm:justify-center gap-3 sm:gap-0 p-3 text-left sm:text-center font-mono">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-full border border-dashed border-neutral-600 flex items-center justify-center text-neutral-600 text-base sm:text-lg sm:mb-2">✕</div><div>
           <span class="text-[9px] text-amber-400/90 tracking-widest uppercase">ОГРАНИЧЕННЫЙ КОНТУР</span>
-          <span class="text-[8px] text-neutral-600 mt-1">ПРОТОКОЛ ЗАЩИТЫ ПЕРЕБЕЖЧИКОВ</span>
+          <span class="text-[8px] text-neutral-600 mt-1">ПРОТОКОЛ ЗАЩИТЫ ПЕРЕБЕЖЧИКОВ</span></div>
         </div>
       </div>
     </div>
@@ -49,9 +49,9 @@ import DocHeader from '../../components/DocHeader.astro';
       <section>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-rose-500"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">1. БИОГРАФИЧЕСКАЯ СПРАВКА</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">1. БИОГРАФИЧЕСКАЯ СПРАВКА</h2>
         </div>
-        <div class="space-y-4 text-justify">
+        <div class="space-y-4 text-left md:text-justify">
           <p>Биохимик, специалист по летучим нейроактивным соединениям и микроинженерии органических тканей. В 2017–2020 гг. работала в закрытом теневом подразделении при верхушке Синдиката WSO (биолаборатория отдела «Трофей» Интендантства «Арсенал»), занимавшемся негласной адаптацией аномальной органики под диверсионные задачи.</p>
           <p>Весной 2020 года эвакуирована из ликвидируемой лаборатории WSO <a href="/personnel/artur-kovalskikh" class="text-amber-400 hover:underline">д-ром А. Ковальских</a>, добровольно перешла на сторону CCD и прошла полный цикл фильтрации ОВР. В обмен на амнистию передала документацию по ряду засекреченных разработок Синдиката (материалы отнесены к спецфонду Ур. 6+).</p>
         </div>
@@ -61,7 +61,7 @@ import DocHeader from '../../components/DocHeader.astro';
       <section>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-blue-500"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">2. СПЕЦИАЛИЗАЦИЯ И ОСОБЕННОСТИ</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">2. СПЕЦИАЛИЗАЦИЯ И ОСОБЕННОСТИ</h2>
         </div>
         <ul class="space-y-3 text-sm text-neutral-300">
           <li class="bg-neutral-900/40 border border-neutral-800 p-4 rounded">
@@ -94,7 +94,7 @@ import DocHeader from '../../components/DocHeader.astro';
       <section>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-neutral-500"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">3. СЕМЕЙНОЕ ПОЛОЖЕНИЕ</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">3. СЕМЕЙНОЕ ПОЛОЖЕНИЕ</h2>
         </div>
         <div class="bg-neutral-900/50 border border-neutral-800 p-5 rounded text-sm text-neutral-300">
           Состоит в добровольном зарегистрированном браке с <a href="/personnel/artur-kovalskikh" class="text-amber-400 hover:underline">д-ром А. Ковальских</a> с 2023 года. По заключению ОВР от 14.06.2023 брак признан подлинным, не создающим угрозы сговора и повышающим психологическую устойчивость обоих сотрудников в условиях закрытого объекта.

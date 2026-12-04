@@ -1,0 +1,18 @@
+{
+  "name": "CCD Territory-1 // Терминал",
+  "short_name": "CCD T-01",
+  "description": "Интранет-терминал комплекса «Территория-1» и контуры перехватов ОВР.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

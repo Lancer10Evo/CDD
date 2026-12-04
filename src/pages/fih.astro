@@ -18,14 +18,14 @@ import FihHeader from '../components/FihHeader.astro';
 
     <!-- Заголовок документа -->
     <div class="mb-10 border-b border-red-900/30 pb-6 relative overflow-hidden">
-      <div class="absolute top-0 right-0 opacity-[0.06] pointer-events-none select-none font-mono text-8xl sm:text-9xl font-bold text-red-600 leading-none">
+      <div class="absolute top-0 right-0 opacity-[0.06] pointer-events-none select-none font-mono text-8xl sm:text-6xl sm:text-8xl md:text-9xl font-bold text-red-600 leading-none">
         ФИХ
       </div>
       <div class="flex items-center gap-3 mb-4 relative z-10 flex-wrap">
         <span class="text-red-100 bg-red-900 border border-red-500 px-2 py-0.5 text-xs font-mono rounded font-bold shadow-[0_0_10px_rgba(220,38,38,0.5)]">ORG-001</span>
         <span class="text-red-500 font-mono text-xs uppercase tracking-widest animate-pulse">Аналитическая сводка ОВР · Враждебная структура</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-mono font-bold text-neutral-100 uppercase tracking-tight mb-4 relative z-10">
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl break-words font-mono font-bold text-neutral-100 uppercase tracking-tight mb-4 relative z-10">
         Фронт Истинного Хаоса (ФИХ)
       </h1>
 
@@ -38,10 +38,10 @@ import FihHeader from '../components/FihHeader.astro';
     <div class="space-y-12 relative z-10">
 
       <!-- 1. Идеологический треугольник -->
-      <section id="triangle" class="scroll-mt-36">
+      <section id="triangle" class="scroll-mt-24 md:scroll-mt-36">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-red-600"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">1. Идеологический треугольник</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">1. Идеологический треугольник</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-xs">
@@ -61,17 +61,17 @@ import FihHeader from '../components/FihHeader.astro';
       </section>
 
       <!-- 2. Происхождение -->
-      <section id="origin" class="scroll-mt-36">
+      <section id="origin" class="scroll-mt-24 md:scroll-mt-36">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-amber-500"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">2. Происхождение: две волны формирования</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">2. Происхождение: две волны формирования</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
           <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded space-y-2.5">
             <span class="text-[10px] font-mono text-amber-400 border border-amber-900/50 px-2 py-0.5 rounded bg-amber-950/30">ПЕРВАЯ ВОЛНА · 1978 / 1991–1992</span>
             <h3 class="font-mono font-bold text-white text-base uppercase">Старая гвардия раскола</h3>
-            <p class="text-sm text-neutral-300 leading-relaxed text-justify">
+            <p class="text-sm text-neutral-300 leading-relaxed text-left md:text-justify">
               Первые пятьдесят лет CCD действовало в полной автономии от государств. Когда в 1978 году (и повторно в 1991–1992 гг.) Президиум № 1–5 заключил <a href="/about" class="text-amber-400 hover:underline">Закрытый Пакт</a> с властями и силовиками, часть опытных командиров МОГ, учёных и инженеров сочла это предательством изначального курса 1920 года. Они ушли в подполье с частью архивов, кодов доступа и мобильных объектов.
             </p>
           </div>
@@ -79,7 +79,7 @@ import FihHeader from '../components/FihHeader.astro';
           <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded space-y-2.5">
             <span class="text-[10px] font-mono text-red-400 border border-red-900/50 px-2 py-0.5 rounded bg-red-950/30">ВТОРАЯ ВОЛНА · ПОСТОЯННЫЙ ПРИТОК</span>
             <h3 class="font-mono font-bold text-white text-base uppercase">Кадровая подпитка от режима CCD</h3>
-            <p class="text-sm text-neutral-300 leading-relaxed text-justify">
+            <p class="text-sm text-neutral-300 leading-relaxed text-left md:text-justify">
               Жёсткий внутренний режим самого CCD непрерывно кормит врага кадрами: дезертиры МОД, бывшие сотрудники Ур. 1–4, не принявшие практику списания людей в Ур. 0 (94% смертности), крио-капсул и тотальной слежки ОВР, а также беглые «расходники» и наёмники. Этим объясняется знание планировок «Территорий», кодов и наличие спящих «кротов» внутри комплекса.
             </p>
           </div>
@@ -91,13 +91,13 @@ import FihHeader from '../components/FihHeader.astro';
       </section>
 
       <!-- 3. Сетевая структура и тактика -->
-      <section id="cells" class="scroll-mt-36">
+      <section id="cells" class="scroll-mt-24 md:scroll-mt-36">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-orange-500"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">3. Сетевая структура («Осколки») и тактика</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">3. Сетевая структура («Осколки») и тактика</h2>
         </div>
 
-        <p class="text-sm text-neutral-300 mb-5 leading-relaxed text-justify">
+        <p class="text-sm text-neutral-300 mb-5 leading-relaxed text-left md:text-justify">
           В открытом бою против бронетехники <a href="/yura-3" class="text-orange-400 hover:underline">МОГ «Юра-3»</a> и авиации WSO у ФИХ нет шансов — танки и истребители им не нужны. Их сила — сетевая децентрализация: <strong>автономные ячейки («Осколки») по 15–40 человек</strong>, не знающие координат и состава соседних групп. Сеть разделена на три специализированных контура:
         </p>
 
@@ -156,10 +156,10 @@ import FihHeader from '../components/FihHeader.astro';
       </section>
 
       <!-- 4. Утилитарная классификация ФИХ -->
-      <section id="trophies" class="scroll-mt-36">
+      <section id="trophies" class="scroll-mt-24 md:scroll-mt-36">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-purple-500"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">4. Утилитарная классификация трофеев ФИХ («Как применить»)</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">4. Утилитарная классификация трофеев ФИХ («Как применить»)</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
@@ -183,10 +183,10 @@ import FihHeader from '../components/FihHeader.astro';
       </section>
 
       <!-- 5. Документооборот ФИХ -->
-      <section id="intercepts" class="scroll-mt-36">
+      <section id="intercepts" class="scroll-mt-24 md:scroll-mt-36">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-neutral-500"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">5. Служебная маркировка ФИХ (Форма-F6) и перехваты ОВР</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">5. Служебная маркировка ФИХ (Форма-F6) и перехваты ОВР</h2>
         </div>
 
         <p class="text-sm text-neutral-400 mb-4 leading-relaxed">

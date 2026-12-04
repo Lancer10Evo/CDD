@@ -18,14 +18,14 @@ import DocHeader from '../components/DocHeader.astro';
     />
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative overflow-hidden">
-      <div class="absolute top-2 right-0 opacity-[0.07] pointer-events-none select-none font-mono text-6xl sm:text-8xl font-bold text-amber-600 leading-none">
+      <div class="absolute top-2 right-0 opacity-[0.07] pointer-events-none select-none font-mono text-6xl sm:text-5xl sm:text-7xl md:text-8xl font-bold text-amber-600 leading-none">
         01–06
       </div>
       <div class="flex items-center gap-3 mb-3 relative z-10">
         <span class="bg-amber-900/50 text-amber-400 border border-amber-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">СТРУКТУРНЫЙ ДОКУМЕНТ</span>
         <span class="bg-neutral-800 text-neutral-400 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">SYS-001-F</span>
       </div>
-      <h1 class="text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10 pr-24 sm:pr-44">Анатомия комплекса</h1>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl break-words font-mono font-bold text-white uppercase tracking-tight relative z-10 pr-0 sm:pr-32 md:pr-44">Анатомия комплекса</h1>
       <p class="text-neutral-500 font-mono mt-2 text-sm max-w-2xl relative z-10">«Территория-1». Шесть этажей вглубь земной коры. Чем ниже — тем выше угроза и допуск.</p>
     </div>
 
@@ -35,9 +35,9 @@ import DocHeader from '../components/DocHeader.astro';
       <section>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-amber-500"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">ОБЩИЕ ПРИНЦИПЫ</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">ОБЩИЕ ПРИНЦИПЫ</h2>
         </div>
-        <div class="space-y-4 text-justify">
+        <div class="space-y-4 text-left md:text-justify">
           <p>Комплекс «Территория-1» представляет собой многоуровневую подземную структуру, возведённую в условиях вечной мерзлоты. Штатная численность постоянного личного состава главного комплекса составляет порядка <strong>12 500 человек</strong>: основу (~9 300 чел.) формируют научный, медицинский, инженерный, логистический и обеспечивающий персонал, а силовой контур (~3 200 чел.) — гарнизонные отряды ОБВ/ООТ и дежурные смены подразделений МОД, базирующиеся на объекте.</p>
           <p>Перемещение между этажами осуществляется через многоступенчатые шлюзовые системы. Автоматическая изоляция любого яруса обеспечивается в течение 8–12 секунд. При полном нарушении условий содержания нижние этажи подлежат герметизации на неопределённый срок, в том числе с допущением утраты личного состава, находящегося в изолированной зоне.</p>
         </div>
@@ -48,13 +48,13 @@ import DocHeader from '../components/DocHeader.astro';
         <div class="flex items-center gap-4 mb-5">
           <div class="w-16 h-16 flex items-center justify-center bg-neutral-900 border border-neutral-700 rounded font-mono text-3xl font-bold text-neutral-400">01</div>
           <div>
-            <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">Входная зона</h2>
+            <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">Входная зона</h2>
             <p class="text-sm font-mono text-neutral-500">Допуск: Ур. 1+</p>
           </div>
         </div>
         <div class="bg-neutral-900/40 border border-neutral-800 p-6 rounded space-y-4">
-          <p class="text-justify">Первый рубеж обороны и административный фасад комплекса. Здесь располагаются контрольно-пропускные пункты, административные блоки аппарата управления и защищённые узлы спецсвязи с Руководителями № 1–25 (сами Руководители на «Территории-1» постоянно не размещаются), столовые, казармы гарнизона, оружейные и комнаты отдыха.</p>
-          <p class="text-justify">Коридоры длинные, серые, плохо освещённые. Постоянный запах оружейной смазки, озона и дезинфекции. Камеры наблюдения установлены с избытком. Любое отклонение от маршрута фиксируется.</p>
+          <p class="text-left md:text-justify">Первый рубеж обороны и административный фасад комплекса. Здесь располагаются контрольно-пропускные пункты, административные блоки аппарата управления и защищённые узлы спецсвязи с Руководителями № 1–25 (сами Руководители на «Территории-1» постоянно не размещаются), столовые, казармы гарнизона, оружейные и комнаты отдыха.</p>
+          <p class="text-left md:text-justify">Коридоры длинные, серые, плохо освещённые. Постоянный запах оружейной смазки, озона и дезинфекции. Камеры наблюдения установлены с избытком. Любое отклонение от маршрута фиксируется.</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
             <div class="bg-black/60 p-3 rounded border border-neutral-800">
               <span class="text-[10px] font-mono text-red-500 block mb-1">ГАРНИЗОН</span>
@@ -73,14 +73,14 @@ import DocHeader from '../components/DocHeader.astro';
         <div class="flex items-center gap-4 mb-5">
           <div class="w-16 h-16 flex items-center justify-center bg-neutral-900 border border-neutral-700 rounded font-mono text-3xl font-bold text-neutral-400">02</div>
           <div>
-            <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">Лабораторный ярус</h2>
+            <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">Лабораторный ярус</h2>
             <p class="text-sm font-mono text-neutral-500">Допуск: Ур. 2+</p>
           </div>
         </div>
         <div class="bg-neutral-900/40 border border-neutral-800 p-6 rounded space-y-4">
-          <p class="text-justify">Инфраструктурное и научное сердце комплекса. Здесь находятся основные лаборатории Отдела Науки, Отдел Просвещения, генераторные залы, водоочистные станции, серверные узлы и системы жизнеобеспечения.</p>
-          <p class="text-justify">Постоянный низкочастотный гул. Тысячи кабелей и труб тянутся по потолкам и стенам, питая системы сдерживания нижних этажей. Несмотря на высокое тепловыделение генераторов и серверных стоек, средняя температура на ярусе ниже, чем на первом — сказывается непосредственное залегание в толще вечной мерзлоты и работа усиленных промышленных контуров принудительного охлаждения серверных залов.</p>
-          <p class="text-justify">Большинство сотрудников Ур. 2–4 проводят здесь основную часть рабочего времени. Доступ в отдельные секторы ограничен даже для старшего научного персонала.</p>
+          <p class="text-left md:text-justify">Инфраструктурное и научное сердце комплекса. Здесь находятся основные лаборатории Отдела Науки, Отдел Просвещения, генераторные залы, водоочистные станции, серверные узлы и системы жизнеобеспечения.</p>
+          <p class="text-left md:text-justify">Постоянный низкочастотный гул. Тысячи кабелей и труб тянутся по потолкам и стенам, питая системы сдерживания нижних этажей. Несмотря на высокое тепловыделение генераторов и серверных стоек, средняя температура на ярусе ниже, чем на первом — сказывается непосредственное залегание в толще вечной мерзлоты и работа усиленных промышленных контуров принудительного охлаждения серверных залов.</p>
+          <p class="text-left md:text-justify">Большинство сотрудников Ур. 2–4 проводят здесь основную часть рабочего времени. Доступ в отдельные секторы ограничен даже для старшего научного персонала.</p>
         </div>
       </section>
 
@@ -89,15 +89,15 @@ import DocHeader from '../components/DocHeader.astro';
         <div class="flex items-center gap-4 mb-5">
           <div class="w-16 h-16 flex items-center justify-center bg-neutral-900 border border-neutral-700 rounded font-mono text-3xl font-bold text-neutral-400">03</div>
           <div>
-            <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">Зона Б/С (ЗБС)</h2>
+            <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">Зона Б/С (ЗБС)</h2>
             <p class="text-sm font-mono text-neutral-500">Допуск: Ур. 3+</p>
           </div>
         </div>
         <div class="bg-neutral-900/40 border border-neutral-800 p-6 rounded space-y-4 relative overflow-hidden">
           <div class="absolute right-4 bottom-2 text-8xl font-mono font-bold text-white/[0.03] pointer-events-none select-none">ЗБС</div>
-          <p class="text-justify relative z-10">Зона Безопасного Содержания. Основной массив камер с объектами классов «Безопасный», «Галилесус» и стабильной частью класса «Персило». Сотни камер разного типа: стандартные, усиленные, криогенные, акустически изолированные, пространственно-стабилизированные.</p>
-          <p class="text-justify relative z-10">В отдельном секторе этажа расположены крио-капсулы. Здесь в анабиозе содержатся дезертиры, осуждённые и приговорённые лица, ожидающие перевода в категорию Расходного контингента (Ур. 0). Перевод осуществляется исключительно по решению Военного Трибунала.</p>
-          <p class="text-justify relative z-10">Регламентные перестановки и извлечение объектов на 3-м ярусе обеспечиваются гарнизоном ОБВ при сопровождении дежурных смен МОГ «Борис-7» и профильных групп.</p>
+          <p class="text-left md:text-justify relative z-10">Зона Безопасного Содержания. Основной массив камер с объектами классов «Безопасный», «Галилесус» и стабильной частью класса «Персило». Сотни камер разного типа: стандартные, усиленные, криогенные, акустически изолированные, пространственно-стабилизированные.</p>
+          <p class="text-left md:text-justify relative z-10">В отдельном секторе этажа расположены крио-капсулы. Здесь в анабиозе содержатся дезертиры, осуждённые и приговорённые лица, ожидающие перевода в категорию Расходного контингента (Ур. 0). Перевод осуществляется исключительно по решению Военного Трибунала.</p>
+          <p class="text-left md:text-justify relative z-10">Регламентные перестановки и извлечение объектов на 3-м ярусе обеспечиваются гарнизоном ОБВ при сопровождении дежурных смен МОГ «Борис-7» и профильных групп.</p>
         </div>
       </section>
 
@@ -106,14 +106,14 @@ import DocHeader from '../components/DocHeader.astro';
         <div class="flex items-center gap-4 mb-5">
           <div class="w-16 h-16 flex items-center justify-center bg-amber-950/40 border border-amber-900/50 rounded font-mono text-3xl font-bold text-amber-500">04</div>
           <div>
-            <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">Зона Среднего Содержания (ЗСС)</h2>
+            <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">Зона Среднего Содержания (ЗСС)</h2>
             <p class="text-sm font-mono text-amber-400/80">Допуск: Ур. 4+</p>
           </div>
         </div>
         <div class="bg-amber-950/10 border border-amber-900/30 p-6 rounded space-y-4">
-          <p class="text-justify">Этаж для объектов, которые уже выходили за рамки стандартных камер ЗБС или обладают свойствами, требующими усиленного контроля. Здесь содержатся аномалии класса «Персило» повышенной опасности, «Таумпер» и часть «Нимиспер», не требующие индивидуальных бункеров ЗТС.</p>
-          <p class="text-justify">Камеры усилены дополнительными слоями защиты: активные поля, резервные системы схлопывания, независимые контуры питания. Многие объекты находятся в режиме постоянного наблюдения — за каждым закреплён дежурный оператор.</p>
-          <p class="text-justify">Именно на 4-м этаже чаще всего происходят инциденты, требующие вмешательства МОГ «Борис-7». Доступ персонала строго ограничен, все перемещения логируются с повышенным приоритетом.</p>
+          <p class="text-left md:text-justify">Этаж для объектов, которые уже выходили за рамки стандартных камер ЗБС или обладают свойствами, требующими усиленного контроля. Здесь содержатся аномалии класса «Персило» повышенной опасности, «Таумпер» и часть «Нимиспер», не требующие индивидуальных бункеров ЗТС.</p>
+          <p class="text-left md:text-justify">Камеры усилены дополнительными слоями защиты: активные поля, резервные системы схлопывания, независимые контуры питания. Многие объекты находятся в режиме постоянного наблюдения — за каждым закреплён дежурный оператор.</p>
+          <p class="text-left md:text-justify">Именно на 4-м этаже чаще всего происходят инциденты, требующие вмешательства МОГ «Борис-7». Доступ персонала строго ограничен, все перемещения логируются с повышенным приоритетом.</p>
           <div class="bg-black/50 p-4 rounded border border-amber-900/40 mt-2">
             <span class="text-[10px] font-mono text-amber-500 block mb-1">ПРОТОКОЛ ИЗОЛЯЦИИ</span>
             <p class="text-xs text-neutral-400">При срабатывании тревоги уровня «Код: Красный» или выше этаж автоматически герметизируется. Автоматическое открытие шлюзов по таймеру запрещено регламентом: разгерметизация допускается исключительно по ручному приказу Ур. 5+ после полного дистанционного сканирования яруса, захода разведгруппы МОГ и подтверждения отсутствия угрозы.</p>
@@ -126,14 +126,14 @@ import DocHeader from '../components/DocHeader.astro';
         <div class="flex items-center gap-4 mb-5">
           <div class="w-16 h-16 flex items-center justify-center bg-red-950/40 border border-red-900/50 rounded font-mono text-3xl font-bold text-red-500">05</div>
           <div>
-            <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">Зона Тяжёлого Содержания (ЗТС)</h2>
+            <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">Зона Тяжёлого Содержания (ЗТС)</h2>
             <p class="text-sm font-mono text-red-400/80">Допуск: Ур. 5+</p>
           </div>
         </div>
         <div class="bg-red-950/10 border border-red-900/30 p-6 rounded space-y-4">
-          <p class="text-justify">Этаж максимального сдерживания. Сюда помещают объекты, способные нарушать условия содержания, влиять на пространство, психику или материю на критическом уровне. Большинство объектов класса «Нимиспер» и все подтверждённые «Эквас»-угрозы находятся именно здесь.</p>
-          <p class="text-justify">Камеры ЗТС — многослойные, с независимым энергопитанием, системами принудительного схлопывания и возможностью полной изоляции сектора. Часть камер спроектирована индивидуально под конкретный объект.</p>
-          <p class="text-justify">Работа на 5-м этаже требует постоянного присутствия профильных МОГ. Инциденты здесь почти всегда заканчиваются привлечением МОГ «Юра-3», а в крайних случаях — МОГ «Иридий-22».</p>
+          <p class="text-left md:text-justify">Этаж максимального сдерживания. Сюда помещают объекты, способные нарушать условия содержания, влиять на пространство, психику или материю на критическом уровне. Большинство объектов класса «Нимиспер» и все подтверждённые «Эквас»-угрозы находятся именно здесь.</p>
+          <p class="text-left md:text-justify">Камеры ЗТС — многослойные, с независимым энергопитанием, системами принудительного схлопывания и возможностью полной изоляции сектора. Часть камер спроектирована индивидуально под конкретный объект.</p>
+          <p class="text-left md:text-justify">Работа на 5-м этаже требует постоянного присутствия профильных МОГ. Инциденты здесь почти всегда заканчиваются привлечением МОГ «Юра-3», а в крайних случаях — МОГ «Иридий-22».</p>
           <div class="bg-black/50 p-4 rounded border border-red-900/40 mt-2">
             <span class="text-[10px] font-mono text-red-500 block mb-1">ОСОБЕННОСТИ</span>
             <p class="text-xs text-neutral-400">Некоторые сектора оборудованы системами принудительного самоуничтожения. Активация возможна как вручную (Ур. 6+), так и автоматически при критическом нарушении условий. Выживших в зоне срабатывания не предполагается.</p>
@@ -146,12 +146,12 @@ import DocHeader from '../components/DocHeader.astro';
         <div class="flex items-center gap-4 mb-5">
           <div class="w-16 h-16 flex items-center justify-center bg-purple-950/50 border border-purple-800/60 rounded font-mono text-3xl font-bold text-purple-400 animate-pulse">06</div>
           <div>
-            <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">Реакторный и оружейный ярус</h2>
+            <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">Реакторный и оружейный ярус</h2>
             <p class="text-sm font-mono text-purple-400/80">Допуск: Ур. 6+</p>
           </div>
         </div>
         <div class="bg-purple-950/15 border border-purple-900/40 p-6 rounded space-y-5">
-          <p class="text-justify">Самый глубокий и самый охраняемый этаж комплекса. Здесь располагаются два критически важных узла:</p>
+          <p class="text-left md:text-justify">Самый глубокий и самый охраняемый этаж комплекса. Здесь располагаются два критически важных узла:</p>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="bg-black/60 border border-purple-900/50 p-5 rounded">
@@ -178,9 +178,55 @@ import DocHeader from '../components/DocHeader.astro';
       <section>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-neutral-600"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">СВОДНАЯ ТАБЛИЦА</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">СВОДНАЯ ТАБЛИЦА</h2>
         </div>
-        <div class="overflow-x-auto">
+        <!-- Мобильная сводка этажей -->
+        <div class="md:hidden space-y-2.5 font-mono text-xs">
+          <div class="bg-neutral-900/50 border border-neutral-800 p-3.5 rounded flex items-start justify-between gap-3">
+            <div>
+              <span class="text-white font-bold block">01 · Входная зона</span>
+              <span class="text-neutral-400 font-sans text-xs block mt-1">КПП, аппарат управления, гарнизон, жилые блоки</span>
+            </div>
+            <span class="text-[10px] border border-neutral-700 text-neutral-400 px-1.5 py-0.5 rounded shrink-0">УР. 1+</span>
+          </div>
+          <div class="bg-neutral-900/50 border border-neutral-800 p-3.5 rounded flex items-start justify-between gap-3">
+            <div>
+              <span class="text-white font-bold block">02 · Лабораторный ярус</span>
+              <span class="text-neutral-400 font-sans text-xs block mt-1">Наука, Просвещение, инфраструктура, жизнеобеспечение</span>
+            </div>
+            <span class="text-[10px] border border-neutral-700 text-neutral-400 px-1.5 py-0.5 rounded shrink-0">УР. 2+</span>
+          </div>
+          <div class="bg-neutral-900/50 border border-neutral-800 p-3.5 rounded flex items-start justify-between gap-3">
+            <div>
+              <span class="text-white font-bold block">03 · ЗБС</span>
+              <span class="text-neutral-400 font-sans text-xs block mt-1">Основное содержание («Безопасный», «Галилесус», «Персило»), крио-капсулы Ур. 0</span>
+            </div>
+            <span class="text-[10px] border border-neutral-700 text-neutral-400 px-1.5 py-0.5 rounded shrink-0">УР. 3+</span>
+          </div>
+          <div class="bg-amber-950/15 border border-amber-900/40 p-3.5 rounded flex items-start justify-between gap-3">
+            <div>
+              <span class="text-amber-400 font-bold block">04 · Зона Среднего Содержания (ЗСС)</span>
+              <span class="text-neutral-400 font-sans text-xs block mt-1">Усиленное сдерживание, объекты повышенной опасности</span>
+            </div>
+            <span class="text-[10px] border border-amber-800 text-amber-400 px-1.5 py-0.5 rounded shrink-0">УР. 4+</span>
+          </div>
+          <div class="bg-red-950/15 border border-red-900/40 p-3.5 rounded flex items-start justify-between gap-3">
+            <div>
+              <span class="text-red-400 font-bold block">05 · Зона Тяжёлого Содержания (ЗТС)</span>
+              <span class="text-neutral-400 font-sans text-xs block mt-1">Максимальное сдерживание, «Нимиспер» / «Эквас»</span>
+            </div>
+            <span class="text-[10px] border border-red-800 text-red-400 px-1.5 py-0.5 rounded shrink-0">УР. 5+</span>
+          </div>
+          <div class="bg-purple-950/20 border border-purple-900/50 p-3.5 rounded flex items-start justify-between gap-3">
+            <div>
+              <span class="text-purple-400 font-bold block">06 · Реакторный и оружейный</span>
+              <span class="text-neutral-400 font-sans text-xs block mt-1">Главный реактор, лаборатория «Импульс-М» (ХИД-М)</span>
+            </div>
+            <span class="text-[10px] border border-purple-800 text-purple-300 px-1.5 py-0.5 rounded shrink-0">УР. 6+</span>
+          </div>
+        </div>
+
+        <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-sm font-mono border-collapse">
             <thead>
               <tr class="border-b border-neutral-700 text-left text-neutral-500">

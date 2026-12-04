@@ -23,7 +23,7 @@ import DocHeader from '../../components/DocHeader.astro';
             <span class="bg-amber-900/50 text-amber-400 border border-amber-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ЛИЧНОЕ ДЕЛО #01</span>
             <span class="bg-red-950/40 text-red-400 border border-red-900/60 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ОСОБЫЙ КОНТРОЛЬ ОВР (УР. 5)</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-mono font-bold text-white uppercase tracking-tight">д-р Артур Ковальских</h1>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl break-words font-mono font-bold text-white uppercase tracking-tight">д-р Артур Ковальских</h1>
           <p class="text-amber-400 font-mono mt-1 text-sm">Оперативный позывной: «Штиль» · 54 года (1972 г. р.)</p>
           <p class="text-neutral-400 font-mono mt-2 text-xs max-w-2xl">
             Старший методист тактического противодействия (Отдел Науки / прикомандирован к МОД)
@@ -31,10 +31,10 @@ import DocHeader from '../../components/DocHeader.astro';
         </div>
 
         <!-- Заретушированное фото ОВР -->
-        <div class="w-36 h-40 shrink-0 bg-neutral-950 border border-neutral-700 rounded flex flex-col items-center justify-center p-3 text-center font-mono">
-          <div class="w-12 h-12 rounded-full border border-dashed border-neutral-600 flex items-center justify-center text-neutral-600 text-lg mb-2">✕</div>
+        <div class="w-full sm:w-36 h-auto sm:h-40 shrink-0 bg-neutral-950 border border-neutral-700 rounded flex flex-row sm:flex-col items-center justify-start sm:justify-center gap-3 sm:gap-0 p-3 text-left sm:text-center font-mono">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-full border border-dashed border-neutral-600 flex items-center justify-center text-neutral-600 text-base sm:text-lg sm:mb-2">✕</div><div>
           <span class="text-[9px] text-red-400/90 tracking-widest uppercase">ФОТО ЗАРЕТУШИРОВАНО</span>
-          <span class="text-[8px] text-neutral-600 mt-1">ОРДЕР WSO НА ЛИКВИДАЦИЮ</span>
+          <span class="text-[8px] text-neutral-600 mt-1">ОРДЕР WSO НА ЛИКВИДАЦИЮ</span></div>
         </div>
       </div>
     </div>
@@ -50,9 +50,9 @@ import DocHeader from '../../components/DocHeader.astro';
       <section>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-amber-500"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">1. БИОГРАФИЧЕСКАЯ СПРАВКА</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">1. БИОГРАФИЧЕСКАЯ СПРАВКА</h2>
         </div>
-        <div class="space-y-4 text-justify">
+        <div class="space-y-4 text-left md:text-justify">
           <p>Бывший старший специалист-ликвидатор ударного крыла Синдиката WSO (профиль L-1; специализация — дистанционная нейтрализация гуманоидных аномалий и субъектов локального сдвига). Имеет старую академическую степень в области прикладной баллистики и военной токсикологии (используется как штатное прикрытие в реестрах Отдела Науки).</p>
           <p>Весной 2020 года, отказавшись исполнить приказ о зачистке скомпрометированной закрытой биолаборатории WSO и подпав после контакта со «Срывником» (СЛС) под регламент списания в штрафной авангард «Меченые», сорвал зачистку и организовал побег совместно с <a href="/personnel/mria-kovalskikh" class="text-rose-400 hover:underline">д-ром М. Ковальских</a>. Через резидентуру <a href="/olga-19" class="text-neutral-200 hover:underline">МОГ «Ольга-19»</a> передал CCD массив внутренних протоколов WSO (включая систему классификации L-1–L-5), на основании чего принят в штат под новой фамилией.</p>
         </div>
@@ -62,7 +62,7 @@ import DocHeader from '../../components/DocHeader.astro';
       <section>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-purple-500"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">2. СПЕЦИАЛИЗАЦИЯ И ОСОБЕННОСТИ</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">2. СПЕЦИАЛИЗАЦИЯ И ОСОБЕННОСТИ</h2>
         </div>
         <ul class="space-y-3 text-sm text-neutral-300">
           <li class="bg-neutral-900/40 border border-neutral-800 p-4 rounded">
@@ -84,7 +84,7 @@ import DocHeader from '../../components/DocHeader.astro';
       <section>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-neutral-500"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">3. СЕМЕЙНОЕ ПОЛОЖЕНИЕ</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">3. СЕМЕЙНОЕ ПОЛОЖЕНИЕ</h2>
         </div>
         <div class="bg-neutral-900/50 border border-neutral-800 p-5 rounded text-sm text-neutral-300">
           Состоит в добровольном зарегистрированном браке с <a href="/personnel/mria-kovalskikh" class="text-rose-400 hover:underline">д-ром М. Ковальских</a> с 2023 года (фактические отношения подтверждены мониторингом ОВР с 2020–2021 гг.). По заключению ОВР от 14.06.2023 союз признан подлинным, не создающим угрозы сговора и повышающим психологическую стабильность обоих сотрудников.

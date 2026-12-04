@@ -18,14 +18,14 @@ import DocHeader from '../components/DocHeader.astro';
     />
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative overflow-hidden">
-      <div class="absolute top-2 right-0 opacity-[0.07] pointer-events-none select-none font-mono text-6xl sm:text-8xl font-bold text-blue-500 leading-none">
+      <div class="absolute top-2 right-0 opacity-[0.07] pointer-events-none select-none font-mono text-6xl sm:text-5xl sm:text-7xl md:text-8xl font-bold text-blue-500 leading-none">
         1–199
       </div>
       <div class="flex items-center gap-3 mb-3 relative z-10">
         <span class="bg-blue-900/50 text-blue-400 border border-blue-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ГЕОПОЛИТИЧЕСКИЙ КОНТУР</span>
         <span class="bg-neutral-800 text-neutral-400 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">SYS-010</span>
       </div>
-      <h1 class="text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10 pr-24 sm:pr-44">Глобальная сеть комплексов CCD</h1>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl break-words font-mono font-bold text-white uppercase tracking-tight relative z-10 pr-0 sm:pr-32 md:pr-44">Глобальная сеть комплексов CCD</h1>
       <p class="text-neutral-500 font-mono mt-2 text-sm max-w-2xl relative z-10">Экспансия в СНГ, Европу, Северную Америку и АТР. Классификация баз, дезинформационная нумерация «Территорий 1–199» и региональные режимы прикрытия.</p>
     </div>
 
@@ -35,10 +35,10 @@ import DocHeader from '../components/DocHeader.astro';
       <section>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-blue-500"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">1. МАСШТАБ И РАССРЕДОТОЧЕНИЕ ШТАТА</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">1. МАСШТАБ И РАССРЕДОТОЧЕНИЕ ШТАТА</h2>
         </div>
 
-        <div class="space-y-4 text-justify">
+        <div class="space-y-4 text-left md:text-justify">
           <p>Удержание глобального паритета с Синдикатом WSO и сдерживание «аномального бума» последних десятилетий требуют совокупного штата порядка <strong>240 000 человек</strong>. Для сохранения режима секретности структура CCD рассредоточена по контуру РФ, СНГ, Европы, Северной Америки и Азиатско-Тихоокеанского региона (суммарный демографический охват — <strong>более 1,6 млрд человек</strong>).</p>
           <p>Пропорция сил выстроена по классическому принципу обеспечения: <strong>~190 000 сотрудников</strong> формируют научный, медицинский, инженерный, аналитический, логистический и охранный тыл, а <strong>~50 000 оперативников МОД</strong> образуют мобильный боевой кулак организации.</p>
         </div>
@@ -48,10 +48,10 @@ import DocHeader from '../components/DocHeader.astro';
       <section>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-amber-500"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">2. КЛАССИФИКАЦИЯ БАЗ И НУМЕРАЦИЯ 1–199</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">2. КЛАССИФИКАЦИЯ БАЗ И НУМЕРАЦИЯ 1–199</h2>
         </div>
 
-        <p class="mb-5 text-justify text-sm text-neutral-300">
+        <p class="mb-5 text-left md:text-justify text-sm text-neutral-300">
           В реестрах CCD фигурируют индексы от <strong>«Территории-1»</strong> до <strong>«Территории-199»</strong>, однако физически в мире не существует 199 равнозначных мегакомплексов. Используется <strong>намеренно сбитая нумерация с пропусками и фиктивными индексами</strong> — контрразведывательная мера Отдела внутренней разведки (ОВР) для дезинформации аналитиков WSO и ФИХ о реальной концентрации сил.
         </p>
 
@@ -74,7 +74,60 @@ import DocHeader from '../components/DocHeader.astro';
         </div>
 
         <!-- Таблица ключевых узлов (включая АТР) -->
-        <div class="overflow-x-auto bg-neutral-900/30 border border-neutral-800 rounded">
+        <!-- Мобильный реестр ключевых узлов -->
+        <div class="md:hidden space-y-2.5 font-mono text-xs">
+          <div class="bg-neutral-900/50 border border-neutral-800 border-l-2 border-l-red-500 p-3.5 rounded">
+            <div class="flex justify-between items-center gap-2 mb-1">
+              <span class="text-red-400 font-bold">Территория-1</span>
+              <span class="text-[10px] text-neutral-500">РФ (Сибирь)</span>
+            </div>
+            <p class="font-sans text-neutral-300">Главный комплекс управления и содержания (6 ярусов, 1 402 активных объекта, ~12 500 чел.).</p>
+          </div>
+          <div class="bg-neutral-900/50 border border-neutral-800 border-l-2 border-l-blue-500 p-3.5 rounded">
+            <div class="flex justify-between items-center gap-2 mb-1">
+              <span class="text-blue-400 font-bold">Территория-19</span>
+              <span class="text-[10px] text-neutral-500">РФ / СНГ (Урал — Север)</span>
+            </div>
+            <p class="font-sans text-neutral-300">Арктический и инженерный узел; перевалочная база МОГ «Даниил-17» и авиационный ангар закрытой серии.</p>
+          </div>
+          <div class="bg-neutral-900/50 border border-neutral-800 border-l-2 border-l-amber-500 p-3.5 rounded">
+            <div class="flex justify-between items-center gap-2 mb-1">
+              <span class="text-amber-400 font-bold">Территория-47</span>
+              <span class="text-[10px] text-neutral-500">СНГ (Центр. Азия)</span>
+            </div>
+            <p class="font-sans text-neutral-300">Степной испытательно-карантинный комплекс; полигоны биологического и термического сдерживания МОГ «Денис-13» и «Игорь-22».</p>
+          </div>
+          <div class="bg-neutral-900/50 border border-neutral-800 border-l-2 border-l-cyan-500 p-3.5 rounded">
+            <div class="flex justify-between items-center gap-2 mb-1">
+              <span class="text-cyan-400 font-bold">Территория-142</span>
+              <span class="text-[10px] text-neutral-500">Центральная Европа</span>
+            </div>
+            <p class="font-sans text-neutral-300">Законспирированный узел под прикрытием промышленно-логистического консорциума; координация МОГ «Париж-14» и «Ольга-19».</p>
+          </div>
+          <div class="bg-neutral-900/50 border border-neutral-800 border-l-2 border-l-emerald-500 p-3.5 rounded">
+            <div class="flex justify-between items-center gap-2 mb-1">
+              <span class="text-emerald-400 font-bold">Территория-164</span>
+              <span class="text-[10px] text-neutral-500">АТР (Тихоок. контур)</span>
+            </div>
+            <p class="font-sans text-neutral-300">Морской и глубоководный узел; мониторинг тихоокеанских впадин, плечо МОГ «Даниил-17» и азиатских резидентур МОГ «Ольга-19».</p>
+          </div>
+          <div class="bg-neutral-900/50 border border-neutral-800 border-l-2 border-l-purple-500 p-3.5 rounded">
+            <div class="flex justify-between items-center gap-2 mb-1">
+              <span class="text-purple-400 font-bold">Территория-188</span>
+              <span class="text-[10px] text-neutral-500">Северная Америка</span>
+            </div>
+            <p class="font-sans text-neutral-300">Совместный контрактный центр перехвата и воздушного контроля (закрытые каналы с ЦРУ и Пентагоном).</p>
+          </div>
+          <div class="bg-neutral-950 border border-dashed border-neutral-700 p-3.5 rounded">
+            <div class="flex justify-between items-center gap-2 mb-1">
+              <span class="text-neutral-400 font-bold">Пропуски 2–199</span>
+              <span class="text-[10px] text-neutral-500">Дезинформация ОВР</span>
+            </div>
+            <p class="font-sans text-neutral-400">Несуществующие «бумажные» комплексы и списанные объекты, поддерживаемые ОВР в перехватываемом трафике.</p>
+          </div>
+        </div>
+
+        <div class="hidden md:block overflow-x-auto bg-neutral-900/30 border border-neutral-800 rounded">
           <table class="w-full text-sm font-mono border-collapse">
             <thead>
               <tr class="border-b border-neutral-700 text-left text-neutral-500 text-xs">
@@ -128,7 +181,7 @@ import DocHeader from '../components/DocHeader.astro';
       <section>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-red-600"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">3. РЕГИОНАЛЬНЫЕ РЕЖИМЫ ПРИКРЫТИЯ</h2>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">3. РЕГИОНАЛЬНЫЕ РЕЖИМЫ ПРИКРЫТИЯ</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">

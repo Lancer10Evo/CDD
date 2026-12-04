@@ -17,14 +17,14 @@ import DocHeader from '../../components/DocHeader.astro';
     />
 
     <div class="mb-10 border-b border-rose-900/60 pb-6 relative overflow-hidden">
-      <div class="absolute top-0 right-0 opacity-[0.06] pointer-events-none select-none font-mono text-8xl font-bold text-rose-600 leading-none">
+      <div class="absolute top-0 right-0 opacity-[0.06] pointer-events-none select-none font-mono text-5xl sm:text-7xl md:text-8xl font-bold text-rose-600 leading-none">
         ОВР
       </div>
       <div class="flex items-center gap-3 mb-3 relative z-10 flex-wrap">
         <span class="bg-rose-950/80 text-rose-300 border border-rose-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded font-bold animate-pulse">ОСОБЫЙ КОНТРОЛЬ · УР. 5+</span>
         <span class="bg-neutral-900 text-neutral-400 border border-neutral-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">HUB-OVR · ХАБ IV</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10">
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl break-words font-mono font-bold text-white uppercase tracking-tight relative z-10">
         Хаб ОВР и внутреннего надзора
       </h1>
       <p class="text-rose-300/80 font-mono mt-2 text-sm max-w-3xl relative z-10">
@@ -43,7 +43,7 @@ import DocHeader from '../../components/DocHeader.astro';
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <a href="/personnel" class="block bg-rose-950/15 border border-rose-900/50 hover:border-rose-500 p-5 rounded transition-colors group">
-            <div class="flex justify-between items-center mb-2">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
               <span class="font-mono text-[10px] text-rose-300 bg-rose-950/60 border border-rose-800 px-1.5 py-0.5 rounded">SYS-PER · ОСОБЫЙ КОНТРОЛЬ</span>
               <span class="font-mono text-xs text-rose-400">ОТКРЫТЬ →</span>
             </div>
@@ -52,7 +52,7 @@ import DocHeader from '../../components/DocHeader.astro';
           </a>
 
           <a href="/obj/ccd-512" class="block bg-rose-950/15 border border-rose-900/50 hover:border-rose-500 p-5 rounded transition-colors group">
-            <div class="flex justify-between items-center mb-2">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
               <span class="font-mono text-[10px] text-rose-300 bg-rose-950/60 border border-rose-800 px-1.5 py-0.5 rounded">СПЕЦФОНД УР. 6+ · C-3</span>
               <span class="font-mono text-xs text-rose-400">ОТКРЫТЬ →</span>
             </div>
@@ -61,7 +61,7 @@ import DocHeader from '../../components/DocHeader.astro';
           </a>
 
           <a href="/obj/ccd-029" class="block bg-rose-950/15 border border-rose-900/50 hover:border-rose-500 p-5 rounded transition-colors group">
-            <div class="flex justify-between items-center mb-2">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
               <span class="font-mono text-[10px] text-rose-300 bg-rose-950/60 border border-rose-800 px-1.5 py-0.5 rounded">CCD-029 · C-4</span>
               <span class="font-mono text-xs text-rose-400">ОТКРЫТЬ →</span>
             </div>
@@ -70,7 +70,7 @@ import DocHeader from '../../components/DocHeader.astro';
           </a>
 
           <a href="/codes" class="block bg-rose-950/15 border border-rose-900/50 hover:border-rose-500 p-5 rounded transition-colors group">
-            <div class="flex justify-between items-center mb-2">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
               <span class="font-mono text-[10px] text-neutral-300 bg-neutral-900 border border-neutral-600 px-1.5 py-0.5 rounded">КОД: СЕРЫЙ · ТРИБУНАЛ</span>
               <span class="font-mono text-xs text-rose-400">ОТКРЫТЬ →</span>
             </div>
@@ -91,7 +91,35 @@ import DocHeader from '../../components/DocHeader.astro';
           Для искажения реальной карты комплексов CCD (<a href="/territories" class="text-blue-400 hover:underline">SYS-010</a>) Отдел внутренней разведки поддерживает в перехватываемом радио- и логистическом трафике фиктивные «Территории» с ложной активностью:
         </p>
 
-        <div class="overflow-x-auto bg-rose-950/10 border border-rose-900/40 rounded">
+        <!-- Мобильные карточки фиктивных баз -->
+        <div class="md:hidden space-y-2.5 font-mono text-xs">
+          <div class="bg-rose-950/15 border border-rose-900/40 p-3.5 rounded space-y-1.5">
+            <div class="flex justify-between items-center gap-2">
+              <span class="text-rose-300 font-bold">Территория-07</span>
+              <span class="text-[10px] text-amber-400">ТРАФИК АКТИВЕН</span>
+            </div>
+            <p class="font-sans text-neutral-300">Якобы крупный бункер ЗТС в <span class="bg-neutral-200 text-neutral-200 hover:text-black px-1 cursor-help select-none" title="Мурманской области">[ЦЕНЗУРА ОВР]</span>.</p>
+            <p class="font-sans text-neutral-500">Цель: отвлечение спутниковой разведки Контура «Скальпель» (WSO) от Т-19.</p>
+          </div>
+          <div class="bg-rose-950/15 border border-rose-900/40 p-3.5 rounded space-y-1.5">
+            <div class="flex justify-between items-center gap-2">
+              <span class="text-rose-300 font-bold">Территория-83</span>
+              <span class="text-[10px] text-emerald-400">2 «КРОТА» ВСКРЫТЫ</span>
+            </div>
+            <p class="font-sans text-neutral-300">Фиктивный узел хранения класса «Персило» в Поволжье.</p>
+            <p class="font-sans text-neutral-500">Цель: ловушка-приманка для выявления «Кротов» ФИХ при сливе маршрутов.</p>
+          </div>
+          <div class="bg-rose-950/15 border border-rose-900/40 p-3.5 rounded space-y-1.5">
+            <div class="flex justify-between items-center gap-2">
+              <span class="text-rose-300 font-bold">Территория-119</span>
+              <span class="text-[10px] text-amber-400">ТРАФИК АКТИВЕН</span>
+            </div>
+            <p class="font-sans text-neutral-300">Заброшенный полигон ПВО в Восточной Европе.</p>
+            <p class="font-sans text-neutral-500">Цель: маскировка реальной логистики «Территории-142» и МОГ «Париж-14».</p>
+          </div>
+        </div>
+
+        <div class="hidden md:block overflow-x-auto bg-rose-950/10 border border-rose-900/40 rounded">
           <table class="w-full text-xs font-mono border-collapse">
             <thead>
               <tr class="border-b border-rose-900/50 text-left text-rose-400/80 uppercase">

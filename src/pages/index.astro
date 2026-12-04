@@ -11,13 +11,13 @@ import Layout from '../layouts/Layout.astro';
       <span>·</span>
       <span class="text-red-400">ГЛАВНЫЙ УЗЕЛ</span>
     </div>
-    <h1 class="text-3xl sm:text-4xl font-mono font-bold text-white mb-2 tracking-tight uppercase">Территория-1 // Главный Сервер</h1>
+    <h1 class="text-2xl sm:text-3xl lg:text-4xl break-words font-mono font-bold text-white mb-2 tracking-tight uppercase">Территория-1 // Главный Сервер</h1>
     <p class="text-neutral-400 font-mono text-sm">Служба контроля CCD. Время последней синхронизации: <span id="time" class="text-neutral-200"></span></p>
     <p class="text-red-500/70 font-mono text-xs mt-2">ТЕКУЩИЙ АДМИНИСТРАТОР: РУКОВОДИТЕЛЬ № 12 [УРОВЕНЬ ДОСТУПА: 7]</p>
   </div>
 
   <!-- Блок статистики (привязан к Территории-1) -->
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-3">
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-3">
     <div class="bg-neutral-900/40 border border-neutral-800 p-4 rounded-lg backdrop-blur-sm relative overflow-hidden">
       <div class="absolute top-0 left-0 w-full h-1 bg-neutral-700"></div>
       <p class="text-neutral-500 font-mono text-[10px] mb-1">ПРИПИСНАЯ БАЗА «ТЕРРИТОРИИ-1»</p>
@@ -47,7 +47,7 @@ import Layout from '../layouts/Layout.astro';
   </p>
 
   <!-- Внутренние хабы сети CCD (4 ведомственных хаба) -->
-  <div class="mb-5 flex justify-between items-end">
+  <div class="mb-5 flex flex-wrap justify-between items-end gap-2">
     <h2 class="text-xl font-mono font-bold text-white border-b border-neutral-800 pb-2 flex-grow uppercase">Внутренние хабы интранета CCD</h2>
   </div>
 
@@ -126,7 +126,7 @@ import Layout from '../layouts/Layout.astro';
   </div>
 
   <!-- Изолированные внешние контуры перехватов (отделены от хабов CCD!) -->
-  <div class="mb-5 flex justify-between items-end">
+  <div class="mb-5 flex flex-wrap justify-between items-end gap-2">
     <h2 class="text-xl font-mono font-bold text-neutral-300 border-b border-neutral-800 pb-2 flex-grow uppercase">Изолированные контуры перехватов (песочницы ОВР)</h2>
   </div>
 
@@ -151,15 +151,15 @@ import Layout from '../layouts/Layout.astro';
   </div>
 
   <!-- Недавние обновления файлов -->
-  <div class="mb-6 flex justify-between items-end">
+  <div class="mb-6 flex flex-wrap justify-between items-end gap-2">
     <h2 class="text-xl font-mono font-bold text-white border-b border-neutral-800 pb-2 flex-grow uppercase">Недавние обновления файлов CCD</h2>
     <a href="/objects" class="font-mono text-xs text-neutral-500 hover:text-cyan-400 border-b border-neutral-800 pb-2 pl-4 transition-colors">ВСЕ ДОСЬЕ →</a>
   </div>
 
   <div class="space-y-3">
     <a href="/obj/ccd-512" class="block bg-neutral-900/30 border border-neutral-800 hover:border-rose-700/60 p-4 rounded transition-all group hover:bg-neutral-900/80">
-      <div class="flex justify-between items-center sm:flex-row flex-col gap-2 sm:gap-0">
-        <div class="flex items-center gap-4">
+      <div class="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-2">
+        <div class="flex items-start sm:items-center gap-3 sm:gap-4">
           <span class="font-mono text-blue-400 bg-blue-950/30 px-2 py-1 rounded text-xs border border-blue-900/50">ГАЛИЛЕСУС</span>
           <div>
             <h3 class="font-bold text-white group-hover:text-rose-300 transition-colors">CCD-512: «Невинная Астра»</h3>
@@ -171,8 +171,8 @@ import Layout from '../layouts/Layout.astro';
     </a>
 
     <a href="/obj/ccd-741" class="block bg-neutral-900/30 border border-neutral-800 hover:border-neutral-600 p-4 rounded transition-all group hover:bg-neutral-900/80">
-      <div class="flex justify-between items-center sm:flex-row flex-col gap-2 sm:gap-0">
-        <div class="flex items-center gap-4">
+      <div class="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-2">
+        <div class="flex items-start sm:items-center gap-3 sm:gap-4">
           <span class="font-mono text-red-500 bg-red-950/30 px-2 py-1 rounded text-xs border border-red-900/50">НИМИСПЕР</span>
           <div>
             <h3 class="font-bold text-white group-hover:text-red-400 transition-colors">CCD-741: «Молот»</h3>
@@ -184,8 +184,8 @@ import Layout from '../layouts/Layout.astro';
     </a>
 
     <a href="/obj/ccd-156" class="block bg-neutral-900/30 border border-neutral-800 hover:border-neutral-600 p-4 rounded transition-all group hover:bg-neutral-900/80">
-      <div class="flex justify-between items-center sm:flex-row flex-col gap-2 sm:gap-0">
-        <div class="flex items-center gap-4">
+      <div class="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-2">
+        <div class="flex items-start sm:items-center gap-3 sm:gap-4">
           <span class="font-mono text-green-400 bg-green-950/30 px-2 py-1 rounded text-xs border border-green-900/50">НИМИСПЕР</span>
           <div>
             <h3 class="font-bold text-white group-hover:text-green-300 transition-colors">CCD-156: «Чёрная плесень»</h3>
@@ -197,8 +197,8 @@ import Layout from '../layouts/Layout.astro';
     </a>
 
     <a href="/obj/ccd-102" class="block bg-neutral-900/30 border border-neutral-800 hover:border-neutral-600 p-4 rounded transition-all group hover:bg-neutral-900/80">
-      <div class="flex justify-between items-center sm:flex-row flex-col gap-2 sm:gap-0">
-        <div class="flex items-center gap-4">
+      <div class="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-2">
+        <div class="flex items-start sm:items-center gap-3 sm:gap-4">
           <span class="font-mono text-blue-400 bg-blue-950/30 px-2 py-1 rounded text-xs border border-blue-900/50">ГАЛИЛЕСУС</span>
           <div>
             <h3 class="font-bold text-white group-hover:text-blue-300 transition-colors">CCD-102: «Сущность из сети»</h3>
