@@ -3,8 +3,7 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="CCD | Общая информация">
-  
-  <!-- Центрирующий контейнер -->
+
   <div class="max-w-5xl mx-auto">
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
@@ -20,63 +19,85 @@ import Layout from '../layouts/Layout.astro';
     </div>
 
     <div class="space-y-12 text-neutral-300 font-sans leading-relaxed relative z-10">
-      
-      <!-- История -->
+
+      <!-- 1. История и Пакт -->
       <section>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-red-600"></div>
-          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">1. ИСТОРИЧЕСКАЯ СПРАВКА</h2>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">1. ИСТОРИЧЕСКАЯ СПРАВКА И ЗАКРЫТЫЙ ПАКТ</h2>
         </div>
-        
+
         <div class="space-y-4 text-justify">
           <p>В 1920 году, в условиях Гражданской войны и политической нестабильности, была учреждена организация <strong>CCD (Contain. Conceal. Destroy.)</strong>. Основанием для создания послужила необходимость предотвращения угроз, сведения о которых не подлежали доведению до государственных органов в установленном порядке.</p>
-          
-          <p>Местом размещения главной базы определена труднодоступная таёжная местность в сибирском регионе. Условия вечной мерзлоты, удалённость от населённых пунктов и ограниченность доступа обеспечили необходимый уровень скрытности при строительстве <strong>Комплекса «Территория-1»</strong>. Строительные работы осуществлялись в режиме секретности. Лица, привлечённые к выполнению нулевого цикла, были 
-          <span class="bg-neutral-200 text-neutral-200 hover:text-black transition-colors cursor-help select-none px-1 font-bold" title="Устранены">[ДАННЫЕ УДАЛЕНЫ]</span> 
-          после завершения нулевого цикла.</p>
-          
-          <blockquote class="border-l-4 border-neutral-700 pl-4 py-2 my-6 text-neutral-400 italic bg-neutral-900/30">
-            «Мы не изучаем аномалии ради науки. Наука — это лишь инструмент. Если объект можно содержать — мы строим клетку. Если объект нельзя скрыть — мы стираем память свидетелям. Если объект угрожает самому нашему существованию — мы отдаем приказ на уничтожение.» <br>
-            <span class="block mt-2 font-mono text-sm text-red-500/70">— Выдержка из манифеста Руководителя-1, 1922 г.</span>
+
+          <p>Местом размещения главной базы определена труднодоступная таёжная местность в сибирском регионе. Условия вечной мерзлоты, удалённость от населённых пунктов и ограниченность доступа обеспечили необходимый уровень скрытности при строительстве <strong>Комплекса «Территория-1»</strong>. Строительные работы осуществлялись в режиме строгой секретности. Лица, привлечённые к земляным и строительным работам, были <span class="bg-neutral-200 text-neutral-200 hover:text-black transition-colors cursor-help select-none mx-1 px-1.5 py-0.5 rounded-sm font-bold" title="Устранены">[ДАННЫЕ УДАЛЕНЫ]</span> после завершения нулевого цикла.</p>
+
+          <blockquote class="border-l-4 border-neutral-700 pl-5 pr-6 py-3 my-6 text-neutral-400 italic bg-neutral-900/30 text-left">
+            «Мы не изучаем аномалии ради науки. Наука — это лишь инструмент. Если объект можно содержать — мы строим клетку. Если объект нельзя скрыть — мы стираем память свидетелям. Если объект угрожает самому нашему существованию — мы отдаём приказ на уничтожение.»
+            <span class="block mt-2 font-mono not-italic text-sm text-red-500/70">— Выдержка из манифеста Руководителя № 1, 1922 г.</span>
           </blockquote>
+
+          <div class="bg-neutral-900/50 border border-neutral-800 border-l-4 border-l-amber-600 p-5 rounded space-y-3 text-left">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="font-mono font-bold text-amber-400 text-sm uppercase tracking-wider">Инцидент 1978 года и Закрытый Пакт с государством</h3>
+              <span class="text-[10px] font-mono text-neutral-500 border border-neutral-700 px-2 py-0.5 rounded">ПЕРЕОФОРМЛЕН В 1991–1992 ГГ.</span>
+            </div>
+            <p class="text-sm text-neutral-300 leading-relaxed">
+              На протяжении первых пяти десятилетий CCD действовала в полной автономии от государственных структур. Переломным событием стал крупномасштабный аномальный инцидент конца 1970-х годов (повторно обострившийся на рубеже распада СССР в 1991 году), последствия которого организация не смогла полностью локализовать и скрыть исключительно собственными ресурсами.
+            </p>
+            <p class="text-sm text-neutral-300 leading-relaxed">
+              Руководители № 1–5 пошли на подписание <strong>Закрытого Пакта</strong>. Доступ к сведениям о существовании CCD получил не парламент — утечка на таком уровне была бы неизбежна, — а узкий <strong>Спецкомитет при Совете Безопасности из 5–7 человек</strong> (высшее руководство государства, ФСБ и Министерства обороны). Депутаты и гражданские ведомства не осведомлены о CCD и утверждают лишь закрытые оборонные и спецбюджетные статьи.
+            </p>
+            <p class="text-xs font-mono text-neutral-400 bg-black/50 p-3 rounded border border-neutral-800">
+              ИТОГИ ПАКТА: стабильное триллионное финансирование, формирование интегрированной группы ФСБ «Фурия-6», стандартизация тяжёлой техники МОГ «Юра-3» под номенклатуру ВС РФ с правом вызова армейской артиллерии, а также механизм экстренного переподчинения прикомандированных эскадрилий стратегической авиации.
+            </p>
+          </div>
         </div>
       </section>
 
-      <!-- Комплекс -->
+      <!-- 2. Комплекс -->
       <section>
         <div class="flex items-center gap-3 mb-6">
           <div class="w-8 h-px bg-amber-500"></div>
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">2. АНАТОМИЯ КОМПЛЕКСА «ТЕРРИТОРИЯ-1»</h2>
         </div>
-        
-        <p class="mb-6 text-justify">Комплекс представляет собой колоссальную подземную структуру, уходящую на 6 этажей вглубь земной коры. По мере спуска вниз уровень угрозы объектов и требования к допуску возрастают экспоненциально.</p>
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          
+
+        <p class="mb-6 text-justify">Главный комплекс представляет собой многоуровневую подземную структуру, уходящую на 6 этажей вглубь земной коры. По мере спуска вниз уровень угрозы объектов и требования к допуску возрастают экспоненциально.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+
           <!-- Этаж 1 -->
-          <div class="bg-neutral-900/60 border border-neutral-800 p-5 rounded hover:border-neutral-600 transition-colors group">
+          <div class="bg-neutral-900/60 border border-neutral-800 p-5 rounded hover:border-neutral-600 transition-colors group flex flex-col h-full">
             <div class="text-3xl font-mono font-bold text-neutral-700 mb-2 group-hover:text-neutral-500 transition-colors">01</div>
             <h3 class="font-mono font-bold text-white mb-3 uppercase border-b border-neutral-800 pb-2">Входная зона</h3>
-            <p class="text-sm text-neutral-400 mb-4">Первый рубеж обороны. КПП, административные блоки Руководителей 1–25, столовые и казармы. Постоянный запах оружейной смазки и озона.</p>
-            <div class="bg-black/80 p-3 rounded border border-neutral-800">
+            <p class="text-sm text-neutral-400 mb-4">Первый рубеж обороны. КПП, административные блоки аппарата управления, столовые и казармы. Постоянный запах оружейной смазки и озона.</p>
+            <div class="mt-auto bg-black/80 p-3 rounded border border-neutral-800">
               <span class="text-xs font-mono text-red-500 block mb-1">ГАРНИЗОН: 3 и 4 отряды ОБВ / ООТ</span>
-              <p class="text-[10px] font-mono text-neutral-500">ОЦ-14 «Гроза», СПС «Гюрза», Ф-1, бронежилеты 4–5 класса. При угрозе прорыва — ПКП «Печенег», РПГ-7.</p>
+              <p class="text-[10px] font-mono text-neutral-500">ОЦ-14 «Гроза», СПС «Гюрза», светошумовые гранаты, бронежилеты 4–5 класса. При прорыве — ПКП «Печенег»; осколочные и кумулятивные боеприпасы в коридорах запрещены регламентом.</p>
             </div>
           </div>
 
           <!-- Этаж 2 -->
-          <div class="bg-neutral-900/60 border border-neutral-800 p-5 rounded hover:border-neutral-600 transition-colors group">
+          <div class="bg-neutral-900/60 border border-neutral-800 p-5 rounded hover:border-neutral-600 transition-colors group flex flex-col h-full">
             <div class="text-3xl font-mono font-bold text-neutral-700 mb-2 group-hover:text-neutral-500 transition-colors">02</div>
             <h3 class="font-mono font-bold text-white mb-3 uppercase border-b border-neutral-800 pb-2">Лабораторный ярус</h3>
-            <p class="text-sm text-neutral-400 mb-4">Инфраструктурное и научное сердце. Отдел Науки, Отдел Просвещения, генераторы, водоочистка, серверные. Тысячи кабелей питают системы сдерживания нижних этажей.</p>
+            <p class="text-sm text-neutral-400 mb-4">Инфраструктурное и научное сердце комплекса. Генераторы, водоочистка, серверные узлы и магистрали питания систем сдерживания нижних ярусов.</p>
+            <div class="mt-auto bg-black/80 p-3 rounded border border-neutral-800">
+              <span class="text-xs font-mono text-blue-400 block mb-1">ОСНОВНЫЕ ОТДЕЛЫ: НАУКА И ПРОСВЕЩЕНИЕ</span>
+              <p class="text-[10px] font-mono text-neutral-500">Исследовательские лаборатории, медицинский блок, центр амнезиаков и закрытые серверные «Егор-18». Допуск Ур. 2+.</p>
+            </div>
           </div>
 
           <!-- Этаж 3 -->
-          <div class="bg-neutral-900/60 border border-neutral-800 p-5 rounded hover:border-neutral-600 transition-colors group relative overflow-hidden">
-            <div class="absolute -right-4 -bottom-4 text-8xl font-mono font-bold text-white/[0.02] pointer-events-none">ЗБС</div>
-            <div class="text-3xl font-mono font-bold text-neutral-700 mb-2 group-hover:text-neutral-500 transition-colors">03</div>
-            <h3 class="font-mono font-bold text-white mb-3 uppercase border-b border-neutral-800 pb-2">Зона Б/С (ЗБС)</h3>
-            <p class="text-sm text-neutral-400">Зона Безопасного Содержания. Сотни камер с объектами. Отдельный сектор крио-капсул для дезертиров, уголовников и смертников, ожидающих перевода в Ур. 0.</p>
+          <div class="bg-neutral-900/60 border border-neutral-800 p-5 rounded hover:border-neutral-600 transition-colors group relative overflow-hidden flex flex-col h-full">
+            <div class="absolute right-3 top-3 text-5xl font-mono font-bold text-white/[0.04] pointer-events-none select-none">ЗБС</div>
+            <div class="text-3xl font-mono font-bold text-neutral-700 mb-2 group-hover:text-neutral-500 transition-colors relative z-10">03</div>
+            <h3 class="font-mono font-bold text-white mb-3 uppercase border-b border-neutral-800 pb-2 relative z-10">Зона Б/С (ЗБС)</h3>
+            <p class="text-sm text-neutral-400 mb-4 relative z-10">Зона Безопасного Содержания. Сотни камер стандартного, криогенного и акустического типов с объектами классов «Безопасный», «Галилесус» и «Персило».</p>
+            <div class="mt-auto bg-black/80 p-3 rounded border border-neutral-800 relative z-10">
+              <span class="text-xs font-mono text-neutral-300 block mb-1">КРИО-СЕКТОР: РЕЗЕРВ УР. 0</span>
+              <p class="text-[10px] font-mono text-neutral-500">Изолированный блок крио-капсул для содержания лиц Ур. 0 (дезертиры и осуждённые по решению Трибунала, направленные на контактные испытания).</p>
+            </div>
           </div>
 
         </div>
@@ -85,59 +106,105 @@ import Layout from '../layouts/Layout.astro';
           <div class="bg-amber-950/20 border border-amber-900/40 p-4 rounded">
             <div class="text-2xl font-mono font-bold text-amber-500 mb-1">04</div>
             <h4 class="font-mono font-bold text-white text-sm mb-1">Зона Среднего Содержания</h4>
-            <p class="text-xs text-neutral-400">ЗСС. Усиленное сдерживание. Допуск Ур. 4+.</p>
+            <p class="text-xs text-neutral-400">ЗСС. Усиленное сдерживание и активные поля. Допуск Ур. 4+.</p>
           </div>
           <div class="bg-red-950/20 border border-red-900/40 p-4 rounded">
             <div class="text-2xl font-mono font-bold text-red-500 mb-1">05</div>
             <h4 class="font-mono font-bold text-white text-sm mb-1">Зона Тяжёлого Содержания</h4>
-            <p class="text-xs text-neutral-400">ЗТС. Максимальное сдерживание. Допуск Ур. 5+.</p>
+            <p class="text-xs text-neutral-400">ЗТС. Максимальное сдерживание («Нимиспер» / «Эквас»). Допуск Ур. 5+.</p>
           </div>
           <div class="bg-purple-950/20 border border-purple-900/40 p-4 rounded">
             <div class="text-2xl font-mono font-bold text-purple-400 mb-1">06</div>
             <h4 class="font-mono font-bold text-white text-sm mb-1">Реакторный и оружейный</h4>
-            <p class="text-xs text-neutral-400">Реактор. Лаборатория «Микро-ХИД». Допуск Ур. 6+.</p>
+            <p class="text-xs text-neutral-400">Главный реактор. Лаборатория систем «Импульс-М» (проект ХИД-М). Допуск Ур. 6+.</p>
           </div>
         </div>
 
-        <div class="mt-6">
+        <div class="mt-6 flex flex-wrap gap-3">
           <a href="/floors" class="inline-flex items-center gap-2 font-mono text-sm text-amber-500/90 hover:text-amber-400 border border-amber-900/50 hover:border-amber-700/60 px-4 py-2 rounded transition-colors bg-amber-950/20">
             Полное описание всех этажей →
+          </a>
+          <a href="/territories" class="inline-flex items-center gap-2 font-mono text-sm text-blue-400/90 hover:text-blue-300 border border-blue-900/50 hover:border-blue-700/60 px-4 py-2 rounded transition-colors bg-blue-950/20">
+            Глобальная сеть Территорий 1–199 →
           </a>
         </div>
       </section>
 
-      <!-- Иерархия -->
+      <!-- 3. Иерархия -->
       <section>
         <div class="flex items-center gap-3 mb-6">
           <div class="w-8 h-px bg-blue-500"></div>
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">3. ВЕРТИКАЛЬ ВЛАСТИ</h2>
         </div>
-        
-        <p class="mb-4 text-justify">Структура CCD построена на абсолютном подчинении и строгом разделении информации. Существует 8 уровней допуска (от 0 до 7), где каждый уровень не знает о том, что происходит на уровень выше.</p>
-        
+
+        <p class="mb-4 text-justify">Структура CCD построена на абсолютном подчинении и строгом разделении информации. Существует 8 уровней допуска (от 0 до 7), где каждый уровень не осведомлён о деятельности и директивах уровня выше.</p>
+
         <div class="bg-neutral-900/40 border border-neutral-800 rounded">
           <div class="p-4 border-b border-neutral-800">
-            <h4 class="font-mono font-bold text-neutral-500 mb-2">НИЖНЕЕ ЗВЕНО (0 - 3)</h4>
+            <h4 class="font-mono font-bold text-neutral-400 mb-2">НИЖНЕЕ ЗВЕНО (0–3)</h4>
             <ul class="space-y-2 text-sm">
-              <li><strong class="text-neutral-400">Ур. 0:</strong> Расходный материал. Лишены имен. Используются для прямого контакта с неизвестными аномалиями. Смертность — 94%.</li>
-              <li><strong class="text-neutral-300">Ур. 1-2:</strong> Обслуживающий и младший персонал. Уборщики, лаборанты, рядовые охранники. Пушечное мясо бюрократии.</li>
-              <li><strong class="text-blue-400">Ур. 3:</strong> Средний персонал. Опытные исследователи и младшие оперативники ОСНАЗ. Костяк работы комплекса.</li>
-            </ul>
-          </div>
-          
-          <div class="p-4 border-b border-neutral-800">
-            <h4 class="font-mono font-bold text-amber-500 mb-2">РУКОВОДЯЩИЙ СОСТАВ (4 - 6)</h4>
-            <ul class="space-y-2 text-sm">
-              <li><strong class="text-amber-500">Ур. 4:</strong> Старший научный персонал, Главы охраны Территории. Люди, принимающие локальные решения.</li>
-              <li><strong class="text-red-500">Ур. 5:</strong> Главы Просвещения, Военный Трибунал, Служба контроля, ОВР. Те, кто вершит судьбы сотрудников 1-4 уровней.</li>
-              <li><strong class="text-purple-500">Ур. 6:</strong> Глава ОБВ, Администрация, Командование Мобильного Оперативного Департамента (МОД).</li>
+              <li><strong class="text-neutral-400">Ур. 0:</strong> Расходный контингент. Лишены имён и статуса. Привлекаются к прямому контакту с неизученными аномалиями. Статистическая смертность — 94%.</li>
+              <li><strong class="text-neutral-300">Ур. 1–2:</strong> Обслуживающий и младший персонал: технические службы, лаборанты, рядовой состав охраны (ООТ).</li>
+              <li><strong class="text-blue-400">Ур. 3:</strong> Средний персонал. Опытные исследователи, инженеры сдерживания и младшие оперативники ОСНАЗ. Костяк работы комплекса.</li>
             </ul>
           </div>
 
-          <div class="p-4 bg-red-950/20">
-            <h4 class="font-mono font-bold text-red-500 mb-2 animate-pulse">АБСОЛЮТНАЯ ВЛАСТЬ (7)</h4>
-            <p class="text-sm"><strong class="text-white">Ур. 7:</strong> Руководители 1-25. Архитекторы CCD. Их настоящие имена, внешность и местонахождение неизвестны даже Уровню 6.</p>
+          <div class="p-4 border-b border-neutral-800">
+            <h4 class="font-mono font-bold text-amber-500 mb-2">РУКОВОДЯЩИЙ СОСТАВ (4–6)</h4>
+            <ul class="space-y-2 text-sm">
+              <li><strong class="text-amber-500">Ур. 4:</strong> Старший научный персонал, руководители секторов и главы охраны Территории. Принимают тактические решения на местах.</li>
+              <li><strong class="text-red-500">Ур. 5:</strong> Главы Отдела Просвещения, Военный Трибунал, Служба контроля, Отдел внутренней разведки (ОВР). Осуществляют надзор над сотрудниками 1–4 уровней.</li>
+              <li><strong class="text-purple-500">Ур. 6:</strong> Глава Отдела безопасности и внутренней охраны (ОБВ), Администрация комплексов, Командование Мобильного Оперативного Департамента (МОД).</li>
+            </ul>
           </div>
+
+          <div class="p-4 bg-red-950/20 space-y-2">
+            <h4 class="font-mono font-bold text-red-500 animate-pulse">АБСОЛЮТНАЯ ВЛАСТЬ (7)</h4>
+            <p class="text-sm"><strong class="text-white">Ур. 7:</strong> Руководители № 1–25 (единый уровень допуска — 7; цифры 1–25 являются порядковыми номерами, а не уровнями). Архитекторы CCD. Настоящие имена, внешность и места пребывания не подлежат доведению даже до Уровня 6; управление комплексами ведётся через аппарат управления и защищённые каналы связи.</p>
+            <p class="text-xs font-mono text-red-300/80 bg-black/50 p-2.5 rounded border border-red-900/40">
+              ВНУТРЕННИЙ КРУГ (ПРЕЗИДИУМ) — РУКОВОДИТЕЛИ № 1–5: старшая пятёрка из числа 25 Руководителей Ур. 7. Обладают исключительным правом санкционировать Протокол «Стена», ввод МОГ «Иридий-22», трансграничные операции и активацию САПР-1 «Судный день».
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Масштаб, численность и аномальный бум -->
+      <section>
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-px bg-cyan-500"></div>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">4. МАСШТАБ, ЧИСЛЕННОСТЬ И «АНОМАЛЬНЫЙ БУМ»</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 font-mono">
+          <div class="bg-neutral-900/50 border border-neutral-800 p-4 rounded">
+            <span class="text-[10px] text-neutral-500 block mb-1">ГЛОБАЛЬНЫЙ ШТАТ CCD</span>
+            <span class="text-2xl font-bold text-white">~240 000</span>
+            <p class="text-xs text-neutral-400 font-sans mt-1">Рассредоточен по контуру РФ, СНГ, Европы, Северной Америки и АТР (&gt;850 млн населения).</p>
+          </div>
+          <div class="bg-neutral-900/50 border border-neutral-800 p-4 rounded">
+            <span class="text-[10px] text-blue-400 block mb-1">НАУКА, ТЫЛ И ОБЕСПЕЧЕНИЕ</span>
+            <span class="text-2xl font-bold text-blue-300">~190 000</span>
+            <p class="text-xs text-neutral-400 font-sans mt-1">Научные, медицинские, инженерные, логистические, аналитические и охранные службы (~79% штата).</p>
+          </div>
+          <div class="bg-red-950/20 border border-red-900/40 p-4 rounded">
+            <span class="text-[10px] text-red-400 block mb-1">БОЕВОЙ КУЛАК МОД</span>
+            <span class="text-2xl font-bold text-red-400">~50 000</span>
+            <p class="text-xs text-neutral-400 font-sans mt-1">Мобильные оперативные группы всех региональных округов (~21% штата; соотношение тыл/фронт ≈ 4:1).</p>
+          </div>
+        </div>
+
+        <div class="space-y-4 text-justify text-sm text-neutral-300">
+          <p><strong>Привязка реестра:</strong> указанные в главном терминале <strong>1 402 объекта</strong> — это активная приписная база исключительно комплекса «Территория-1» (штат гарнизона и персонала комплекса — ~12 500 человек). Объекты, распределённые по сети Территорий 2–199, а также единицы, уничтоженные или списанные за 106 лет существования организации, учитываются в раздельных окружных реестрах.</p>
+          <p><strong>Причины роста масштаба:</strong> с последней четверти XX века Отдел Науки фиксирует <strong>«аномальный бум»</strong> — экспоненциальный рост частоты пространственных, биологических и цифровых проявлений по всему миру. Значительная часть угроз ликвидируется полевыми группами МОД на месте без постановки на долгосрочный учёт, а постоянная теневая война с глобальным Синдикатом WSO и ячейками ФИХ требует поддержания развёрнутой мировой инфраструктуры прикрытия и региональных арсеналов.</p>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/territories" class="inline-flex items-center gap-2 font-mono text-xs text-blue-400 hover:text-blue-300 border border-blue-900/50 px-3 py-2 rounded bg-blue-950/20 transition-colors">
+            Реестр Территорий 1–199 (SYS-010) →
+          </a>
+          <a href="/arsenal" class="inline-flex items-center gap-2 font-mono text-xs text-cyan-400 hover:text-cyan-300 border border-cyan-900/50 px-3 py-2 rounded bg-cyan-950/20 transition-colors">
+            Вооружение, авиация и Су-47 (SYS-011) →
+          </a>
         </div>
       </section>
 

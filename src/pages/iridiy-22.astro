@@ -2,20 +2,21 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="CCD | МОГ Иридий-22">
-  
+<Layout title="CCD | МОГ «Иридий-22»">
+
   <div class="max-w-5xl mx-auto">
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
       <div class="absolute top-0 right-0 opacity-10 pointer-events-none font-mono text-9xl font-bold text-purple-600 overflow-hidden">
         22
       </div>
-      <div class="flex items-center gap-3 mb-3 relative z-10">
+      <div class="flex items-center gap-3 mb-3 relative z-10 flex-wrap">
         <span class="bg-purple-900/50 text-purple-400 border border-purple-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded animate-pulse">ЭКСПЕРИМЕНТАЛЬНАЯ МОГ</span>
         <span class="bg-neutral-800 text-neutral-400 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">SYS-004-I22</span>
+        <span class="bg-neutral-900 text-purple-400/70 border border-purple-900/50 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ОТ 25.07.2015</span>
       </div>
-      <h1 class="text-4xl font-mono font-bold text-purple-300 uppercase tracking-tight relative z-10">Иридий-22</h1>
-      <p class="text-purple-400/70 font-mono mt-2 text-sm max-w-3xl relative z-10">Девиз: «Когда надежда мертва». Последний аргумент.</p>
+      <h1 class="text-4xl font-mono font-bold text-purple-300 uppercase tracking-tight relative z-10">«Иридий-22»</h1>
+      <p class="text-purple-400/70 font-mono mt-2 text-sm max-w-3xl relative z-10">Девиз: «Когда надежда мертва». Последний аргумент CCD.</p>
     </div>
 
     <div class="space-y-12 text-neutral-300 font-sans leading-relaxed relative z-10">
@@ -26,8 +27,8 @@ import Layout from '../layouts/Layout.astro';
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">1. НАЗНАЧЕНИЕ</h2>
         </div>
         <div class="space-y-4 text-justify">
-          <p>Подразделение Иридий-22 применяется исключительно в случаях полной утраты боеспособности Борис-7 либо при выходе обстановки за пределы возможностей иных групп. Применение носит характер крайней меры.</p>
-          <p>Подразделение имеет экспериментальный статус. Сведения о составе, вооружении и методах работы относятся к сведениям ограниченного доступа. Допустимый уровень потерь определяется исходя из необходимости выполнения поставленной задачи.</p>
+          <p>Подразделение «Иридий-22» применяется исключительно в случаях полной утраты боеспособности МОГ «Борис-7» либо при выходе обстановки за пределы возможностей иных групп. Ввод подразделения носит характер крайней меры.</p>
+          <p>Подразделение имеет экспериментальный статус и оснащается носимыми комплексами направленной энергии из лаборатории «Импульс-М» 6-го яруса. Сведения о составе, вооружении и методах работы относятся к сведениям ограниченного доступа. Допустимый уровень потерь определяется исходя из необходимости выполнения поставленной задачи.</p>
         </div>
       </section>
 
@@ -37,9 +38,9 @@ import Layout from '../layouts/Layout.astro';
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">2. УСЛОВИЯ ПРИМЕНЕНИЯ</h2>
         </div>
         <ul class="list-disc list-inside space-y-2 text-sm text-neutral-400 ml-2">
-          <li>Полное уничтожение или недееспособность Борис-7 в зоне</li>
-          <li>Угроза уровня «Эквас» или выше</li>
-          <li>Прямой приказ Руководителей 1–5</li>
+          <li>Полное уничтожение или недееспособность МОГ «Борис-7» на объекте</li>
+          <li>Угроза класса «Эквас» или приоритет A / A+</li>
+          <li>Прямой приказ Президиума (Руководителей № 1–5, Ур. 7)</li>
           <li>Отсутствие альтернативных вариантов сдерживания</li>
         </ul>
       </section>
@@ -50,10 +51,10 @@ import Layout from '../layouts/Layout.astro';
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">3. ИЗВЕСТНЫЕ ОПЕРАЦИИ</h2>
         </div>
         <div class="space-y-3">
-          <div class="bg-neutral-900/50 border border-neutral-800 p-4 rounded">
-            <p class="font-mono text-sm text-purple-400">CCD-950 «Последний шанс»</p>
-            <p class="text-sm text-neutral-400 mt-1">Кодовое обозначение одной из редких операций, в которых официально подтверждено участие Иридий-22. Детали полностью засекречены. Известно лишь, что после операции сектор был признан «не подлежащим восстановлению».</p>
-          </div>
+          <a href="/obj/ccd-950" class="block bg-neutral-900/50 border border-neutral-800 hover:border-purple-900/60 p-4 rounded transition-colors">
+            <p class="font-mono text-sm text-purple-400">CCD-950 «Последний шанс» →</p>
+            <p class="text-sm text-neutral-400 mt-1">Кодовое обозначение одной из редких операций, в которых официально подтверждено участие МОГ «Иридий-22». Детали полностью засекречены. Известно лишь, что после операции сектор был признан «не подлежащим восстановлению».</p>
+          </a>
         </div>
       </section>
 

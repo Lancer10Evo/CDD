@@ -2,20 +2,21 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="CCD | МОГ Егор-18">
-  
+<Layout title="CCD | МОГ «Егор-18»">
+
   <div class="max-w-5xl mx-auto">
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
       <div class="absolute top-0 right-0 opacity-10 pointer-events-none font-mono text-9xl font-bold text-cyan-600 overflow-hidden">
         18
       </div>
-      <div class="flex items-center gap-3 mb-3 relative z-10">
+      <div class="flex items-center gap-3 mb-3 relative z-10 flex-wrap">
         <span class="bg-cyan-900/50 text-cyan-400 border border-cyan-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">МОБИЛЬНАЯ ОПЕРАТИВНАЯ ГРУППА</span>
         <span class="bg-neutral-800 text-neutral-400 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">SYS-004-E18</span>
+        <span class="bg-neutral-900 text-neutral-400 border border-neutral-800 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ОТ 12.09.2004</span>
       </div>
-      <h1 class="text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10">Егор-18</h1>
-      <p class="text-neutral-500 font-mono mt-2 text-sm max-w-3xl relative z-10">Киберугрозы. Захват аномального кода. ИИ-агенты и цифровые расследователи.</p>
+      <h1 class="text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10">«Егор-18»</h1>
+      <p class="text-neutral-500 font-mono mt-2 text-sm max-w-3xl relative z-10">Противодействие киберугрозам. Изоляция аномального кода. Применение автономных ИИ-агентов.</p>
     </div>
 
     <div class="space-y-12 text-neutral-300 font-sans leading-relaxed relative z-10">
@@ -26,7 +27,7 @@ import Layout from '../layouts/Layout.astro';
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">1. НАЗНАЧЕНИЕ</h2>
         </div>
         <div class="space-y-4 text-justify">
-          <p>Подразделение Егор-18 обеспечивает противодействие аномалиям в цифровой среде, включая самораспространяющийся код, вредоносные программные объекты, а также явления, способные оказывать воздействие на физическую инфраструктуру через сетевые каналы.</p>
+          <p>Подразделение «Егор-18» обеспечивает противодействие аномалиям в цифровой среде, включая самораспространяющийся код, вредоносные программные объекты, а также явления, способные оказывать воздействие на физическую инфраструктуру через сетевые каналы.</p>
           <p>Личный состав выполняет задачи по анализу и изоляции угроз с использованием специализированных программных средств и автономных ИИ-агентов. Доступ к защищённым системам комплекса предоставляется в объёме, необходимом для исполнения служебных обязанностей.</p>
         </div>
       </section>
@@ -37,9 +38,9 @@ import Layout from '../layouts/Layout.astro';
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">2. СНАРЯЖЕНИЕ И ИНСТРУМЕНТЫ</h2>
         </div>
         <ul class="list-disc list-inside space-y-2 text-sm text-neutral-400 ml-2">
-          <li>Изолированные рабочие станции и «чистые» комнаты</li>
+          <li>Изолированные рабочие станции и «чистые» серверные комнаты</li>
           <li>Собственные ИИ-агенты для анализа и сдерживания</li>
-          <li>Специальные протоколы «воздушного зазора» и односторонних шлюзов</li>
+          <li>Специальные протоколы «воздушного зазора» и односторонних оптических шлюзов</li>
           <li>Оборудование для физического отключения и уничтожения носителей</li>
           <li>Инструменты цифровой криминалистики</li>
         </ul>
@@ -51,14 +52,14 @@ import Layout from '../layouts/Layout.astro';
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">3. ИЗВЕСТНЫЕ ОБЪЕКТЫ</h2>
         </div>
         <div class="space-y-3">
-          <div class="bg-neutral-900/50 border border-neutral-800 p-4 rounded">
-            <p class="font-mono text-sm text-cyan-400">CCD-501 «Эхо-сервер»</p>
-            <p class="text-sm text-neutral-400 mt-1">Самоподдерживающийся цифровой объект, создающий копии себя в любых доступных сетях. Егор-18 провёл полную изоляцию и сейчас поддерживает карантин в выделенном сегменте.</p>
-          </div>
-          <div class="bg-neutral-900/50 border border-neutral-800 p-4 rounded">
-            <p class="font-mono text-sm text-cyan-400">CCD-102 «Сущность из сети»</p>
-            <p class="text-sm text-neutral-400 mt-1">Упоминается в реестре недавних обновлений. Контакт установлен. Наблюдение продолжается.</p>
-          </div>
+          <a href="/obj/ccd-501" class="block bg-neutral-900/50 border border-neutral-800 hover:border-cyan-900/60 p-4 rounded transition-colors">
+            <p class="font-mono text-sm text-cyan-400">CCD-501 «Эхо-сервер» →</p>
+            <p class="text-sm text-neutral-400 mt-1">Самоподдерживающийся цифровой объект, создающий копии себя в любых доступных сетях. МОГ «Егор-18» провела полную изоляцию и поддерживает карантин в выделенном сегменте.</p>
+          </a>
+          <a href="/obj/ccd-102" class="block bg-neutral-900/50 border border-neutral-800 hover:border-cyan-900/60 p-4 rounded transition-colors">
+            <p class="font-mono text-sm text-cyan-400">CCD-102 «Сущность из сети» →</p>
+            <p class="text-sm text-neutral-400 mt-1">Информационно-связующая аномалия класса «Галилесус». Контакт установлен через односторонний шлюз воздушного зазора; ведётся постоянный мониторинг.</p>
+          </a>
         </div>
       </section>
 

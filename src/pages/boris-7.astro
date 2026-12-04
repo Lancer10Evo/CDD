@@ -2,20 +2,21 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="CCD | МОГ Борис-7">
-  
+<Layout title="CCD | МОГ «Борис-7»">
+
   <div class="max-w-5xl mx-auto">
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
       <div class="absolute top-0 right-0 opacity-10 pointer-events-none font-mono text-9xl font-bold text-red-600 overflow-hidden">
         07
       </div>
-      <div class="flex items-center gap-3 mb-3 relative z-10">
+      <div class="flex items-center gap-3 mb-3 relative z-10 flex-wrap">
         <span class="bg-red-900/50 text-red-500 border border-red-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded animate-pulse">МОБИЛЬНАЯ ОПЕРАТИВНАЯ ГРУППА</span>
         <span class="bg-neutral-800 text-neutral-400 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">SYS-004-B07</span>
+        <span class="bg-neutral-900 text-neutral-400 border border-neutral-800 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ОТ 14.05.1954</span>
       </div>
-      <h1 class="text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10">Борис-7</h1>
-      <p class="text-neutral-500 font-mono mt-2 text-sm max-w-3xl relative z-10">Группа немедленного реагирования. Становой хребет обороны комплекса «Территория-1».</p>
+      <h1 class="text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10">«Борис-7»</h1>
+      <p class="text-neutral-500 font-mono mt-2 text-sm max-w-3xl relative z-10">Группа немедленного реагирования. Становой хребет обороны комплекса «Территория-1» и узлов округа РФ/СНГ.</p>
     </div>
 
     <div class="space-y-12 text-neutral-300 font-sans leading-relaxed relative z-10">
@@ -26,9 +27,9 @@ import Layout from '../layouts/Layout.astro';
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">1. НАЗНАЧЕНИЕ</h2>
         </div>
         <div class="space-y-4 text-justify">
-          <p>Подразделение Борис-7 предназначено для немедленного силового реагирования. Группа привлекается при нарушении условий содержания объектов, несанкционированном проникновении, попытках побега, а также при внезапном проявлении аномальной активности на территории комплекса.</p>
+          <p>Подразделение «Борис-7» предназначено для немедленного силового реагирования. Группа привлекается при нарушении условий содержания объектов, несанкционированном проникновении, попытках побега, а также при внезапном проявлении аномальной активности на территории комплекса.</p>
           <p>Личный состав подготовлен к действиям в условиях неполной информации о характере угрозы. В задачи подразделения входит локализация угрозы, удержание периметра и обеспечение условий для последующего привлечения профильной мобильной оперативной группы либо для уничтожения объекта по установленному протоколу.</p>
-          <p>Основной район применения — комплекс «Территория-1» и прилегающая зона в радиусе до 50 км. Операции за пределами указанной зоны проводятся исключительно на основании прямого указания Руководителей.</p>
+          <p>Основной район дежурства — комплекс «Территория-1» и прилегающая зона в радиусе до 50 км, а также ротационные эшелоны на ключевых объектах округа РФ/СНГ. Выдвижение дежурных взводов внутри комплекса занимает 2–5 минут.</p>
         </div>
       </section>
 
@@ -39,7 +40,7 @@ import Layout from '../layouts/Layout.astro';
         </div>
         <ul class="list-disc list-inside space-y-2 text-sm text-neutral-400 ml-2">
           <li>Зачистка помещений и коридоров после нарушения условий содержания</li>
-          <li>Подавление бунтов класса 0 и попыток побега</li>
+          <li>Подавление бунтов Уровня 0 и попыток побега</li>
           <li>Охрана критических узлов (генераторы, шлюзы, серверные)</li>
           <li>Первичное сдерживание неизвестных объектов до прибытия профильной группы</li>
           <li>Эвакуация персонала из зон активного проявления</li>
@@ -56,7 +57,7 @@ import Layout from '../layouts/Layout.astro';
           <ul class="list-disc list-inside space-y-1 ml-2">
             <li>ОЦ-14 «Гроза» / АК-12 с глушителями и тактическими фонарями</li>
             <li>Бронежилеты 5–6 класса с дополнительными пластинами против аномальных воздействий</li>
-            <li>Гранаты Ф-1, РГО, специальные светошумовые и «глушащие» заряды</li>
+            <li>Светошумовые и «глушащие» заряды для работы внутри коридоров; осколочные Ф-1 и РГО — исключительно для внешних операций по периметру</li>
             <li>Портативные генераторы помех и переносные барьеры</li>
             <li>Индивидуальные датчики жизненных показателей с автоматической передачей на командный пункт</li>
           </ul>
@@ -69,13 +70,13 @@ import Layout from '../layouts/Layout.astro';
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">4. ИЗВЕСТНЫЕ ОПЕРАЦИИ / ОБЪЕКТЫ</h2>
         </div>
         <div class="space-y-3">
-          <div class="bg-neutral-900/50 border border-neutral-800 p-4 rounded">
-            <p class="font-mono text-sm text-red-400">CCD-741 «Молот»</p>
-            <p class="text-sm text-neutral-400 mt-1">Совместная операция с Юра-3. Масштабное проявление в секторе ЗБС-3. Борис-7 удерживал периметр 14 часов до прибытия тяжёлой техники.</p>
-          </div>
+          <a href="/obj/ccd-741" class="block bg-neutral-900/50 border border-neutral-800 hover:border-red-900/60 p-4 rounded transition-colors">
+            <p class="font-mono text-sm text-red-400">CCD-741 «Молот» →</p>
+            <p class="text-sm text-neutral-400 mt-1">Совместная операция с МОГ «Юра-3». Масштабное проявление в секторе ЗБС-3. Подразделение «Борис-7» удерживало периметр 14 часов до прибытия тяжёлой техники.</p>
+          </a>
           <div class="bg-neutral-900/50 border border-neutral-800 p-4 rounded">
             <p class="font-mono text-sm text-red-400">Инцидент 12.03.2019</p>
-            <p class="text-sm text-neutral-400 mt-1">Попытка массового побега класса 0. Полностью подавлена силами двух взводов Борис-7. Потери: 3 оперативника.</p>
+            <p class="text-sm text-neutral-400 mt-1">Попытка массового побега Уровня 0. Полностью подавлена силами двух взводов «Борис-7». Потери: 3 оперативника.</p>
           </div>
         </div>
       </section>
@@ -88,11 +89,11 @@ import Layout from '../layouts/Layout.astro';
         <div class="bg-neutral-900/60 border border-neutral-800 p-5 rounded">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
             <div>
-              <p class="text-[10px] font-mono text-neutral-500 uppercase mb-1">Активных оперативников</p>
+              <p class="text-[10px] font-mono text-neutral-500 uppercase mb-1">Оперативников (весь округ)</p>
               <p class="text-2xl font-mono font-bold text-white">5 400</p>
             </div>
             <div>
-              <p class="text-[10px] font-mono text-neutral-500 uppercase mb-1">Взводов</p>
+              <p class="text-[10px] font-mono text-neutral-500 uppercase mb-1">Взводов (в т.ч. «Территория-1»)</p>
               <p class="text-2xl font-mono font-bold text-white">48</p>
             </div>
             <div>

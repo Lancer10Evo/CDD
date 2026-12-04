@@ -1,59 +1,124 @@
 ---
 // src/layouts/Layout.astro
 const { title = "База Данных | Терминал CCD" } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const navItems = [
+  { href: "/", label: "ТЕРМИНАЛ" },
+  { href: "/about", label: "О CCD" },
+  { href: "/floors", label: "ЭТАЖИ" },
+  { href: "/territories", label: "ТЕРРИТОРИИ" },
+  { href: "/classes", label: "КЛАССЫ" },
+  { href: "/objects", label: "ОБЪЕКТЫ" },
+  { href: "/mod", label: "МОД" },
+  { href: "/arsenal", label: "АРСЕНАЛ" },
+  { href: "/priority", label: "УПР" },
+  { href: "/codes", label: "КОДЫ" },
+  { href: "/sapr", label: "САПР" },
+  { href: "/amnestics", label: "АМНЕЗИАКИ" },
+  { href: "/fih", label: "ФИХ" },
+  { href: "/wso", label: "WSO" },
+];
 ---
 
+<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+    <style is:global>
+      :root { font-family: 'Inter', sans-serif; }
+      .font-mono { font-family: 'JetBrains Mono', monospace; }
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: #050505; }
+      ::-webkit-scrollbar-thumb { background: #262626; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #404040; }
+    </style>
   </head>
-  
+
   <body class="bg-[#050505] text-neutral-300 font-sans min-h-screen flex flex-col selection:bg-red-900 selection:text-white relative">
-    
+
     <!-- Верхняя панель -->
-    <header class="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-neutral-800">
-      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center gap-4">
-        
-        <!-- Логотип (Кликабелен, ведет на главную) -->
-        <a href="/" class="flex items-center gap-3 w-full sm:w-auto hover:opacity-80 transition-opacity">
+    <header class="sticky top-0 z-50 bg-black/85 backdrop-blur-md border-b border-neutral-800">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center gap-3">
+
+        <!-- Логотип (Кликабелен, ведёт на главную) -->
+        <a href="/" class="flex items-center gap-3 w-full sm:w-auto hover:opacity-80 transition-opacity shrink-0">
           <div class="w-3 h-3 rounded-full bg-red-600 animate-pulse shadow-[0_0_10px_rgba(220,38,38,0.8)]"></div>
           <span class="font-mono font-bold text-neutral-100 tracking-wider">CCD // TERRITORY</span>
         </a>
 
-        <!-- УМНАЯ ПОИСКОВАЯ СТРОКА -->
+        <!-- ПОЛНОТЕКСТОВАЯ ПОИСКОВАЯ СТРОКА -->
         <div class="w-full sm:w-[500px] relative group" id="search-container">
           <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-            <span class="text-neutral-500 font-mono text-sm">></span>
+            <span class="text-neutral-500 font-mono text-sm">&gt;</span>
           </div>
-          
-          <input 
-            type="text" 
+
+          <input
+            type="text"
             id="search-input"
             autocomplete="off"
-            class="bg-neutral-900/80 border border-neutral-700 text-neutral-200 text-sm rounded focus:ring-red-500 focus:border-red-500 block w-full pl-8 p-1.5 font-mono placeholder-neutral-600 outline-none transition-all shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]" 
-            placeholder="Полнотекстовый поиск по базе документов..."
+            spellcheck="false"
+            aria-label="Поиск по базе документов CCD"
+            class="bg-neutral-900/80 border border-neutral-700 text-neutral-200 text-sm rounded focus:ring-red-500 focus:border-red-500 block w-full pl-8 pr-8 p-1.5 font-mono placeholder-neutral-600 outline-none transition-all shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]"
+            placeholder="Поиск: CCD-029, Галилесус, Су-47, САПР, WSO..."
+          />
+
+          <button
+            type="button"
+            id="search-clear"
+            aria-label="Очистить поиск"
+            class="hidden absolute inset-y-0 right-0 flex items-center pr-2.5 text-neutral-500 hover:text-neutral-200 font-mono text-xs"
           >
-          
-          <!-- ВЫПАДАЮЩИЙ СПИСОК (Скрыт по умолчанию) -->
-          <div id="search-results" class="hidden absolute top-full left-0 w-full mt-1 bg-neutral-900/95 border border-neutral-700 rounded shadow-[0_5px_20px_rgba(0,0,0,0.8)] backdrop-blur-md overflow-hidden z-50">
-            <!-- Сюда скрипт будет вставлять результаты -->
-          </div>
+            ✕
+          </button>
+
+          <!-- ВЫПАДАЮЩИЙ СПИСОК -->
+          <div
+            id="search-results"
+            class="hidden absolute top-full left-0 w-full mt-1 bg-neutral-900/95 border border-neutral-700 rounded shadow-[0_5px_25px_rgba(0,0,0,0.9)] backdrop-blur-md max-h-[70vh] overflow-y-auto z-50"
+          ></div>
         </div>
 
         <!-- Статус -->
-        <div class="font-mono text-xs hidden sm:flex items-center">
+        <div class="font-mono text-xs hidden sm:flex items-center shrink-0">
           <span class="text-red-500/70 border border-red-900/50 px-2 py-0.5 rounded bg-red-950/20">ДОПУСК: 4</span>
         </div>
 
       </div>
+
+      <!-- Навигационная строка терминала -->
+      <nav aria-label="Разделы терминала" class="border-t border-neutral-900/90 bg-black/60">
+        <div class="max-w-7xl mx-auto px-4 py-1.5 flex items-center gap-1 overflow-x-auto whitespace-nowrap">
+          {navItems.map((item) => {
+            const isActive =
+              item.href === "/"
+                ? currentPath === "/"
+                : currentPath === item.href || currentPath.startsWith(item.href + "/");
+            return (
+              <a
+                href={item.href}
+                class:list={[
+                  "font-mono text-[11px] px-2.5 py-1 rounded transition-colors",
+                  isActive
+                    ? "bg-red-950/40 text-red-400 border border-red-900/60"
+                    : "text-neutral-500 hover:text-neutral-200 hover:bg-neutral-900/70 border border-transparent",
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </div>
+      </nav>
     </header>
 
     <main class="flex-grow max-w-7xl mx-auto px-4 py-8 w-full">
@@ -68,151 +133,306 @@ const { title = "База Данных | Терминал CCD" } = Astro.props;
       </div>
     </footer>
 
+    <script>
+      import RAW_INDEX from '../data/search-index.json';
+
+      interface SearchDoc {
+        id: string;
+        url: string;
+        class: string;
+        title: string;
+        tags?: string[];
+        text: string;
+      }
+
+      interface IndexedDoc {
+        doc: SearchDoc;
+        idNorm: string;
+        titleNorm: string;
+        tagsNorm: string;
+        bodyNorm: string;
+        words: string[];
+        titleWords: string[];
+        tagWords: string[];
+      }
+
+      const SPLIT_RE = /[\s,./_+«»"'():;!?[\]{}|—–-]+/;
+
+      function norm(s: string | undefined | null): string {
+        return (s || "")
+          .toLowerCase()
+          .replace(/ё/g, "е")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function escapeHtml(s: string): string {
+        return (s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function levenshtein(a: string, b: string): number {
+        if (a === b) return 0;
+        const m = a.length;
+        const n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        if (Math.abs(m - n) > 2) return 99;
+
+        let prev = new Array<number>(n + 1);
+        let cur = new Array<number>(n + 1);
+        for (let j = 0; j <= n; j++) prev[j] = j;
+
+        for (let i = 1; i <= m; i++) {
+          cur[0] = i;
+          let rowMin = cur[0];
+          for (let j = 1; j <= n; j++) {
+            const cost = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+            const val = Math.min(cur[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
+            cur[j] = val;
+            if (val < rowMin) rowMin = val;
+          }
+          if (rowMin > 2) return 99;
+          const tmp = prev;
+          prev = cur;
+          cur = tmp;
+        }
+        return prev[n];
+      }
+
+      function tokenScore(token: string, word: string): number {
+        if (!token || !word) return 0;
+        if (word === token) return 24;
+        if (word.startsWith(token)) return 16;
+        if (token.length >= 2 && word.includes(token)) return 11;
+        if (token.length >= 4 && word.length >= 4) {
+          const d = levenshtein(token, word);
+          if (d === 1) return 8;
+          if (d === 2 && Math.max(token.length, word.length) >= 7) return 3;
+        }
+        return 0;
+      }
+
+      const INDEX: IndexedDoc[] = (RAW_INDEX as SearchDoc[]).map((doc) => {
+        const idNorm = norm(doc.id);
+        const titleNorm = norm(doc.title);
+        const tagsNorm = norm((doc.tags || []).join(" "));
+        const bodyNorm = norm(doc.text);
+        const titleWords = titleNorm.split(SPLIT_RE).filter(Boolean);
+        const tagWords = tagsNorm.split(SPLIT_RE).filter(Boolean);
+        const allWords = Array.from(
+          new Set(
+            (idNorm + " " + titleNorm + " " + tagsNorm + " " + bodyNorm)
+              .split(SPLIT_RE)
+              .filter(Boolean)
+          )
+        );
+        return {
+          doc,
+          idNorm,
+          titleNorm,
+          tagsNorm,
+          bodyNorm,
+          words: allWords,
+          titleWords,
+          tagWords,
+        };
+      });
+
+      function scoreDoc(item: IndexedDoc, query: string): number {
+        const q = norm(query);
+        if (!q) return 0;
+        const tokens = q.split(SPLIT_RE).filter((t) => t.length > 0);
+        if (tokens.length === 0) return 0;
+
+        let score = 0;
+        if (item.idNorm === q) score += 200;
+        else if (item.idNorm.includes(q)) score += 110;
+        if (item.titleNorm.includes(q)) score += 75;
+        if (item.tagsNorm.includes(q)) score += 65;
+        if (item.bodyNorm.includes(q)) score += 25;
+
+        let matchedTokens = 0;
+        for (const tok of tokens) {
+          let best = tokenScore(tok, item.idNorm) * 2.5;
+          for (const w of item.titleWords) {
+            best = Math.max(best, tokenScore(tok, w) * 2.0);
+          }
+          for (const w of item.tagWords) {
+            best = Math.max(best, tokenScore(tok, w) * 1.8);
+          }
+          if (best < 24) {
+            for (const w of item.words) {
+              const s = tokenScore(tok, w);
+              if (s > best) best = s;
+              if (best >= 24) break;
+            }
+          }
+          if (best === 0 && tok.length >= 2 && item.bodyNorm.includes(tok)) {
+            best = 8;
+          }
+          if (best > 0) {
+            matchedTokens++;
+            score += best;
+          }
+        }
+
+        if (matchedTokens === 0) return 0;
+        if (tokens.length > 1) {
+          if (matchedTokens === tokens.length) {
+            score += 40;
+          } else {
+            score = score * (matchedTokens / tokens.length) * 0.5;
+          }
+        }
+        return score;
+      }
+
+      function buildSnippet(text: string, query: string): string {
+        const clean = (text || "").replace(/\s+/g, " ").trim();
+        if (!clean) return "";
+        const normText = norm(clean);
+        const tokens = norm(query).split(SPLIT_RE).filter((t) => t.length >= 2);
+
+        let idx = -1;
+        for (const tok of tokens) {
+          const found = normText.indexOf(tok);
+          if (found !== -1) {
+            idx = found;
+            break;
+          }
+        }
+
+        if (idx === -1) {
+          return clean.slice(0, 110) + (clean.length > 110 ? "…" : "");
+        }
+        const start = Math.max(0, idx - 40);
+        const end = Math.min(clean.length, idx + 85);
+        const prefix = start > 0 ? "…" : "";
+        const suffix = end < clean.length ? "…" : "";
+        return prefix + clean.slice(start, end) + suffix;
+      }
+
+      const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+      const searchResults = document.getElementById('search-results') as HTMLDivElement | null;
+      const searchContainer = document.getElementById('search-container') as HTMLDivElement | null;
+      const searchClear = document.getElementById('search-clear') as HTMLButtonElement | null;
+
+      let activeIdx = -1;
+      let currentLinks: HTMLAnchorElement[] = [];
+
+      function updateActiveHighlight() {
+        currentLinks.forEach((el, idx) => {
+          if (idx === activeIdx) {
+            el.classList.add('bg-neutral-800');
+            el.scrollIntoView({ block: 'nearest' });
+          } else {
+            el.classList.remove('bg-neutral-800');
+          }
+        });
+      }
+
+      function runSearch() {
+        if (!searchInput || !searchResults) return;
+        const query = searchInput.value.trim();
+
+        if (searchClear) {
+          searchClear.classList.toggle('hidden', query.length === 0);
+        }
+
+        if (query.length < 1) {
+          searchResults.classList.add('hidden');
+          currentLinks = [];
+          activeIdx = -1;
+          return;
+        }
+
+        const ranked = INDEX
+          .map((item) => ({ doc: item.doc, score: scoreDoc(item, query) }))
+          .filter((x) => x.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 12);
+
+        if (ranked.length > 0) {
+          searchResults.innerHTML = ranked
+            .map(({ doc }) => {
+              const snippet = buildSnippet(doc.text, query);
+              return `
+                <a href="${escapeHtml(doc.url)}" class="search-result-item block px-4 py-3 border-b border-neutral-800 last:border-b-0 hover:bg-neutral-800 transition-colors cursor-pointer group">
+                  <div class="flex justify-between items-center gap-2">
+                    <span class="font-mono font-bold text-red-500 group-hover:text-red-400 text-xs">${escapeHtml(doc.id)}</span>
+                    <span class="text-[10px] font-mono border border-neutral-600 text-neutral-400 px-1.5 py-0.5 rounded shrink-0">${escapeHtml(doc.class)}</span>
+                  </div>
+                  <div class="text-sm text-neutral-200 font-semibold mt-1">${escapeHtml(doc.title)}</div>
+                  ${snippet ? `<div class="text-xs text-neutral-500 mt-1 line-clamp-1">${escapeHtml(snippet)}</div>` : ""}
+                </a>
+              `;
+            })
+            .join('');
+          searchResults.classList.remove('hidden');
+          currentLinks = Array.from(searchResults.querySelectorAll<HTMLAnchorElement>('a.search-result-item'));
+          activeIdx = -1;
+        } else {
+          searchResults.innerHTML = `<div class="px-4 py-3 font-mono text-sm text-neutral-500">&gt; По запросу «${escapeHtml(query)}» документов не найдено.</div>`;
+          searchResults.classList.remove('hidden');
+          currentLinks = [];
+          activeIdx = -1;
+        }
+      }
+
+      if (searchInput && searchResults) {
+        let debounce: ReturnType<typeof setTimeout> | undefined;
+
+        searchInput.addEventListener('input', () => {
+          if (debounce) clearTimeout(debounce);
+          debounce = setTimeout(runSearch, 90);
+        });
+
+        searchInput.addEventListener('focus', () => {
+          if (searchInput.value.trim().length >= 1) runSearch();
+        });
+
+        searchInput.addEventListener('keydown', (e: KeyboardEvent) => {
+          if (e.key === 'Escape') {
+            searchResults.classList.add('hidden');
+            searchInput.blur();
+            return;
+          }
+          if (currentLinks.length === 0) return;
+
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            activeIdx = (activeIdx + 1) % currentLinks.length;
+            updateActiveHighlight();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            activeIdx = (activeIdx - 1 + currentLinks.length) % currentLinks.length;
+            updateActiveHighlight();
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            const target = currentLinks[activeIdx >= 0 ? activeIdx : 0];
+            if (target) window.location.href = target.href;
+          }
+        });
+
+        if (searchClear) {
+          searchClear.addEventListener('click', () => {
+            searchInput.value = '';
+            runSearch();
+            searchInput.focus();
+          });
+        }
+
+        document.addEventListener('click', (e: MouseEvent) => {
+          if (searchContainer && !searchContainer.contains(e.target as Node)) {
+            searchResults.classList.add('hidden');
+          }
+        });
+      }
+    </script>
   </body>
 </html>
-
-<style is:global>
-  :root { font-family: 'Inter', sans-serif; }
-  .font-mono { font-family: 'JetBrains Mono', monospace; }
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: #050505; }
-  ::-webkit-scrollbar-thumb { background: #262626; border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: #404040; }
-</style>
-
-<script>
-  function norm(s) {
-    return (s || "").toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
-  }
-
-  function levenshtein(a, b) {
-    if (a === b) return 0;
-    if (!a.length) return b.length;
-    if (!b.length) return a.length;
-    const m = a.length, n = b.length;
-    if (Math.abs(m - n) > 2) return 99;
-    let prev = Array.from({length: n + 1}, (_, j) => j);
-    let cur = new Array(n + 1);
-    for (let i = 1; i <= m; i++) {
-      cur[0] = i;
-      for (let j = 1; j <= n; j++) {
-        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-        cur[j] = Math.min(cur[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
-      }
-      [prev, cur] = [cur, prev];
-    }
-    return prev[n];
-  }
-
-  function tokenScore(token, word) {
-    if (!token || !word) return 0;
-    if (word === token) return 20;
-    if (word.startsWith(token)) return 14;
-    if (word.includes(token)) return 10;
-    if (token.length >= 3 && word.length >= 3) {
-      const d = levenshtein(token, word);
-      if (d === 1) return 7;
-      if (d === 2 && Math.max(token.length, word.length) >= 6) return 3;
-    }
-    return 0;
-  }
-
-  function scoreDoc(doc, query) {
-    const q = norm(query);
-    if (!q) return 0;
-    const tokens = q.split(/[\s,./\-_+]+/).filter(t => t.length > 0);
-    const id = norm(doc.id);
-    const title = norm(doc.title);
-    const body = norm(doc.text || "");
-    const words = (id + " " + title + " " + body).split(/[\s,./\-_+«»"'():;]+/).filter(Boolean);
-
-    let score = 0;
-    if (id.includes(q)) score += 80;
-    if (title.includes(q)) score += 50;
-    if (body.includes(q)) score += 20;
-
-    for (const tok of tokens) {
-      let best = tokenScore(tok, id) * 2;
-      for (const w of title.split(/\s+/)) best = Math.max(best, tokenScore(tok, w) * 1.6);
-      for (const w of words) best = Math.max(best, tokenScore(tok, w));
-      // also scan body chunks for includes
-      if (body.includes(tok)) best = Math.max(best, 8);
-      score += best;
-    }
-    return score;
-  }
-
-  let INDEX = [];
-  let indexLoaded = false;
-  let indexError = false;
-
-  async function ensureIndex() {
-    if (indexLoaded || indexError) return;
-    try {
-      const res = await fetch('/search-index.json', { cache: 'force-cache' });
-      if (!res.ok) throw new Error('status ' + res.status);
-      INDEX = await res.json();
-      indexLoaded = true;
-    } catch (e) {
-      console.warn('search index', e);
-      indexError = true;
-      INDEX = [];
-    }
-  }
-
-  const searchInput = document.getElementById('search-input');
-  const searchResults = document.getElementById('search-results');
-
-  async function runSearch() {
-    const query = searchInput.value.trim();
-    if (query.length < 1) {
-      searchResults.classList.add('hidden');
-      return;
-    }
-    await ensureIndex();
-
-    const ranked = INDEX
-      .map(doc => ({ doc, score: scoreDoc(doc, query) }))
-      .filter(x => x.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 15);
-
-    if (ranked.length > 0) {
-      searchResults.innerHTML = ranked.map(({ doc }) => `
-        <a href="${doc.url}" class="block px-4 py-3 border-b border-neutral-800 hover:bg-neutral-800 transition-colors cursor-pointer group">
-          <div class="flex justify-between items-center">
-            <span class="font-mono font-bold text-red-500 group-hover:text-red-400">${doc.id}</span>
-            <span class="text-[10px] font-mono border border-neutral-600 text-neutral-500 px-1 rounded">${doc.class}</span>
-          </div>
-          <div class="text-sm text-neutral-300 mt-1">${doc.title}</div>
-        </a>
-      `).join('');
-      searchResults.classList.remove('hidden');
-    } else {
-      const msg = indexError
-        ? '> Ошибка загрузки индекса. Повторите запрос.'
-        : `> По запросу «${query.replace(/[<>&]/g, '')}» документов не найдено.`;
-      searchResults.innerHTML = `<div class="px-4 py-3 font-mono text-sm text-neutral-500">${msg}</div>`;
-      searchResults.classList.remove('hidden');
-    }
-  }
-
-  let debounce;
-  searchInput.addEventListener('input', () => {
-    clearTimeout(debounce);
-    debounce = setTimeout(runSearch, 120);
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!document.getElementById('search-container').contains(e.target)) {
-      searchResults.classList.add('hidden');
-    }
-  });
-
-  searchInput.addEventListener('focus', () => {
-    if (searchInput.value.length >= 1) runSearch();
-  });
-
-  // preload index
-  ensureIndex();
-</script>

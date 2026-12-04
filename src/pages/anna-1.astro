@@ -2,20 +2,21 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="CCD | МОГ Анна-1">
-  
+<Layout title="CCD | МОГ «Анна-1»">
+
   <div class="max-w-5xl mx-auto">
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
       <div class="absolute top-0 right-0 opacity-10 pointer-events-none font-mono text-9xl font-bold text-neutral-500 overflow-hidden">
         01
       </div>
-      <div class="flex items-center gap-3 mb-3 relative z-10">
+      <div class="flex items-center gap-3 mb-3 relative z-10 flex-wrap">
         <span class="bg-neutral-800 text-neutral-300 border border-neutral-600 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">МОБИЛЬНАЯ ОПЕРАТИВНАЯ ГРУППА</span>
         <span class="bg-neutral-800 text-neutral-400 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">SYS-004-A01</span>
+        <span class="bg-neutral-900 text-neutral-500 border border-neutral-800 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ФОРМИРОВАНИЕ: [ЗАСЕКРЕЧЕНО]</span>
       </div>
-      <h1 class="text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10">Анна-1</h1>
-      <p class="text-neutral-500 font-mono mt-2 text-sm max-w-3xl relative z-10">Секретная гвардия. Единственная задача — защита высших Руководителей 1–25.</p>
+      <h1 class="text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10">«Анна-1»</h1>
+      <p class="text-neutral-500 font-mono mt-2 text-sm max-w-3xl relative z-10">Секретная гвардия. Единственная задача — защита Руководителей № 1–25 (Ур. 7).</p>
     </div>
 
     <div class="space-y-12 text-neutral-300 font-sans leading-relaxed relative z-10">
@@ -26,9 +27,9 @@ import Layout from '../layouts/Layout.astro';
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">1. НАЗНАЧЕНИЕ</h2>
         </div>
         <div class="space-y-4 text-justify">
-          <p>Подразделение Анна-1 предназначено исключительно для обеспечения сохранности жизни и дееспособности Руководителей уровней 1–25. Иные задачи носят подчинённый характер.</p>
-          <p>Сведения о численности, местах дислокации, составе экипировки и персональном составе подразделения не подлежат доведению до большинства сотрудников комплекса. Доступ к указанной информации имеют Руководители, а также ограниченный перечень должностных лиц.</p>
-          <p>Группа не подчиняется стандартной цепочке командования МОД. Приказы поступают напрямую от защищаемого Руководителя или по заранее утверждённым протоколам автоматической активации.</p>
+          <p>Подразделение «Анна-1» предназначено исключительно для обеспечения сохранности жизни и дееспособности Руководителей № 1–25 (все обладают единым уровнем допуска — Ур. 7). Иные задачи носят подчинённый характер.</p>
+          <p>Сведения о численности, местах дислокации, составе экипировки и персональном составе подразделения не подлежат доведению до большинства сотрудников комплекса. Доступ к указанной информации имеют Руководители, а также строго ограниченный круг должностных лиц.</p>
+          <p>Группа не подчиняется стандартной цепочке командования МОД. Приказы поступают напрямую от защищаемого Руководителя либо по заранее утверждённым протоколам автоматической активации.</p>
         </div>
       </section>
 
@@ -41,7 +42,7 @@ import Layout from '../layouts/Layout.astro';
           <li>Полная анонимность. Оперативники не носят стандартных шевронов МОД.</li>
           <li>Опережающее реагирование. Предпочтение отдаётся предотвращению угрозы, а не её отражению.</li>
           <li>Право на применение любой силы без предварительного согласования, если угроза Руководителю подтверждена.</li>
-          <li>Запрет на разглашение даже факта своего присутствия в зоне.</li>
+          <li>Запрет на разглашение даже факта своего присутствия на территории комплекса.</li>
         </ul>
       </section>
 
@@ -51,13 +52,13 @@ import Layout from '../layouts/Layout.astro';
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">3. ИЗВЕСТНЫЕ ОБЪЕКТЫ / ИНЦИДЕНТЫ</h2>
         </div>
         <div class="space-y-3">
-          <div class="bg-neutral-900/50 border border-neutral-800 p-4 rounded">
-            <p class="font-mono text-sm text-neutral-300">CCD-029 «Тень Руководителя»</p>
-            <p class="text-sm text-neutral-400 mt-1">Объект, проявляющийся как точная копия одного из Руководителей. Анна-1 участвует в процедурах идентификации и нейтрализации. Детали засекречены.</p>
-          </div>
+          <a href="/obj/ccd-029" class="block bg-neutral-900/50 border border-neutral-800 hover:border-neutral-600 p-4 rounded transition-colors">
+            <p class="font-mono text-sm text-neutral-200">CCD-029 «Тень Руководителя» →</p>
+            <p class="text-sm text-neutral-400 mt-1">Объект, выдающий себя за одного из Руководителей № 1–25. МОГ «Анна-1» — единственное подразделение, обладающее закрытыми протоколами верификации и нейтрализации копий.</p>
+          </a>
           <div class="bg-neutral-900/50 border border-neutral-800 p-4 rounded">
             <p class="font-mono text-sm text-neutral-300">Протокол «Стена»</p>
-            <p class="text-sm text-neutral-400 mt-1">Автоматическая активация при попытке физического или информационного проникновения к Руководителям уровня 1–5. Детали не раскрываются.</p>
+            <p class="text-sm text-neutral-400 mt-1">Автоматическая активация при попытке физического или информационного проникновения к <strong>Президиуму (Внутреннему кругу Руководителей № 1–5)</strong> — старшей пятёрке из состава Ур. 7. Детали не раскрываются.</p>
           </div>
         </div>
       </section>

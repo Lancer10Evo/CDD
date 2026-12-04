@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="CCD | Департамент МОД">
-  
+
   <div class="max-w-6xl mx-auto">
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
@@ -15,192 +15,305 @@ import Layout from '../layouts/Layout.astro';
         <span class="bg-neutral-800 text-neutral-400 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">SYS-004</span>
       </div>
       <h1 class="text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10">Мобильный Оперативный Департамент (МОД)</h1>
-      <p class="text-neutral-500 font-mono mt-2 text-sm max-w-3xl relative z-10">Мобильный оперативный департамент (МОД) осуществляет выполнение и силовое обеспечение деятельности CCD. Штатная численность личного состава МОД на территории Российской Федерации составляет около 35 000 человек. Часть сил постоянно базируется на комплексе «Территория-1»; остальные подразделения распределены по регионам в соответствии с утверждённой дислокацией. В настоящем реестре приведены сведения об активных группах. Полный перечень и данные о дислокации предоставляются исключительно Руководителям.</p>
+      <p class="text-neutral-500 font-mono mt-2 text-sm max-w-4xl relative z-10">
+        Боевое крыло CCD. Глобальная численность сил МОД по всем региональным округам составляет порядка <strong>50 000 оперативников</strong> (~21% от общего 240-тысячного штата организации, при ~190 000 научного, технического и обеспечивающего тыла). В округе РФ и СНГ развёрнуто около <strong>22 000 бойцов</strong>: дежурные эшелоны постоянно несут службу на «Территории-1», остальные распределены по Территориям 2–199 и опорным пунктам.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-3 relative z-10">
+        <a href="/arsenal" class="inline-flex items-center gap-2 font-mono text-xs text-cyan-400 hover:text-cyan-300 border border-cyan-900/50 px-3 py-1.5 rounded bg-cyan-950/20 transition-colors">
+          Арсенал округов и спецпроект Су-47 «Беркут» →
+        </a>
+        <a href="/territories" class="inline-flex items-center gap-2 font-mono text-xs text-blue-400 hover:text-blue-300 border border-blue-900/50 px-3 py-1.5 rounded bg-blue-950/20 transition-colors">
+          Дислокация по Территориям 1–199 →
+        </a>
+      </div>
     </div>
 
-    <!-- Раздел: Ударные и Защитные группы -->
+    <!-- Раздел I -->
     <div class="mb-12 relative z-10">
       <h2 class="text-xl font-mono font-bold text-red-500 mb-4 border-b border-neutral-800 pb-2">I. УДАРНЫЕ И ЗАЩИТНЫЕ ОТРЯДЫ</h2>
-      
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        
-        <a href="/boris-7" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-red-700/60 transition-colors relative overflow-hidden group">
+
+        <!-- Борис-7 -->
+        <a href="/boris-7" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-red-700/60 transition-colors relative overflow-hidden flex gap-4 group">
           <div class="absolute top-0 left-0 w-1 h-full bg-red-600"></div>
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="text-xl font-mono font-bold text-white group-hover:text-red-300 transition-colors">Борис-7</h3>
-            <span class="text-[10px] font-mono text-red-400 border border-red-800/50 px-2 py-0.5 rounded">ПОДРОБНЕЕ →</span>
+          <div class="hidden sm:flex flex-shrink-0 w-14 h-14 rounded bg-red-950/30 border border-red-900/50 flex-col items-center justify-center font-mono mt-0.5">
+            <span class="text-lg font-bold text-red-400 leading-none">Б-07</span>
+            <span class="text-[8px] text-red-500/70 tracking-widest mt-1">ГНР</span>
           </div>
-          <p class="text-sm text-neutral-400">Группа немедленного реагирования. Приходит на зачистку от незваных гостей или при нарушении условий содержания аномалий. Становой хребет обороны комплекса.</p>
+          <div class="flex-grow">
+            <div class="flex justify-between items-start gap-2 mb-1">
+              <h3 class="text-xl font-mono font-bold text-white group-hover:text-red-300 transition-colors">«Борис-7» <span class="text-xs font-normal text-neutral-500 ml-1">(от 14.05.1954)</span></h3>
+              <span class="text-[10px] font-mono text-red-400 border border-red-800/50 px-2 py-0.5 rounded shrink-0">ПОДРОБНЕЕ →</span>
+            </div>
+            <p class="text-[10px] font-mono text-red-500/70 mb-2 tracking-widest uppercase">SYS-004-B07 · Немедленное реагирование</p>
+            <p class="text-sm text-neutral-400 mb-2">Группа немедленного реагирования. Зачистка секторов при нарушении условий содержания и отражение вторжений. Становой хребет обороны комплекса.</p>
+            <span class="text-[10px] font-mono text-red-400 bg-red-950/30 px-2 py-0.5 rounded border border-red-900/50">ОБОРОНА / ЗАЧИСТКА</span>
+          </div>
         </a>
 
-        <a href="/anna-1" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-500 transition-colors relative overflow-hidden group">
-          <div class="absolute top-0 left-0 w-1 h-full bg-neutral-600"></div>
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="text-xl font-mono font-bold text-white group-hover:text-neutral-200 transition-colors">Анна-1</h3>
-            <span class="text-[10px] font-mono text-neutral-400 border border-neutral-600 px-2 py-0.5 rounded">ПОДРОБНЕЕ →</span>
+        <!-- Анна-1 -->
+        <a href="/anna-1" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-500 transition-colors relative overflow-hidden flex gap-4 group">
+          <div class="absolute top-0 left-0 w-1 h-full bg-neutral-500"></div>
+          <div class="hidden sm:flex flex-shrink-0 w-14 h-14 rounded bg-neutral-900 border border-neutral-700 flex-col items-center justify-center font-mono mt-0.5">
+            <span class="text-lg font-bold text-neutral-300 leading-none">А-01</span>
+            <span class="text-[8px] text-neutral-500 tracking-widest mt-1">УР.7</span>
           </div>
-          <p class="text-sm text-neutral-400">Секретная МОГ, чья единственная цель — защита высших Руководителей 1-25. Их местонахождение, экипировка и численность неизвестны остальным отделам.</p>
+          <div class="flex-grow">
+            <div class="flex justify-between items-start gap-2 mb-1">
+              <h3 class="text-xl font-mono font-bold text-white group-hover:text-neutral-200 transition-colors">«Анна-1» <span class="text-xs font-normal text-neutral-600 ml-1">([ДАТА ЗАСЕКРЕЧЕНА])</span></h3>
+              <span class="text-[10px] font-mono text-neutral-400 border border-neutral-600 px-2 py-0.5 rounded shrink-0">ПОДРОБНЕЕ →</span>
+            </div>
+            <p class="text-[10px] font-mono text-neutral-500 mb-2 tracking-widest uppercase">SYS-004-A01 · Личная гвардия Ур. 7</p>
+            <p class="text-sm text-neutral-400 mb-2">Секретная МОГ, единственная задача которой — защита Руководителей № 1–25. Численность, экипировка и каналы связи засекречены.</p>
+            <span class="text-[10px] font-mono text-neutral-400 bg-neutral-800/50 px-2 py-0.5 rounded border border-neutral-700">ОХРАНА РУКОВОДСТВА</span>
+          </div>
         </a>
 
-        <a href="/yura-3" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-orange-700/60 transition-colors relative overflow-hidden group md:col-span-2">
+        <!-- Юра-3 -->
+        <a href="/yura-3" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-orange-700/60 transition-colors relative overflow-hidden flex gap-4 group md:col-span-2">
           <div class="absolute top-0 left-0 w-1 h-full bg-orange-600"></div>
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="text-xl font-mono font-bold text-white group-hover:text-orange-300 transition-colors">Юра-3</h3>
-            <span class="text-[10px] font-mono text-orange-400 border border-orange-800/50 px-2 py-0.5 rounded">ПОДРОБНЕЕ →</span>
+          <div class="hidden sm:flex flex-shrink-0 w-14 h-14 rounded bg-orange-950/30 border border-orange-900/50 flex-col items-center justify-center font-mono mt-0.5">
+            <span class="text-lg font-bold text-orange-400 leading-none">Ю-03</span>
+            <span class="text-[8px] text-orange-500/70 tracking-widest mt-1">ТБР</span>
           </div>
-          <p class="text-sm text-neutral-400">Служит «ударом молотка» по всему, что движется. Используется для подавления масштабных угроз. Имеет на вооружении тяжелую технику и стандарты ВС РФ.</p>
+          <div class="flex-grow">
+            <div class="flex justify-between items-start gap-2 mb-1">
+              <h3 class="text-xl font-mono font-bold text-white group-hover:text-orange-300 transition-colors">«Юра-3» <span class="text-xs font-normal text-neutral-500 ml-1">(от 09.11.1979)</span></h3>
+              <span class="text-[10px] font-mono text-orange-400 border border-orange-800/50 px-2 py-0.5 rounded shrink-0">ПОДРОБНЕЕ →</span>
+            </div>
+            <p class="text-[10px] font-mono text-orange-500/70 mb-2 tracking-widest uppercase">SYS-004-Y03 · Бригада тяжёлой пехоты и прорыва</p>
+            <p class="text-sm text-neutral-400 mb-2">Ударное соединение тяжёлой пехоты и бронетехники (стандарты ВС РФ в рамках Закрытого Пакта: Т-90М, БМПТ «Терминатор», поддержка армейской артиллерии и авиации). Применяется для силового подавления масштабных прорывов КАС и тяжёлых угроз.</p>
+            <span class="text-[10px] font-mono text-orange-400 bg-orange-950/30 px-2 py-0.5 rounded border border-orange-900/50">ТЯЖЁЛАЯ БРОНЕТЕХНИКА</span>
+          </div>
         </a>
 
       </div>
     </div>
 
-    <!-- Раздел: Специализированные группы -->
+    <!-- Раздел II -->
     <div class="mb-12 relative z-10">
       <h2 class="text-xl font-mono font-bold text-amber-500 mb-4 border-b border-neutral-800 pb-2">II. ОТРЯДЫ СПЕЦИАЛИЗИРОВАННОГО НАЗНАЧЕНИЯ</h2>
-      
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        
-        <a href="/denis-13" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-green-700/60 transition-colors relative overflow-hidden group">
+
+        <!-- Денис-13 -->
+        <a href="/denis-13" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-green-700/60 transition-colors relative overflow-hidden flex gap-4 group">
           <div class="absolute top-0 left-0 w-1 h-full bg-green-500"></div>
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="text-xl font-mono font-bold text-white group-hover:text-green-300 transition-colors">Денис-13</h3>
-            <span class="text-[10px] font-mono text-green-400 border border-green-800/50 px-2 py-0.5 rounded">ПОДРОБНЕЕ →</span>
+          <div class="hidden sm:flex flex-shrink-0 w-14 h-14 rounded bg-green-950/30 border border-green-900/50 flex-col items-center justify-center font-mono mt-0.5">
+            <span class="text-lg font-bold text-green-400 leading-none">Д-13</span>
+            <span class="text-[8px] text-green-500/70 tracking-widest mt-1">РХБЗ</span>
           </div>
-          <p class="text-sm text-neutral-400 mb-2">Оперирует исключительно в костюмах высшей химзащиты. Занимается токсичными вирусами, спорами и биологическими аномальными угрозами.</p>
-          <span class="text-[10px] font-mono text-green-500 bg-green-950/30 px-2 py-0.5 rounded border border-green-900/50">БИО-УГРОЗЫ</span>
+          <div class="flex-grow">
+            <div class="flex justify-between items-start gap-2 mb-1">
+              <h3 class="text-xl font-mono font-bold text-white group-hover:text-green-300 transition-colors">«Денис-13» <span class="text-xs font-normal text-neutral-500 ml-1">(от 03.04.1968)</span></h3>
+              <span class="text-[10px] font-mono text-green-400 border border-green-800/50 px-2 py-0.5 rounded shrink-0">ПОДРОБНЕЕ →</span>
+            </div>
+            <p class="text-[10px] font-mono text-green-500/70 mb-2 tracking-widest uppercase">SYS-004-D13 · Биологическое сдерживание</p>
+            <p class="text-sm text-neutral-400 mb-2">Оперирует исключительно в костюмах химзащиты 1-го класса. Локализует токсичные вирусы, споры и биологические аномалии.</p>
+            <span class="text-[10px] font-mono text-green-500 bg-green-950/30 px-2 py-0.5 rounded border border-green-900/50">БИО-УГРОЗЫ</span>
+          </div>
         </a>
 
-        <a href="/rudolf-5" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-purple-700/60 transition-colors relative overflow-hidden group">
+        <!-- Рудольф-5 -->
+        <a href="/rudolf-5" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-purple-700/60 transition-colors relative overflow-hidden flex gap-4 group">
           <div class="absolute top-0 left-0 w-1 h-full bg-purple-500"></div>
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="text-xl font-mono font-bold text-white group-hover:text-purple-300 transition-colors">Рудольф-5</h3>
-            <span class="text-[10px] font-mono text-purple-400 border border-purple-800/50 px-2 py-0.5 rounded">ПОДРОБНЕЕ →</span>
+          <div class="hidden sm:flex flex-shrink-0 w-14 h-14 rounded bg-purple-950/30 border border-purple-900/50 flex-col items-center justify-center font-mono mt-0.5">
+            <span class="text-lg font-bold text-purple-400 leading-none">Р-05</span>
+            <span class="text-[8px] text-purple-500/70 tracking-widest mt-1">МЕМ</span>
           </div>
-          <p class="text-sm text-neutral-400 mb-2">Занимается меметическими и когнитивными угрозами (то, что убивает через мысль или текст). Отвечает за сокрытие фактов и распространение дезинформации в массы.</p>
-          <span class="text-[10px] font-mono text-purple-500 bg-purple-950/30 px-2 py-0.5 rounded border border-purple-900/50">ИНФОРМАЦИЯ</span>
+          <div class="flex-grow">
+            <div class="flex justify-between items-start gap-2 mb-1">
+              <h3 class="text-xl font-mono font-bold text-white group-hover:text-purple-300 transition-colors">«Рудольф-5» <span class="text-xs font-normal text-neutral-500 ml-1">(от 17.08.1972)</span></h3>
+              <span class="text-[10px] font-mono text-purple-400 border border-purple-800/50 px-2 py-0.5 rounded shrink-0">ПОДРОБНЕЕ →</span>
+            </div>
+            <p class="text-[10px] font-mono text-purple-500/70 mb-2 tracking-widest uppercase">SYS-004-R05 · Когнитивная безопасность</p>
+            <p class="text-sm text-neutral-400 mb-2">Противодействие меметическим и когнитивным угрозам. Информационное прикрытие, зачистка утечек и внедрение легенд в гражданской среде.</p>
+            <span class="text-[10px] font-mono text-purple-500 bg-purple-950/30 px-2 py-0.5 rounded border border-purple-900/50">ИНФОРМАЦИЯ</span>
+          </div>
         </a>
 
-        <!-- ОКО-17 С ШЕВРОНОМ -->
+        <!-- Око-17 с шевроном -->
         <a href="/oko-17" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-pink-700/60 transition-colors relative overflow-hidden flex gap-4 group">
           <div class="absolute top-0 left-0 w-1 h-full bg-pink-500"></div>
-          
-          <div class="hidden sm:block flex-shrink-0 mt-1">
-            <img src="/oko.png" alt="Шеврон Око-17" class="w-16 h-16 object-contain opacity-70 mix-blend-screen filter grayscale group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500">
+          <div class="hidden sm:flex flex-shrink-0 w-14 h-14 items-center justify-center mt-0.5">
+            <img src="/oko.png" alt="Шеврон Око-17" class="w-14 h-14 object-contain opacity-75 mix-blend-screen filter grayscale group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" />
           </div>
-
-          <div>
-            <div class="flex justify-between items-start mb-1">
-              <h3 class="text-xl font-mono font-bold text-white group-hover:text-pink-300 transition-colors">Око-17</h3>
-              <span class="text-[10px] font-mono text-pink-400 border border-pink-800/50 px-2 py-0.5 rounded">ПОДРОБНЕЕ →</span>
+          <div class="flex-grow">
+            <div class="flex justify-between items-start gap-2 mb-1">
+              <h3 class="text-xl font-mono font-bold text-white group-hover:text-pink-300 transition-colors">«Око-17» <span class="text-xs font-normal text-neutral-500 ml-1">(от 22.03.1986)</span></h3>
+              <span class="text-[10px] font-mono text-pink-400 border border-pink-800/50 px-2 py-0.5 rounded shrink-0">ПОДРОБНЕЕ →</span>
             </div>
-            <p class="text-[10px] font-mono text-pink-500/70 mb-2 tracking-widest uppercase">Девиз: "Зрячий гнев"</p>
-            <p class="text-sm text-neutral-400 mb-2">Специализируется на аномалиях, воздействующих на зрение, и галлюциногенных угрозах. Оперативники часто работают "вслепую", используя эхолокацию и датчики.</p>
-            <span class="text-[10px] font-mono text-pink-500 bg-pink-950/30 px-2 py-0.5 rounded border border-pink-900/50 mt-1 inline-block">ЗРИТЕЛЬНЫЕ УГРОЗЫ</span>
+            <p class="text-[10px] font-mono text-pink-500/70 mb-2 tracking-widest uppercase">SYS-004-O17 · Девиз: «Зрячий гнев»</p>
+            <p class="text-sm text-neutral-400 mb-2">Аномалии, воздействующие через зрение, и галлюциногенные угрозы. Работа «вслепую» по эхолокации и тактильным датчикам.</p>
+            <span class="text-[10px] font-mono text-pink-500 bg-pink-950/30 px-2 py-0.5 rounded border border-pink-900/50">ЗРИТЕЛЬНЫЕ УГРОЗЫ</span>
           </div>
         </a>
 
-        <a href="/daniil-17" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-blue-700/60 transition-colors relative overflow-hidden group">
+        <!-- Даниил-17 -->
+        <a href="/daniil-17" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-blue-700/60 transition-colors relative overflow-hidden flex gap-4 group">
           <div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="text-xl font-mono font-bold text-white group-hover:text-blue-300 transition-colors">Даниил-17</h3>
-            <span class="text-[10px] font-mono text-blue-400 border border-blue-800/50 px-2 py-0.5 rounded">ПОДРОБНЕЕ →</span>
+          <div class="hidden sm:flex flex-shrink-0 w-14 h-14 rounded bg-blue-950/30 border border-blue-900/50 flex-col items-center justify-center font-mono mt-0.5">
+            <span class="text-lg font-bold text-blue-400 leading-none">Д-17</span>
+            <span class="text-[8px] text-blue-500/70 tracking-widest mt-1">АРКТИКА</span>
           </div>
-          <p class="text-sm text-neutral-400 mb-2">Водолазы-экстремалы. Глубоководные и подлёдные операции в Баренцевом, Карском, Лаптевых, Восточно-Сибирском, Чукотском, Беринговом, Охотском морях, на Байкале и ограниченно в Балтике. Батискафы, автономные дроны, гидрокостюмы «Арктика-4».</p>
-          <span class="text-[10px] font-mono text-blue-500 bg-blue-950/30 px-2 py-0.5 rounded border border-blue-900/50">ГЛУБОКОВОДНЫЕ / АРКТИКА</span>
+          <div class="flex-grow">
+            <div class="flex justify-between items-start gap-2 mb-1">
+              <h3 class="text-xl font-mono font-bold text-white group-hover:text-blue-300 transition-colors">«Даниил-17» <span class="text-xs font-normal text-neutral-500 ml-1">(от 11.10.1974)</span></h3>
+              <span class="text-[10px] font-mono text-blue-400 border border-blue-800/50 px-2 py-0.5 rounded shrink-0">ПОДРОБНЕЕ →</span>
+            </div>
+            <p class="text-[10px] font-mono text-blue-500/70 mb-2 tracking-widest uppercase">SYS-004-D17 · Глубоководный и подлёдный контур</p>
+            <p class="text-sm text-neutral-400 mb-2">Экстремальные водолазные операции в арктических и дальневосточных морях, на Байкале и ограниченно в Балтике. Батискафы, дроны, «Арктика-4».</p>
+            <span class="text-[10px] font-mono text-blue-500 bg-blue-950/30 px-2 py-0.5 rounded border border-blue-900/50">ГЛУБОКОВОДНЫЕ / АРКТИКА</span>
+          </div>
         </a>
 
-        <a href="/zakhar-1" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-500 transition-colors relative overflow-hidden group">
+        <!-- Захар-1 -->
+        <a href="/zakhar-1" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-500 transition-colors relative overflow-hidden flex gap-4 group">
           <div class="absolute top-0 left-0 w-1 h-full bg-neutral-400"></div>
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="text-xl font-mono font-bold text-white group-hover:text-neutral-200 transition-colors">Захар-1</h3>
-            <span class="text-[10px] font-mono text-neutral-400 border border-neutral-600 px-2 py-0.5 rounded">ПОДРОБНЕЕ →</span>
+          <div class="hidden sm:flex flex-shrink-0 w-14 h-14 rounded bg-neutral-800/60 border border-neutral-700 flex-col items-center justify-center font-mono mt-0.5">
+            <span class="text-lg font-bold text-neutral-300 leading-none">З-01</span>
+            <span class="text-[8px] text-neutral-500 tracking-widest mt-1">МЕТРИКА</span>
           </div>
-          <p class="text-sm text-neutral-400 mb-2">Архитекторы Евклидовой геометрии. Специализируются на захвате пространственных аномалий (расширяющиеся комнаты, невозможные здания, порталы).</p>
-          <span class="text-[10px] font-mono text-neutral-400 bg-neutral-800/50 px-2 py-0.5 rounded border border-neutral-700">ПРОСТРАНСТВО</span>
+          <div class="flex-grow">
+            <div class="flex justify-between items-start gap-2 mb-1">
+              <h3 class="text-xl font-mono font-bold text-white group-hover:text-neutral-200 transition-colors">«Захар-1» <span class="text-xs font-normal text-neutral-500 ml-1">(от 05.02.1981)</span></h3>
+              <span class="text-[10px] font-mono text-neutral-400 border border-neutral-600 px-2 py-0.5 rounded shrink-0">ПОДРОБНЕЕ →</span>
+            </div>
+            <p class="text-[10px] font-mono text-neutral-500 mb-2 tracking-widest uppercase">SYS-004-Z01 · Инженеры евклидовой геометрии</p>
+            <p class="text-sm text-neutral-400 mb-2">Стабилизация и захват пространственных аномалий (расширяющиеся помещения, невозможные здания, порталы, метрические петли).</p>
+            <span class="text-[10px] font-mono text-neutral-400 bg-neutral-800/50 px-2 py-0.5 rounded border border-neutral-700">ПРОСТРАНСТВО</span>
+          </div>
         </a>
 
-        <a href="/egor-18" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-cyan-700/60 transition-colors relative overflow-hidden group">
+        <!-- Егор-18 -->
+        <a href="/egor-18" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-cyan-700/60 transition-colors relative overflow-hidden flex gap-4 group">
           <div class="absolute top-0 left-0 w-1 h-full bg-cyan-500"></div>
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="text-xl font-mono font-bold text-white group-hover:text-cyan-300 transition-colors">Егор-18</h3>
-            <span class="text-[10px] font-mono text-cyan-400 border border-cyan-800/50 px-2 py-0.5 rounded">ПОДРОБНЕЕ →</span>
+          <div class="hidden sm:flex flex-shrink-0 w-14 h-14 rounded bg-cyan-950/30 border border-cyan-900/50 flex-col items-center justify-center font-mono mt-0.5">
+            <span class="text-lg font-bold text-cyan-400 leading-none">Е-18</span>
+            <span class="text-[8px] text-cyan-500/70 tracking-widest mt-1">КИБЕР</span>
           </div>
-          <p class="text-sm text-neutral-400 mb-2">Хакеры CCD. Захват киберугроз. Используют ИИ-агентов и цифровых расследователей для изоляции аномального кода.</p>
-          <span class="text-[10px] font-mono text-cyan-500 bg-cyan-950/30 px-2 py-0.5 rounded border border-cyan-900/50">КИБЕР-УГРОЗЫ</span>
+          <div class="flex-grow">
+            <div class="flex justify-between items-start gap-2 mb-1">
+              <h3 class="text-xl font-mono font-bold text-white group-hover:text-cyan-300 transition-colors">«Егор-18» <span class="text-xs font-normal text-neutral-500 ml-1">(от 12.09.2004)</span></h3>
+              <span class="text-[10px] font-mono text-cyan-400 border border-cyan-800/50 px-2 py-0.5 rounded shrink-0">ПОДРОБНЕЕ →</span>
+            </div>
+            <p class="text-[10px] font-mono text-cyan-500/70 mb-2 tracking-widest uppercase">SYS-004-E18 · Цифровой карантин</p>
+            <p class="text-sm text-neutral-400 mb-2">Противодействие цифровым аномалиям и киберугрозам. Изоляция самораспространяющегося кода с помощью автономных ИИ-агентов.</p>
+            <span class="text-[10px] font-mono text-cyan-500 bg-cyan-950/30 px-2 py-0.5 rounded border border-cyan-900/50">КИБЕР-УГРОЗЫ</span>
+          </div>
         </a>
-        
-        <a href="/never-11" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-yellow-700/60 transition-colors relative overflow-hidden group">
+
+        <!-- Невер-11 -->
+        <a href="/never-11" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-yellow-700/60 transition-colors relative overflow-hidden flex gap-4 group">
           <div class="absolute top-0 left-0 w-1 h-full bg-yellow-500"></div>
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="text-xl font-mono font-bold text-white group-hover:text-yellow-300 transition-colors">Невер-11</h3>
-            <span class="text-[10px] font-mono text-yellow-400 border border-yellow-800/50 px-2 py-0.5 rounded">ПОДРОБНЕЕ →</span>
+          <div class="hidden sm:flex flex-shrink-0 w-14 h-14 rounded bg-yellow-950/30 border border-yellow-900/50 flex-col items-center justify-center font-mono mt-0.5">
+            <span class="text-lg font-bold text-yellow-400 leading-none">Н-11</span>
+            <span class="text-[8px] text-yellow-500/70 tracking-widest mt-1">ЗВУК</span>
           </div>
-          <p class="text-sm text-neutral-400 mb-2">Акустический отряд. Задержание звуковых аномалий. Работают в абсолютной тишине, используют системы активного шумоподавления и язык жестов.</p>
-          <span class="text-[10px] font-mono text-yellow-500 bg-yellow-950/30 px-2 py-0.5 rounded border border-yellow-900/50">АКУСТИКА</span>
+          <div class="flex-grow">
+            <div class="flex justify-between items-start gap-2 mb-1">
+              <h3 class="text-xl font-mono font-bold text-white group-hover:text-yellow-300 transition-colors">«Невер-11» <span class="text-xs font-normal text-neutral-500 ml-1">(от 28.06.1989)</span></h3>
+              <span class="text-[10px] font-mono text-yellow-400 border border-yellow-800/50 px-2 py-0.5 rounded shrink-0">ПОДРОБНЕЕ →</span>
+            </div>
+            <p class="text-[10px] font-mono text-yellow-500/70 mb-2 tracking-widest uppercase">SYS-004-N11 · Акустическая изоляция</p>
+            <p class="text-sm text-neutral-400 mb-2">Локализация звуковых и инфразвуковых аномалий. Действуют в абсолютной тишине с системами активного шумоподавления и языком жестов.</p>
+            <span class="text-[10px] font-mono text-yellow-500 bg-yellow-950/30 px-2 py-0.5 rounded border border-yellow-900/50">АКУСТИКА</span>
+          </div>
         </a>
-        
-        <a href="/parizh-14" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-indigo-700/60 transition-colors relative overflow-hidden group">
+
+        <!-- Париж-14 -->
+        <a href="/parizh-14" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-indigo-700/60 transition-colors relative overflow-hidden flex gap-4 group">
           <div class="absolute top-0 left-0 w-1 h-full bg-indigo-500"></div>
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="text-xl font-mono font-bold text-white group-hover:text-indigo-300 transition-colors">Париж-14</h3>
-            <span class="text-[10px] font-mono text-indigo-400 border border-indigo-800/50 px-2 py-0.5 rounded">ПОДРОБНЕЕ →</span>
+          <div class="hidden sm:flex flex-shrink-0 w-14 h-14 rounded bg-indigo-950/30 border border-indigo-900/50 flex-col items-center justify-center font-mono mt-0.5">
+            <span class="text-lg font-bold text-indigo-400 leading-none">П-14</span>
+            <span class="text-[8px] text-indigo-500/70 tracking-widest mt-1">ТРАНЗИТ</span>
           </div>
-          <p class="text-sm text-neutral-400 mb-2">Перехват логистики. Специализируются на захвате почтовых аномалий и посылок, несущих угрозу. Работают под прикрытием курьерских служб.</p>
-          <span class="text-[10px] font-mono text-indigo-500 bg-indigo-950/30 px-2 py-0.5 rounded border border-indigo-900/50">ЛОГИСТИКА</span>
+          <div class="flex-grow">
+            <div class="flex justify-between items-start gap-2 mb-1">
+              <h3 class="text-xl font-mono font-bold text-white group-hover:text-indigo-300 transition-colors">«Париж-14» <span class="text-xs font-normal text-neutral-500 ml-1">(от 14.01.1993)</span></h3>
+              <span class="text-[10px] font-mono text-indigo-400 border border-indigo-800/50 px-2 py-0.5 rounded shrink-0">ПОДРОБНЕЕ →</span>
+            </div>
+            <p class="text-[10px] font-mono text-indigo-500/70 mb-2 tracking-widest uppercase">SYS-004-P14 · Перехват логистики (РФ / Европа)</p>
+            <p class="text-sm text-neutral-400 mb-2">Перехват почтовых и транспортных аномалий под прикрытием курьерских и логистических корпораций в СНГ и Европе.</p>
+            <span class="text-[10px] font-mono text-indigo-500 bg-indigo-950/30 px-2 py-0.5 rounded border border-indigo-900/50">ЛОГИСТИКА</span>
+          </div>
         </a>
 
       </div>
     </div>
 
-    <!-- Раздел: Экспериментальные / Внешние -->
+    <!-- Раздел III -->
     <div class="mb-12 relative z-10">
       <h2 class="text-xl font-mono font-bold text-purple-500 mb-4 border-b border-neutral-800 pb-2">III. ЭКСПЕРИМЕНТАЛЬНЫЕ И ВНЕШНИЕ ОТРЯДЫ</h2>
-      
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        
-        <!-- ИРИДИЙ-22 С ШЕВРОНОМ -->
+
+        <!-- Иридий-22 с шевроном -->
         <a href="/iridiy-22" class="block bg-purple-950/10 border border-purple-900/30 p-5 rounded hover:border-purple-700/60 transition-colors relative overflow-hidden flex gap-4 md:col-span-2 group">
           <div class="absolute top-0 left-0 w-1 h-full bg-purple-500 animate-pulse"></div>
-          
-          <div class="hidden sm:block flex-shrink-0">
-            <img src="/iridium.png" alt="Шеврон Иридий-22" class="w-24 h-24 object-contain opacity-80 mix-blend-screen filter grayscale group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500">
+          <div class="hidden sm:flex flex-shrink-0 w-20 h-20 items-center justify-center">
+            <img src="/iridium.png" alt="Шеврон Иридий-22" class="w-20 h-20 object-contain opacity-80 mix-blend-screen filter grayscale group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" />
           </div>
-
-          <div>
-            <div class="flex justify-between items-start mb-2">
-              <h3 class="text-xl font-mono font-bold text-purple-400 group-hover:text-purple-300 transition-colors">Иридий-22 <span class="text-xs font-normal text-purple-500/50 ml-2">(от 25.07.2015)</span></h3>
-              <span class="text-[10px] font-mono text-purple-400 border border-purple-800/50 px-2 py-0.5 rounded">ПОДРОБНЕЕ →</span>
+          <div class="flex-grow">
+            <div class="flex justify-between items-start gap-2 mb-1">
+              <h3 class="text-xl font-mono font-bold text-purple-400 group-hover:text-purple-300 transition-colors">«Иридий-22» <span class="text-xs font-normal text-purple-500/60 ml-1">(от 25.07.2015)</span></h3>
+              <span class="text-[10px] font-mono text-purple-400 border border-purple-800/50 px-2 py-0.5 rounded shrink-0">ПОДРОБНЕЕ →</span>
             </div>
-            <p class="text-[10px] font-mono text-purple-300 mb-2 tracking-widest border-b border-purple-900/50 pb-1 uppercase">Девиз: "Когда надежда мертва"</p>
-            <p class="text-sm text-purple-200/70">Экспериментальная МОГ. Десантируется исключительно тогда, когда Борис-7 полностью уничтожен или не справляется с ситуацией. Вооружение засекречено.</p>
+            <p class="text-[10px] font-mono text-purple-300 mb-2 tracking-widest border-b border-purple-900/50 pb-1 uppercase">SYS-004-I22 · Девиз: «Когда надежда мертва»</p>
+            <p class="text-sm text-purple-200/70">Экспериментальная МОГ. Десантируется исключительно тогда, когда МОГ «Борис-7» полностью утратила боеспособность либо при угрозе класса «Эквас». Оснащается комплексами лаборатории «Импульс-М»; точный состав засекречен.</p>
           </div>
         </a>
 
-        <a href="/igor-22" class="block bg-orange-950/10 border border-orange-900/30 p-5 rounded hover:border-orange-700/60 transition-colors relative overflow-hidden group">
+        <!-- Игорь-22 -->
+        <a href="/igor-22" class="block bg-orange-950/10 border border-orange-900/30 p-5 rounded hover:border-orange-700/60 transition-colors relative overflow-hidden flex gap-4 group">
           <div class="absolute top-0 left-0 w-1 h-full bg-orange-500"></div>
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="text-xl font-mono font-bold text-orange-400 group-hover:text-orange-300 transition-colors">Игорь-22 <span class="text-xs font-normal text-orange-500/50 ml-2">(от 19.01.1999)</span></h3>
-            <span class="text-[10px] font-mono text-orange-400 border border-orange-800/50 px-2 py-0.5 rounded">ПОДРОБНЕЕ →</span>
+          <div class="hidden sm:flex flex-shrink-0 w-14 h-14 rounded bg-orange-950/40 border border-orange-900/50 flex-col items-center justify-center font-mono mt-0.5">
+            <span class="text-lg font-bold text-orange-400 leading-none">И-22</span>
+            <span class="text-[8px] text-orange-500/70 tracking-widest mt-1">ТЕРМ</span>
           </div>
-          <p class="text-sm text-orange-200/70">Группа зачистки огнем. Используют экспериментальные термальные смеси для полного выжигания зон, где биологическое сдерживание провалилось.</p>
+          <div class="flex-grow">
+            <div class="flex justify-between items-start gap-2 mb-1">
+              <h3 class="text-xl font-mono font-bold text-orange-400 group-hover:text-orange-300 transition-colors">«Игорь-22» <span class="text-xs font-normal text-orange-500/60 ml-1">(от 19.01.1999)</span></h3>
+              <span class="text-[10px] font-mono text-orange-400 border border-orange-800/50 px-2 py-0.5 rounded shrink-0">ПОДРОБНЕЕ →</span>
+            </div>
+            <p class="text-[10px] font-mono text-orange-500/70 mb-2 tracking-widest uppercase">SYS-004-IG22 · Термическая стерилизация</p>
+            <p class="text-sm text-orange-200/70">Группа зачистки огнём. Применяют экспериментальные термальные смеси для полного выжигания зон, где биологическое сдерживание «Денис-13» провалилось.</p>
+          </div>
         </a>
 
-        <a href="/olga-19" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-500 transition-colors relative overflow-hidden group">
+        <!-- Ольга-19 -->
+        <a href="/olga-19" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-500 transition-colors relative overflow-hidden flex gap-4 group">
           <div class="absolute top-0 left-0 w-1 h-full bg-neutral-600"></div>
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="text-xl font-mono font-bold text-neutral-400 group-hover:text-neutral-200 transition-colors">Ольга-19</h3>
-            <span class="text-[10px] font-mono text-neutral-400 border border-neutral-600 px-2 py-0.5 rounded">ПОДРОБНЕЕ →</span>
+          <div class="hidden sm:flex flex-shrink-0 w-14 h-14 rounded bg-neutral-900 border border-neutral-700 flex-col items-center justify-center font-mono mt-0.5">
+            <span class="text-lg font-bold text-neutral-400 leading-none">О-19</span>
+            <span class="text-[8px] text-neutral-600 tracking-widest mt-1">СВР</span>
           </div>
-          <p class="text-sm text-neutral-500">Агенты под прикрытием. Группа разведки, действующая за рубежом. Сбор информации о других аномальных организациях на мировой арене.</p>
+          <div class="flex-grow">
+            <div class="flex justify-between items-start gap-2 mb-1">
+              <h3 class="text-xl font-mono font-bold text-neutral-300 group-hover:text-white transition-colors">«Ольга-19» <span class="text-xs font-normal text-neutral-600 ml-1">([ДАТА ЗАСЕКРЕЧЕНА])</span></h3>
+              <span class="text-[10px] font-mono text-neutral-400 border border-neutral-600 px-2 py-0.5 rounded shrink-0">ПОДРОБНЕЕ →</span>
+            </div>
+            <p class="text-[10px] font-mono text-neutral-500 mb-2 tracking-widest uppercase">SYS-004-OL19 · Зарубежная агентурная сеть</p>
+            <p class="text-sm text-neutral-500">Агенты под прикрытием в Европе и мире. Сбор развединформации о Синдикате WSO, ячейках ФИХ и иных аномальных структурах.</p>
+          </div>
         </a>
 
-        <a href="/furiya-6" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-500 transition-colors relative overflow-hidden group md:col-span-2">
+        <!-- Фурия-6 -->
+        <a href="/furiya-6" class="block bg-neutral-900/40 border border-neutral-800 p-5 rounded hover:border-neutral-500 transition-colors relative overflow-hidden flex gap-4 group md:col-span-2">
           <div class="absolute top-0 left-0 w-1 h-full bg-neutral-500"></div>
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="text-xl font-mono font-bold text-neutral-400 group-hover:text-neutral-200 transition-colors">Фурия-6</h3>
-            <span class="text-[10px] font-mono text-neutral-400 border border-neutral-600 px-2 py-0.5 rounded">ПОДРОБНЕЕ →</span>
+          <div class="hidden sm:flex flex-shrink-0 w-14 h-14 rounded bg-neutral-900 border border-neutral-700 flex-col items-center justify-center font-mono mt-0.5">
+            <span class="text-lg font-bold text-neutral-300 leading-none">Ф-06</span>
+            <span class="text-[8px] text-neutral-500 tracking-widest mt-1">ПАКТ</span>
           </div>
-          <p class="text-sm text-neutral-500">Интегрированная группа ФСБ. Обеспечивают политическое и силовое прикрытие на территории Российской Федерации.</p>
+          <div class="flex-grow">
+            <div class="flex justify-between items-start gap-2 mb-1">
+              <h3 class="text-xl font-mono font-bold text-neutral-300 group-hover:text-white transition-colors">«Фурия-6» <span class="text-xs font-normal text-neutral-500 ml-1">(учр. по Закрытому Пакту, 1979 / реорг. 1992)</span></h3>
+              <span class="text-[10px] font-mono text-neutral-400 border border-neutral-600 px-2 py-0.5 rounded shrink-0">ПОДРОБНЕЕ →</span>
+            </div>
+            <p class="text-[10px] font-mono text-neutral-500 mb-2 tracking-widest uppercase">SYS-004-F06 · Интегрированная группа ФСБ / Спецкомитет</p>
+            <p class="text-sm text-neutral-400">Обеспечивают политическое, правовое и силовое прикрытие операций CCD на территории РФ и СНГ по линии Спецкомитета при Совбезе, а также координацию с армейскими ресурсами.</p>
+          </div>
         </a>
 
       </div>
