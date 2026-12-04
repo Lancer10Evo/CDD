@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import DocHeader from '../components/DocHeader.astro';
 import WsoHeader from '../components/WsoHeader.astro';
 ---
 
@@ -8,13 +7,13 @@ import WsoHeader from '../components/WsoHeader.astro';
 
   <div class="max-w-5xl mx-auto">
 
-    <DocHeader
-      complex="СЕТЬ 1–199"
-      zone="ВНЕШНИЙ КОНТУР / ТВД"
-      clearance="УР. 4+"
-      threatClass="Н/П (ВРАЖДЕБНАЯ СТРУКТУРА)"
-      recipient="ОВР / МОД / АДМ"
-      indexC="C-3"
+    <WsoHeader
+      node="СВОДНЫЙ ДАМП WSO // ЗЕРКАЛО ОВР"
+      square="ГЛОБАЛЬНЫЙ ТВД (СНГ / ЕС / АРКТИКА)"
+      category="ШТАБ / КОМСОСТАВ"
+      strikeCode="L-0 — L-5 / ВЕКТОР Б-К-М-П-Ф / Z-0..Z-3"
+      directorate="МОЛОТ / СКАЛЬПЕЛЬ / ПЕПЕЛ / АРСЕНАЛ"
+      statusC="C-0"
     />
 
     <!-- Заголовок документа -->
@@ -39,8 +38,8 @@ import WsoHeader from '../components/WsoHeader.astro';
 
     <div class="space-y-10 relative z-10">
 
-      <!-- 1. Четыре догмы WSO (Идеологический устав — Часть 2.5) -->
-      <section>
+      <!-- 1. Четыре догмы WSO -->
+      <section id="dogmas" class="scroll-mt-36">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-red-600"></div>
           <h2 class="text-xl font-mono font-bold text-white uppercase tracking-wider">1. Идеологический устав («Четыре догмы WSO»)</h2>
@@ -65,8 +64,8 @@ import WsoHeader from '../components/WsoHeader.astro';
         </div>
       </section>
 
-      <!-- 2. Доктрина Выжженной земли и Теневая война (п. 1.8) -->
-      <section class="space-y-4">
+      <!-- 2. Доктрина Выжженной земли и Теневая война -->
+      <section id="doctrine" class="space-y-4 scroll-mt-36">
         <div class="flex items-center gap-3 mb-2">
           <div class="w-8 h-px bg-orange-500"></div>
           <h2 class="text-xl font-mono font-bold text-white uppercase tracking-wider">2. Доктрина «Выжженной земли» и теневая война</h2>
@@ -98,8 +97,8 @@ import WsoHeader from '../components/WsoHeader.astro';
         </div>
       </section>
 
-      <!-- 3. Внутренняя структура Синдиката (4 директората — Часть 2.4) -->
-      <section>
+      <!-- 3. Внутренняя структура Синдиката -->
+      <section id="directorates" class="scroll-mt-36">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-slate-400"></div>
           <h2 class="text-xl font-mono font-bold text-white uppercase tracking-wider">3. Внутренняя структура Синдиката (Четыре директората)</h2>
@@ -174,8 +173,8 @@ import WsoHeader from '../components/WsoHeader.astro';
         </div>
       </section>
 
-      <!-- 5. Многоосевой шифр цели WSO (Часть 2.1) -->
-      <section class="bg-red-950/15 border border-red-800/50 p-6 rounded relative overflow-hidden space-y-6">
+      <!-- 5. Многоосевой шифр цели WSO -->
+      <section id="wte" class="scroll-mt-36 bg-red-950/15 border border-red-800/50 p-6 rounded relative overflow-hidden space-y-6">
         <div class="absolute top-0 left-0 w-1 h-full bg-red-600 shadow-[0_0_12px_rgba(220,38,38,0.8)]"></div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-red-900/40 pb-4">
@@ -298,8 +297,8 @@ import WsoHeader from '../components/WsoHeader.astro';
         </div>
       </section>
 
-      <!-- 6. Граф принятия решений — «Граф отсечения» (Часть 2.2) -->
-      <section>
+      <!-- 6. Граф принятия решений -->
+      <section id="graph" class="scroll-mt-36">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-amber-500"></div>
           <h2 class="text-xl font-mono font-bold text-white uppercase tracking-wider">6. Перехваченный «Граф отсечения» (дерево эскалации WSO)</h2>
@@ -335,8 +334,8 @@ import WsoHeader from '../components/WsoHeader.astro';
         </div>
       </section>
 
-      <!-- 7. Матрица перевода CCD <-> WSO (Часть 2.3) -->
-      <section>
+      <!-- 7. Матрица перевода -->
+      <section id="matrix" class="scroll-mt-36">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-blue-500"></div>
           <h2 class="text-xl font-mono font-bold text-white uppercase tracking-wider">7. Матрица перевода: Классификация CCD ↔ Регламент WSO</h2>
@@ -407,8 +406,8 @@ import WsoHeader from '../components/WsoHeader.astro';
         </div>
       </section>
 
-      <!-- 9. Асимметричная шапка перехватов WSO (Форма-W6) и шкала Cleanse -->
-      <section>
+      <!-- 9. Форма-W6 и шкала Cleanse -->
+      <section id="form-w6" class="scroll-mt-36">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-slate-500"></div>
           <h2 class="text-xl font-mono font-bold text-white uppercase tracking-wider">9. Служебная маркировка WSO (Форма-W6 и статус зачистки C)</h2>
@@ -436,8 +435,8 @@ import WsoHeader from '../components/WsoHeader.astro';
         </div>
       </section>
 
-      <!-- 10. Перехваченные боевые рапорты WSO по объектам из базы CCD -->
-      <section>
+      <!-- 10. Перехваченные боевые рапорты WSO -->
+      <section id="reports" class="scroll-mt-36">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-red-500"></div>
           <h2 class="text-xl font-mono font-bold text-white uppercase tracking-wider">10. Перехваченные боевые рапорты WSO (приложение ОВР)</h2>

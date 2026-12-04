@@ -1,0 +1,167 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import DocHeader from '../../components/DocHeader.astro';
+---
+
+<Layout title="CCD | Хаб IV — ОВР и надзор">
+
+  <div class="max-w-5xl mx-auto">
+
+    <DocHeader
+      complex="Т-01 / СЕТЬ 1–199"
+      zone="КОНТУР ОВР / ВОЕННЫЙ ТРИБУНАЛ"
+      clearance="УР. 5+"
+      threatClass="Н/П (КОНТРРАЗВЕДКА)"
+      recipient="ОВР / ПРЕЗИДИУМ 1–5"
+      indexC="C-3"
+    />
+
+    <div class="mb-10 border-b border-rose-900/60 pb-6 relative overflow-hidden">
+      <div class="absolute top-0 right-0 opacity-[0.06] pointer-events-none select-none font-mono text-8xl font-bold text-rose-600 leading-none">
+        ОВР
+      </div>
+      <div class="flex items-center gap-3 mb-3 relative z-10 flex-wrap">
+        <span class="bg-rose-950/80 text-rose-300 border border-rose-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded font-bold animate-pulse">ОСОБЫЙ КОНТРОЛЬ · УР. 5+</span>
+        <span class="bg-neutral-900 text-neutral-400 border border-neutral-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">HUB-OVR · ХАБ IV</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10">
+        Хаб ОВР и внутреннего надзора
+      </h1>
+      <p class="text-rose-300/80 font-mono mt-2 text-sm max-w-3xl relative z-10">
+        Структуры контура: Отдел внутренней разведки (Ур. 5), Военный Трибунал, Служба контроля. Личные дела поднадзорных, спецфонд по утечкам, реестр «бумажных» баз дезинформации, дела по «Коду: Серый» и шлюзы в песочницы перехватов WSO/ФИХ.
+      </p>
+    </div>
+
+    <div class="space-y-10 relative z-10">
+
+      <!-- 1. Личные дела поднадзорных и закрытые приложения -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-rose-600"></div>
+          <h2 class="text-xl font-mono font-bold text-white uppercase tracking-wider">1. Поднадзорный спецконтингент и закрытые приложения</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <a href="/personnel" class="block bg-rose-950/15 border border-rose-900/50 hover:border-rose-500 p-5 rounded transition-colors group">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-mono text-[10px] text-rose-300 bg-rose-950/60 border border-rose-800 px-1.5 py-0.5 rounded">SYS-PER · ОСОБЫЙ КОНТРОЛЬ</span>
+              <span class="font-mono text-xs text-rose-400">ОТКРЫТЬ →</span>
+            </div>
+            <h3 class="font-mono font-bold text-white text-lg group-hover:text-rose-200 mb-1">Кадровый спецреестр ОВР</h3>
+            <p class="text-sm text-neutral-400">Личные дела перебежчиков WSO — <strong class="text-neutral-200">д-ра Артура Ковальских («Штиля»)</strong> и <strong class="text-neutral-200">д-ра Мрии Ковальских</strong>, хронология фильтрации 2020–2023 гг.</p>
+          </a>
+
+          <a href="/obj/ccd-512" class="block bg-rose-950/15 border border-rose-900/50 hover:border-rose-500 p-5 rounded transition-colors group">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-mono text-[10px] text-rose-300 bg-rose-950/60 border border-rose-800 px-1.5 py-0.5 rounded">СПЕЦФОНД УР. 6+ · C-3</span>
+              <span class="font-mono text-xs text-rose-400">ОТКРЫТЬ →</span>
+            </div>
+            <h3 class="font-mono font-bold text-white text-lg group-hover:text-rose-200 mb-1">Закрытое приложение CCD-512</h3>
+            <p class="text-sm text-neutral-400">Приложение А (09.2019) и Обновление ОВР (04.2020): расследование метки «Dr.Mria» и запрет доведения до персонала Яруса 03 и МОГ «Око-17».</p>
+          </a>
+
+          <a href="/obj/ccd-029" class="block bg-rose-950/15 border border-rose-900/50 hover:border-rose-500 p-5 rounded transition-colors group">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-mono text-[10px] text-rose-300 bg-rose-950/60 border border-rose-800 px-1.5 py-0.5 rounded">CCD-029 · C-4</span>
+              <span class="font-mono text-xs text-rose-400">ОТКРЫТЬ →</span>
+            </div>
+            <h3 class="font-mono font-bold text-white text-lg group-hover:text-rose-200 mb-1">Контрразведывательный контур CCD-029</h3>
+            <p class="text-sm text-neutral-400">«Тень Руководителя» — протокол верификации двойников Ур. 7 совместно с МОГ «Анна-1».</p>
+          </a>
+
+          <a href="/codes" class="block bg-rose-950/15 border border-rose-900/50 hover:border-rose-500 p-5 rounded transition-colors group">
+            <div class="flex justify-between items-center mb-2">
+              <span class="font-mono text-[10px] text-neutral-300 bg-neutral-900 border border-neutral-600 px-1.5 py-0.5 rounded">КОД: СЕРЫЙ · ТРИБУНАЛ</span>
+              <span class="font-mono text-xs text-rose-400">ОТКРЫТЬ →</span>
+            </div>
+            <h3 class="font-mono font-bold text-white text-lg group-hover:text-rose-200 mb-1">Расследования по «Коду: Серый»</h3>
+            <p class="text-sm text-neutral-400">Выявление спящих ячеек «Кротов» ФИХ внутри комплексов (дело «Осколка-27»), перехват саботажа и передача дел в Военный Трибунал.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. Реестр «бумажных» баз дезинформации ОВР -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-rose-700"></div>
+          <h2 class="text-xl font-mono font-bold text-white uppercase tracking-wider">2. Реестр «бумажных» баз дезинформации (контур 2–199)</h2>
+        </div>
+
+        <p class="text-sm text-neutral-400 mb-4 leading-relaxed">
+          Для искажения реальной карты комплексов CCD (<a href="/territories" class="text-blue-400 hover:underline">SYS-010</a>) Отдел внутренней разведки поддерживает в перехватываемом радио- и логистическом трафике фиктивные «Территории» с ложной активностью:
+        </p>
+
+        <div class="overflow-x-auto bg-rose-950/10 border border-rose-900/40 rounded">
+          <table class="w-full text-xs font-mono border-collapse">
+            <thead>
+              <tr class="border-b border-rose-900/50 text-left text-rose-400/80 uppercase">
+                <th class="py-3 px-4">Фиктивный индекс</th>
+                <th class="py-3 px-4">Легенда в перехватах</th>
+                <th class="py-3 px-4">Цель дезинформации</th>
+                <th class="py-3 px-4">Статус</th>
+              </tr>
+            </thead>
+            <tbody class="text-neutral-300">
+              <tr class="border-b border-neutral-800/70">
+                <td class="py-3 px-4 text-rose-300 font-bold">Территория-07</td>
+                <td class="py-3 px-4 font-sans">Якобы крупный бункер ЗТС в <span class="bg-neutral-200 text-neutral-200 hover:text-black px-1 cursor-help select-none" title="Мурманской области">[ЦЕНЗУРА ОВР]</span></td>
+                <td class="py-3 px-4 font-sans text-neutral-400">Отвлечение спутниковой разведки Контура «Скальпель» (WSO) от Т-19</td>
+                <td class="py-3 px-4 text-amber-400">ТРАФИК АКТИВЕН</td>
+              </tr>
+              <tr class="border-b border-neutral-800/70">
+                <td class="py-3 px-4 text-rose-300 font-bold">Территория-83</td>
+                <td class="py-3 px-4 font-sans">Фиктивный узел хранения класса «Персило» в Поволжье</td>
+                <td class="py-3 px-4 font-sans text-neutral-400">Ловушка-приманка для выявления «Кротов» ФИХ при сливе маршрутов</td>
+                <td class="py-3 px-4 text-emerald-400">2 «КРОТА» ВСКРЫТЫ</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 text-rose-300 font-bold">Территория-119</td>
+                <td class="py-3 px-4 font-sans">Заброшенный полигон ПВО в Восточной Европе</td>
+                <td class="py-3 px-4 font-sans text-neutral-400">Маскировка реальной логистики «Территории-142» и МОГ «Париж-14»</td>
+                <td class="py-3 px-4 text-amber-400">ТРАФИК АКТИВЕН</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Изолированные песочницы перехватов (переход во внешние контуры) -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-red-600"></div>
+          <h2 class="text-xl font-mono font-bold text-white uppercase tracking-wider">3. Изолированные песочницы ОВР (внешние сетевые контуры)</h2>
+        </div>
+
+        <p class="text-sm text-neutral-400 mb-4">
+          Массивы враждебных организаций физически отсечены от интранета CCD и открываются строго в режиме песочницы с переключением сетевого контура:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono">
+          <a href="/wso" class="block bg-slate-950/70 border border-slate-600 hover:border-slate-300 p-5 rounded transition-colors group">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] text-slate-200 bg-slate-800 border border-slate-500 px-2 py-0.5 rounded">ORG-002 · ПЕСОЧНИЦА ОВР</span>
+              <span class="text-xs text-slate-400 group-hover:text-white">ВОЙТИ В ДАМП →</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">[ ДАМП WSO // ПЕРЕХВАТ ОВР ]</h3>
+            <p class="text-xs text-slate-400 font-sans leading-relaxed">
+              Перехваченные протоколы Синдиката WSO: четыре догмы, четыре директората (включая «Трофей»), шифр WTE, «Граф отсечения», Форма-W6 и рапорты по CCD-156 / CCD-231.
+            </p>
+          </a>
+
+          <a href="/fih" class="block bg-red-950/20 border border-dashed border-red-800 hover:border-red-500 p-5 rounded transition-colors group">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] text-red-300 bg-red-950/80 border border-dashed border-red-700 px-2 py-0.5 rounded">ORG-001 · ДЕШИФРОВКА ОВР</span>
+              <span class="text-xs text-red-400 group-hover:text-red-200">ОТКРЫТЬ СЕТЬ →</span>
+            </div>
+            <h3 class="text-lg font-bold text-red-300 mb-1">[ ТЁМНАЯ СЕТЬ ФИХ // ДЕШИФРОВКА ]</h3>
+            <p class="text-xs text-neutral-400 font-sans leading-relaxed">
+              Дешифрованные мёртвые дропы и закладки ячеек «Осколков» ФИХ: раскол 1978/1991, контуры «Кроты / Рейд / Ремесло», классификация трофеев и Форма-F6 (Compromise C-0..C-3).
+            </p>
+          </a>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+</Layout>

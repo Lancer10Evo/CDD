@@ -3,24 +3,140 @@
 const { title = "База Данных | Терминал CCD" } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 
-const navItems = [
-  { href: "/", label: "ТЕРМИНАЛ" },
-  { href: "/about", label: "О CCD" },
-  { href: "/floors", label: "ЭТАЖИ" },
-  { href: "/territories", label: "ТЕРРИТОРИИ" },
-  { href: "/classes", label: "КЛАССЫ" },
-  { href: "/objects", label: "ОБЪЕКТЫ" },
-  { href: "/mod", label: "МОД" },
-  { href: "/arsenal", label: "АРСЕНАЛ" },
-  { href: "/sls", label: "СЛС" },
-  { href: "/personnel", label: "КАДРЫ" },
-  { href: "/priority", label: "УПР" },
-  { href: "/codes", label: "КОДЫ" },
-  { href: "/sapr", label: "САПР" },
-  { href: "/amnestics", label: "АМНЕЗИАКИ" },
-  { href: "/fih", label: "ФИХ" },
-  { href: "/wso", label: "WSO" },
+type Contour = "ccd" | "wso" | "fih";
+type HubId = "home" | "admin" | "science" | "force" | "ovr";
+
+const contour: Contour =
+  currentPath === "/wso" || currentPath.startsWith("/wso/")
+    ? "wso"
+    : currentPath === "/fih" || currentPath.startsWith("/fih/")
+      ? "fih"
+      : "ccd";
+
+const adminRoutes = ["/hub/admin", "/about", "/floors", "/territories", "/sapr", "/priority"];
+const scienceRoutes = ["/hub/science", "/objects", "/classes", "/amnestics"];
+const forceRoutes = [
+  "/hub/force", "/mod", "/codes", "/arsenal", "/sls",
+  "/anna-1", "/boris-7", "/yura-3", "/denis-13", "/rudolf-5",
+  "/oko-17", "/daniil-17", "/zakhar-1", "/egor-18", "/never-11",
+  "/parizh-14", "/iridiy-22", "/igor-22", "/olga-19", "/furiya-6",
 ];
+const ovrRoutes = ["/hub/ovr", "/personnel"];
+
+function detectHub(path: string): HubId {
+  if (path === "/") return "home";
+  if (adminRoutes.includes(path)) return "admin";
+  if (scienceRoutes.includes(path) || path.startsWith("/obj/")) return "science";
+  if (forceRoutes.includes(path)) return "force";
+  if (ovrRoutes.includes(path) || path.startsWith("/personnel/")) return "ovr";
+  return "home";
+}
+
+const activeHub: HubId = contour === "ccd" ? detectHub(currentPath) : "home";
+
+const ccdHubs = [
+  {
+    id: "home" as HubId,
+    href: "/",
+    label: "ТЕРМИНАЛ Т-01",
+    activeCls: "bg-neutral-800/80 text-white border-neutral-600",
+    dotCls: "bg-red-500",
+  },
+  {
+    id: "admin" as HubId,
+    href: "/hub/admin",
+    label: "I. АДМИНИСТРАЦИЯ",
+    activeCls: "bg-slate-800/80 text-slate-100 border-slate-500",
+    dotCls: "bg-slate-300",
+  },
+  {
+    id: "science" as HubId,
+    href: "/hub/science",
+    label: "II. НАУКА И ПРОСВЕЩЕНИЕ",
+    activeCls: "bg-cyan-950/60 text-cyan-300 border-cyan-700/70",
+    dotCls: "bg-cyan-400",
+  },
+  {
+    id: "force" as HubId,
+    href: "/hub/force",
+    label: "III. СИЛОВОЙ КОНТУР (МОД/ОБВ)",
+    activeCls: "bg-orange-950/60 text-orange-300 border-orange-700/70",
+    dotCls: "bg-orange-500",
+  },
+  {
+    id: "ovr" as HubId,
+    href: "/hub/ovr",
+    label: "IV. ОВР И НАДЗОР",
+    activeCls: "bg-rose-950/70 text-rose-300 border-rose-800/80",
+    dotCls: "bg-rose-600",
+  },
+];
+
+const hubSubLinks: Record<Exclude<HubId, "home">, { href: string; label: string }[]> = {
+  admin: [
+    { href: "/hub/admin", label: "ОБЗОР ХАБА" },
+    { href: "/about", label: "SYS-001 · ДИРЕКТИВА" },
+    { href: "/floors", label: "SYS-001-F · ЯРУСЫ" },
+    { href: "/territories", label: "SYS-010 · ТЕРРИТОРИИ" },
+    { href: "/sapr", label: "SYS-007 · САПР" },
+    { href: "/priority", label: "SYS-005 · УПР" },
+  ],
+  science: [
+    { href: "/hub/science", label: "ОБЗОР ХАБА" },
+    { href: "/objects", label: "SYS-OBJ · РЕЕСТР ОБЪЕКТОВ" },
+    { href: "/classes", label: "SYS-002 · КЛАССЫ" },
+    { href: "/amnestics", label: "SYS-003 · АМНЕЗИАКИ" },
+    { href: "/sls", label: "SYS-012 · КМЖ И СЛС" },
+  ],
+  force: [
+    { href: "/hub/force", label: "ОБЗОР ХАБА" },
+    { href: "/mod", label: "SYS-004 · РЕЕСТР МОД" },
+    { href: "/codes", label: "SYS-006 · КОДЫ УГРОЗ" },
+    { href: "/arsenal", label: "SYS-011 · АРСЕНАЛ И СУ-47" },
+    { href: "/sls", label: "SYS-012 · ПРОТОКОЛ «ШТИЛЯ»" },
+  ],
+  ovr: [
+    { href: "/hub/ovr", label: "ОБЗОР ХАБА" },
+    { href: "/personnel", label: "SYS-PER · ЛИЧНЫЕ ДЕЛА" },
+    { href: "/personnel/artur-kovalskikh", label: "PER-001 · А. КОВАЛЬСКИХ" },
+    { href: "/personnel/mria-kovalskikh", label: "PER-002 · М. КОВАЛЬСКИХ" },
+    { href: "/obj/ccd-512", label: "СПЕЦФОНД · CCD-512" },
+    { href: "/obj/ccd-029", label: "ДОСЬЕ · CCD-029" },
+  ],
+};
+
+const wsoSubLinks = [
+  { href: "/wso#dogmas", label: "1. ДОГМЫ" },
+  { href: "/wso#doctrine", label: "2. ДОКТРИНА" },
+  { href: "/wso#directorates", label: "3. ДИРЕКТОРАТЫ" },
+  { href: "/wso#wte", label: "5. ШИФР WTE" },
+  { href: "/wso#graph", label: "6. ГРАФ ОТСЕЧЕНИЯ" },
+  { href: "/wso#matrix", label: "7. МАТРИЦА" },
+  { href: "/wso#form-w6", label: "9. ФОРМА-W6" },
+  { href: "/wso#reports", label: "10. РАПОРТЫ" },
+];
+
+const fihSubLinks = [
+  { href: "/fih#triangle", label: "1. ТРЕУГОЛЬНИК" },
+  { href: "/fih#origin", label: "2. РАСКОЛ 1978/1991" },
+  { href: "/fih#cells", label: "3. ЯЧЕЙКИ «ОСКОЛКИ»" },
+  { href: "/fih#trophies", label: "4. ТРОФЕИ" },
+  { href: "/fih#intercepts", label: "5. ФОРМА-F6 И ЗАКЛАДКИ" },
+];
+
+const bodyTheme =
+  contour === "wso"
+    ? "bg-[#04070c] text-slate-300 selection:bg-slate-700 selection:text-white"
+    : contour === "fih"
+      ? "bg-[#080404] text-neutral-300 selection:bg-red-900 selection:text-white"
+      : "bg-[#050505] text-neutral-300 selection:bg-red-900 selection:text-white";
+
+const headerBorder =
+  contour === "wso"
+    ? "border-b border-slate-700/80 bg-[#05080f]/95"
+    : contour === "fih"
+      ? "border-b border-dashed border-red-900/80 bg-[#0b0404]/95"
+      : "border-b border-neutral-800 bg-black/90";
 ---
 
 <!doctype html>
@@ -39,6 +155,7 @@ const navItems = [
     <style is:global>
       :root { font-family: 'Inter', sans-serif; }
       .font-mono { font-family: 'JetBrains Mono', monospace; }
+      html { scroll-behavior: smooth; }
       ::-webkit-scrollbar { width: 6px; height: 6px; }
       ::-webkit-scrollbar-track { background: #050505; }
       ::-webkit-scrollbar-thumb { background: #262626; border-radius: 4px; }
@@ -46,20 +163,80 @@ const navItems = [
     </style>
   </head>
 
-  <body class="bg-[#050505] text-neutral-300 font-sans min-h-screen flex flex-col selection:bg-red-900 selection:text-white relative">
+  <body class={`font-sans min-h-screen flex flex-col relative ${bodyTheme}`}>
 
     <!-- Верхняя панель -->
-    <header class="sticky top-0 z-50 bg-black/85 backdrop-blur-md border-b border-neutral-800">
-      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row justify-between items-center gap-3">
+    <header class={`sticky top-0 z-50 backdrop-blur-md ${headerBorder}`}>
 
-        <!-- Логотип (Кликабелен, ведёт на главную) -->
+      <!-- УРОВЕНЬ 1: Переключатель сетевых контуров (CCD / WSO / ФИХ) -->
+      <div class="border-b border-neutral-900/90 bg-black/90">
+        <div class="max-w-7xl mx-auto px-4 py-1.5 flex items-center justify-between gap-2 overflow-x-auto whitespace-nowrap font-mono text-[10px] sm:text-[11px]">
+          <div class="flex items-center gap-1.5">
+            <span class="text-neutral-600 hidden md:inline mr-1">КОНТУР:</span>
+            <a
+              href="/"
+              class:list={[
+                "px-2.5 py-1 rounded border transition-colors tracking-wider",
+                contour === "ccd"
+                  ? "bg-red-950/50 text-red-300 border-red-800/80 font-bold"
+                  : "text-neutral-500 border-neutral-800 hover:text-neutral-200 hover:border-neutral-700",
+              ]}
+            >
+              [ СЕТЬ CCD // ИНТРАНЕТ Т-01 ]
+            </a>
+            <a
+              href="/wso"
+              class:list={[
+                "px-2.5 py-1 rounded border transition-colors tracking-wider",
+                contour === "wso"
+                  ? "bg-slate-800/90 text-slate-100 border-slate-400 font-bold shadow-[0_0_10px_rgba(148,163,184,0.25)]"
+                  : "text-slate-500 border-slate-800/80 hover:text-slate-200 hover:border-slate-600",
+              ]}
+            >
+              [ ДАМП WSO // ПЕРЕХВАТ ОВР ]
+            </a>
+            <a
+              href="/fih"
+              class:list={[
+                "px-2.5 py-1 rounded border border-dashed transition-colors tracking-wider",
+                contour === "fih"
+                  ? "bg-red-950/70 text-red-300 border-red-600 font-bold shadow-[0_0_10px_rgba(220,38,38,0.25)]"
+                  : "text-red-500/60 border-red-950 hover:text-red-300 hover:border-red-800",
+              ]}
+            >
+              [ ТЁМНАЯ СЕТЬ ФИХ // ДЕШИФРОВКА ]
+            </a>
+          </div>
+          <span class="text-[10px] text-neutral-600 hidden lg:inline">
+            {contour === "ccd" && "ИНТРАНЕТ: АКТИВЕН"}
+            {contour === "wso" && "ПЕСОЧНИЦА ОВР · ТОЛЬКО ЧТЕНИЕ"}
+            {contour === "fih" && "СНИФФЕР ОВР · ДЕШИФРОВКА"}
+          </span>
+        </div>
+      </div>
+
+      <!-- Основная строка: логотип + поиск + статус -->
+      <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col sm:flex-row justify-between items-center gap-3">
+
+        <!-- Логотип -->
         <a href="/" class="flex items-center gap-3 w-full sm:w-auto hover:opacity-80 transition-opacity shrink-0">
-          <div class="w-3 h-3 rounded-full bg-red-600 animate-pulse shadow-[0_0_10px_rgba(220,38,38,0.8)]"></div>
-          <span class="font-mono font-bold text-neutral-100 tracking-wider">CCD // TERRITORY</span>
+          <div class:list={[
+            "w-3 h-3 rounded-full animate-pulse",
+            contour === "wso"
+              ? "bg-slate-400 shadow-[0_0_10px_rgba(148,163,184,0.8)]"
+              : "bg-red-600 shadow-[0_0_10px_rgba(220,38,38,0.8)]",
+          ]}></div>
+          <span class="font-mono font-bold text-neutral-100 tracking-wider">
+            {contour === "wso"
+              ? "ОВР // ДАМП WSO"
+              : contour === "fih"
+                ? "ОВР // СЕТЬ ФИХ"
+                : "CCD // TERRITORY"}
+          </span>
         </a>
 
         <!-- ПОЛНОТЕКСТОВАЯ ПОИСКОВАЯ СТРОКА -->
-        <div class="w-full sm:w-[500px] relative group" id="search-container">
+        <div class="w-full sm:w-[480px] relative group" id="search-container">
           <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
             <span class="text-neutral-500 font-mono text-sm">&gt;</span>
           </div>
@@ -71,7 +248,7 @@ const navItems = [
             spellcheck="false"
             aria-label="Поиск по базе документов CCD"
             class="bg-neutral-900/80 border border-neutral-700 text-neutral-200 text-sm rounded focus:ring-red-500 focus:border-red-500 block w-full pl-8 pr-8 p-1.5 font-mono placeholder-neutral-600 outline-none transition-all shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]"
-            placeholder="Поиск: CCD-512, СЛС, Ковальских, Су-47, WSO, ФИХ..."
+            placeholder="Поиск по всем контурам: CCD-512, СЛС, Ковальских, WSO..."
           />
 
           <button
@@ -90,48 +267,140 @@ const navItems = [
           ></div>
         </div>
 
-        <!-- Статус -->
+        <!-- Статус допуска / режима песочницы -->
         <div class="font-mono text-xs hidden sm:flex items-center shrink-0">
-          <span class="text-red-500/70 border border-red-900/50 px-2 py-0.5 rounded bg-red-950/20">ДОПУСК: 4</span>
+          {contour === "ccd" && (
+            <span class="text-red-500/80 border border-red-900/50 px-2 py-0.5 rounded bg-red-950/20">ДОПУСК: 4</span>
+          )}
+          {contour === "wso" && (
+            <span class="text-slate-200 border border-slate-500 px-2 py-0.5 rounded bg-slate-800/70">ПЕСОЧНИЦА ОВР · УР. 5+</span>
+          )}
+          {contour === "fih" && (
+            <span class="text-red-300 border border-dashed border-red-700 px-2 py-0.5 rounded bg-red-950/40">ДЕШИФРОВКА ОВР · УР. 5+</span>
+          )}
         </div>
 
       </div>
 
-      <!-- Навигационная строка терминала -->
-      <nav aria-label="Разделы терминала" class="border-t border-neutral-900/90 bg-black/60">
-        <div class="max-w-7xl mx-auto px-4 py-1.5 flex items-center gap-1 overflow-x-auto whitespace-nowrap">
-          {navItems.map((item) => {
-            const isActive =
-              item.href === "/"
-                ? currentPath === "/"
-                : currentPath === item.href || currentPath.startsWith(item.href + "/");
+      <!-- Плашка изолированной песочницы для внешних контуров WSO / ФИХ -->
+      {contour === "wso" && (
+        <div class="bg-slate-900/90 border-t border-slate-700/70 px-4 py-1.5 font-mono text-[11px] text-slate-300">
+          <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <span><strong class="text-amber-300">⚠ РЕЖИМ ПЕСОЧНИЦЫ ОВР · УР. 5+</strong> — изолированное зеркало перехваченных массивов Синдиката WSO (Форма-W6).</span>
+            <a href="/hub/ovr" class="text-slate-400 hover:text-white underline">← Выйти в Хаб ОВР</a>
+          </div>
+        </div>
+      )}
+
+      {contour === "fih" && (
+        <div class="bg-red-950/40 border-t border-dashed border-red-900/80 px-4 py-1.5 font-mono text-[11px] text-red-200/90">
+          <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <span><strong class="text-red-400">⚠ КОНТУР ДЕШИФРОВКИ ОВР · УР. 5+</strong> — разрозненные узлы и мёртвые дропы ячеек «Осколков» ФИХ (Форма-F6).</span>
+            <a href="/hub/ovr" class="text-red-300/80 hover:text-white underline">← Выйти в Хаб ОВР</a>
+          </div>
+        </div>
+      )}
+
+      <!-- УРОВЕНЬ 2: Внутренние хабы сети CCD (4 хаба) ИЛИ разделы песочницы WSO / ФИХ -->
+      <nav aria-label="Навигация контура" class="border-t border-neutral-900/90 bg-black/70">
+        <div class="max-w-7xl mx-auto px-4 py-1.5 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+          {contour === "ccd" && ccdHubs.map((hub) => {
+            const isActive = activeHub === hub.id;
             return (
               <a
-                href={item.href}
+                href={hub.href}
                 class:list={[
-                  "font-mono text-[11px] px-2.5 py-1 rounded transition-colors",
+                  "inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1 rounded border transition-colors",
                   isActive
-                    ? "bg-red-950/40 text-red-400 border border-red-900/60"
-                    : "text-neutral-500 hover:text-neutral-200 hover:bg-neutral-900/70 border border-transparent",
+                    ? hub.activeCls
+                    : "text-neutral-500 border-transparent hover:text-neutral-200 hover:bg-neutral-900/70",
                 ]}
               >
-                {item.label}
+                <span class={`w-1.5 h-1.5 rounded-full ${hub.dotCls}`}></span>
+                <span>{hub.label}</span>
               </a>
             );
           })}
+
+          {contour === "wso" && wsoSubLinks.map((item) => (
+            <a
+              href={item.href}
+              class="font-mono text-[11px] px-2.5 py-1 rounded text-slate-400 hover:text-slate-100 hover:bg-slate-800/70 border border-transparent transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+
+          {contour === "fih" && fihSubLinks.map((item) => (
+            <a
+              href={item.href}
+              class="font-mono text-[11px] px-2.5 py-1 rounded text-red-400/70 hover:text-red-200 hover:bg-red-950/50 border border-transparent transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
         </div>
       </nav>
+
+      <!-- КОНТЕКСТНАЯ ПОДСТРОКА АКТИВНОГО ХАБА CCD -->
+      {contour === "ccd" && activeHub !== "home" && (
+        <div class="border-t border-neutral-900/80 bg-[#080808]">
+          <div class="max-w-7xl mx-auto px-4 py-1 flex items-center gap-1 overflow-x-auto whitespace-nowrap">
+            {hubSubLinks[activeHub].map((sub) => {
+              const isSubActive = currentPath === sub.href;
+              return (
+                <a
+                  href={sub.href}
+                  class:list={[
+                    "font-mono text-[10px] px-2 py-0.5 rounded transition-colors",
+                    isSubActive
+                      ? "bg-neutral-800 text-white font-bold"
+                      : "text-neutral-500 hover:text-neutral-200 hover:bg-neutral-900",
+                  ]}
+                >
+                  {sub.label}
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </header>
 
     <main class="flex-grow max-w-7xl mx-auto px-4 py-8 w-full">
       <slot />
     </main>
 
-    <footer class="border-t border-neutral-900 mt-auto">
+    <footer class:list={[
+      "mt-auto",
+      contour === "wso"
+        ? "border-t border-slate-800"
+        : contour === "fih"
+          ? "border-t border-dashed border-red-950"
+          : "border-t border-neutral-900",
+    ]}>
       <div class="max-w-7xl mx-auto px-4 py-4 font-mono text-[10px] text-neutral-600 flex flex-col sm:flex-row justify-between items-center gap-2">
-        <span>СИСТЕМА: СТАБИЛЬНА</span>
-        <span>ШИФРОВАНИЕ: AES-256-GCM</span>
-        <span>СЕССИЯ: АКТИВНА // УЗЕЛ: ТЕРРИТОРИЯ-1</span>
+        {contour === "ccd" && (
+          <>
+            <span>СИСТЕМА: СТАБИЛЬНА // ИНТРАНЕТ Т-01</span>
+            <span>ШИФРОВАНИЕ: AES-256-GCM</span>
+            <span>СЕССИЯ: АКТИВНА // УЗЕЛ: ТЕРРИТОРИЯ-1</span>
+          </>
+        )}
+        {contour === "wso" && (
+          <>
+            <span class="text-slate-500">КОНТУР: ДАМП WSO (ПЕСОЧНИЦА ОВР · ТОЛЬКО ЧТЕНИЕ)</span>
+            <span class="text-slate-500">ИЗОЛЯЦИЯ ВОЗДУШНОГО ЗАЗОРА: АКТИВНА</span>
+            <span class="text-slate-500">ПРОТОКОЛ ПЕРЕХВАТА: ОВР-W6</span>
+          </>
+        )}
+        {contour === "fih" && (
+          <>
+            <span class="text-red-900">КОНТУР: ТЁМНАЯ СЕТЬ ФИХ (ДЕШИФРОВКА ОВР)</span>
+            <span class="text-neutral-600">ФИЛЬТРАЦИЯ МЕТАДАННЫХ: АКТИВНА</span>
+            <span class="text-neutral-600">КАНАЛ: МЁРТВЫЕ ДРОПЫ «ОСКОЛКОВ»</span>
+          </>
+        )}
       </div>
     </footer>
 

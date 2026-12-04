@@ -1,0 +1,96 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import DocHeader from '../../components/DocHeader.astro';
+---
+
+<Layout title="CCD | Хаб I — Администрация и инфраструктура">
+
+  <div class="max-w-5xl mx-auto">
+
+    <DocHeader
+      complex="Т-01 / СЕТЬ 1–199"
+      zone="АППАРАТ УПРАВЛЕНИЯ / ЯРУСЫ 01–06"
+      clearance="УР. 6+ / АДМ"
+      threatClass="Н/П (ХАБ УПРАВЛЕНИЯ)"
+      recipient="АДМ / ИНЖ-ТЕХ / ПРЕЗИДИУМ 1–5"
+      indexC="C-2"
+    />
+
+    <div class="mb-10 border-b border-slate-700/60 pb-6 relative overflow-hidden">
+      <div class="absolute top-0 right-0 opacity-[0.06] pointer-events-none select-none font-mono text-8xl font-bold text-slate-300 leading-none">
+        АДМ
+      </div>
+      <div class="flex items-center gap-3 mb-3 relative z-10 flex-wrap">
+        <span class="bg-slate-800 text-slate-100 border border-slate-500 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded font-bold">УР. 6+ / АДМ</span>
+        <span class="bg-neutral-900 text-neutral-400 border border-neutral-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">HUB-ADM · ХАБ I</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10">
+        Хаб Администрации и инфраструктуры
+      </h1>
+      <p class="text-slate-400 font-mono mt-2 text-sm max-w-3xl relative z-10">
+        Структуры контура: Администрация комплексов, аппарат управления, Президиум № 1–5 и инженерный тыл. Уставы, межгосударственный Закрытый Пакт, архитектура ярусов и автоматика сдерживания.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+
+      <a href="/about" class="block bg-slate-950/50 border border-slate-800 hover:border-slate-400 p-5 rounded transition-colors group relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-slate-300"></div>
+        <div class="flex justify-between items-center mb-2">
+          <span class="font-mono text-[10px] text-slate-300 border border-slate-600 px-1.5 py-0.5 rounded">SYS-001 · C-0</span>
+          <span class="font-mono text-xs text-slate-500 group-hover:text-white">ОТКРЫТЬ →</span>
+        </div>
+        <h2 class="font-mono font-bold text-lg text-white group-hover:text-slate-200 mb-1">Директива Альфа и Закрытый Пакт</h2>
+        <p class="text-sm text-neutral-400">История CCD с 1920 г., манифест Руководителя № 1, Закрытый Пакт 1978/1991 гг., вертикаль власти (Ур. 0–7), глобальный штат (~240 000) и Стандарт-6.</p>
+      </a>
+
+      <a href="/territories" class="block bg-slate-950/50 border border-slate-800 hover:border-slate-400 p-5 rounded transition-colors group relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-slate-400"></div>
+        <div class="flex justify-between items-center mb-2">
+          <span class="font-mono text-[10px] text-slate-300 border border-slate-600 px-1.5 py-0.5 rounded">SYS-010 · C-3</span>
+          <span class="font-mono text-xs text-slate-500 group-hover:text-white">ОТКРЫТЬ →</span>
+        </div>
+        <h2 class="font-mono font-bold text-lg text-white group-hover:text-slate-200 mb-1">Глобальная сеть Территорий 1–199</h2>
+        <p class="text-sm text-neutral-400">Округа РФ/СНГ, Европы, АТР и Северной Америки (&gt;1,6 млрд охвата), классификация баз (Т-01, Т-19, Т-47, Т-142, Т-164, Т-188) и режимы прикрытия.</p>
+      </a>
+
+      <a href="/floors" class="block bg-slate-950/50 border border-slate-800 hover:border-slate-400 p-5 rounded transition-colors group relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-slate-300"></div>
+        <div class="flex justify-between items-center mb-2">
+          <span class="font-mono text-[10px] text-slate-300 border border-slate-600 px-1.5 py-0.5 rounded">SYS-001-F · C-2</span>
+          <span class="font-mono text-xs text-slate-500 group-hover:text-white">ОТКРЫТЬ →</span>
+        </div>
+        <h2 class="font-mono font-bold text-lg text-white group-hover:text-slate-200 mb-1">Анатомия ярусов «Территории-1»</h2>
+        <p class="text-sm text-neutral-400">Шесть подземных ярусов: от Входной зоны (01) до Главного реактора и лаборатории «Импульс-М» (06), протоколы изоляции и «Чистое небо».</p>
+      </a>
+
+      <a href="/sapr" class="block bg-slate-950/50 border border-slate-800 hover:border-slate-400 p-5 rounded transition-colors group relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-slate-400"></div>
+        <div class="flex justify-between items-center mb-2">
+          <span class="font-mono text-[10px] text-slate-300 border border-slate-600 px-1.5 py-0.5 rounded">SYS-007 · C-3</span>
+          <span class="font-mono text-xs text-slate-500 group-hover:text-white">ОТКРЫТЬ →</span>
+        </div>
+        <h2 class="font-mono font-bold text-lg text-white group-hover:text-slate-200 mb-1">Системы САПР (САПР-1 — САПР-7)</h2>
+        <p class="text-sm text-neutral-400">Инженерные комплексы автоматического подавления: «Судный день», «Раскол», «Слепое пятно», «Громоотвод», «Железный занавес», «Тихий час», «Мёртвый эфир».</p>
+      </a>
+
+      <a href="/priority" class="block bg-slate-950/50 border border-slate-800 hover:border-slate-400 p-5 rounded transition-colors group relative overflow-hidden md:col-span-2">
+        <div class="absolute top-0 left-0 w-1 h-full bg-slate-200"></div>
+        <div class="flex justify-between items-center mb-2">
+          <span class="font-mono text-[10px] text-slate-300 border border-slate-600 px-1.5 py-0.5 rounded">SYS-005 · C-1</span>
+          <span class="font-mono text-xs text-slate-500 group-hover:text-white">ОТКРЫТЬ →</span>
+        </div>
+        <h2 class="font-mono font-bold text-lg text-white group-hover:text-slate-200 mb-1">Система Уровней Приоритета (УПР: A+ — E)</h2>
+        <p class="text-sm text-neutral-400">Временные нормативы переброски внешних резервов МОД, санкция Президиума № 1–5 на Приоритет A+ («Судный день») и разграничение внутренней/внешней реакции.</p>
+      </a>
+
+    </div>
+
+    <!-- Справка по контуру -->
+    <div class="bg-slate-950/40 border border-slate-800 p-4 rounded font-mono text-xs text-slate-400 flex flex-wrap items-center justify-between gap-3">
+      <span>ШТАМП КОНТУРА: <strong class="text-slate-200">УР. 6+ / АДМ</strong> · ИНЖЕНЕРНЫЙ ТЫЛ И АППАРАТ УПРАВЛЕНИЯ</span>
+      <a href="/hub/ovr" class="text-rose-400 hover:underline">Перейти к реестру дезинформации в Хабе ОВР →</a>
+    </div>
+
+  </div>
+</Layout>

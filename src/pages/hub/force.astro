@@ -1,0 +1,102 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import DocHeader from '../../components/DocHeader.astro';
+---
+
+<Layout title="CCD | Хаб III — Силовой контур (МОД / ОБВ)">
+
+  <div class="max-w-5xl mx-auto">
+
+    <DocHeader
+      complex="Т-01 / СЕТЬ 1–199"
+      zone="ГАРНИЗОНЫ / ПОЛИГОНЫ МОД / ВКС"
+      clearance="УР. 3+ — УР. 6+"
+      threatClass="Н/П (СИЛОВОЙ КОНТУР)"
+      recipient="МОД / ОБВ-ООТ"
+      indexC="C-2"
+    />
+
+    <div class="mb-10 border-b border-orange-900/50 pb-6 relative overflow-hidden">
+      <div class="absolute top-0 right-0 opacity-[0.06] pointer-events-none select-none font-mono text-8xl font-bold text-orange-500 leading-none">
+        МОД
+      </div>
+      <div class="flex items-center gap-3 mb-3 relative z-10 flex-wrap">
+        <span class="bg-orange-950/60 text-orange-300 border border-orange-700/70 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded font-bold">БОЕВАЯ ГОТОВНОСТЬ · МОД / ОБВ</span>
+        <span class="bg-neutral-900 text-neutral-400 border border-neutral-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">HUB-MOD · ХАБ III</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10">
+        Хаб Силового контура (МОД / ОБВ)
+      </h1>
+      <p class="text-orange-400/80 font-mono mt-2 text-sm max-w-3xl relative z-10">
+        Структуры контура: Мобильный оперативный департамент (~50 000 бойцов глобально / ~22 000 в округе РФ и СНГ), гарнизоны ОБВ и ООТ. Реестр МОГ, цветовые коды тревоги, региональный арсенал и боевые методики.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+
+      <a href="/mod" class="block bg-orange-950/15 border border-orange-900/40 hover:border-orange-500 p-5 rounded transition-colors group relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-orange-500"></div>
+        <div class="flex justify-between items-center mb-2">
+          <span class="font-mono text-[10px] text-orange-300 border border-orange-800 px-1.5 py-0.5 rounded">SYS-004 · 15 МОГ</span>
+          <span class="font-mono text-xs text-orange-500 group-hover:text-orange-300">ОТКРЫТЬ →</span>
+        </div>
+        <h2 class="font-mono font-bold text-lg text-white group-hover:text-orange-200 mb-1">Реестр и досье МОГ</h2>
+        <p class="text-sm text-neutral-400">Полный перечень мобильных оперативных групп: от ГНР «Борис-7» и тяжёлой бригады «Юра-3» до «Даниила-17», «Ока-17» и экспериментальной «Иридий-22».</p>
+      </a>
+
+      <a href="/codes" class="block bg-orange-950/15 border border-orange-900/40 hover:border-orange-500 p-5 rounded transition-colors group relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-red-500"></div>
+        <div class="flex justify-between items-center mb-2">
+          <span class="font-mono text-[10px] text-red-300 border border-red-800 px-1.5 py-0.5 rounded">SYS-006 · C-1</span>
+          <span class="font-mono text-xs text-orange-500 group-hover:text-orange-300">ОТКРЫТЬ →</span>
+        </div>
+        <h2 class="font-mono font-bold text-lg text-white group-hover:text-orange-200 mb-1">Цветовые коды угроз и глоссарий</h2>
+        <p class="text-sm text-neutral-400">Оперативная сетка кодов (Жёлтый — Свинец), разведённые протоколы био/радиации, КАС, НЛУ и назначенные силы реагирования.</p>
+      </a>
+
+      <a href="/arsenal" class="block bg-orange-950/15 border border-orange-900/40 hover:border-orange-500 p-5 rounded transition-colors group relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-amber-500"></div>
+        <div class="flex justify-between items-center mb-2">
+          <span class="font-mono text-[10px] text-amber-300 border border-amber-800 px-1.5 py-0.5 rounded">SYS-011 · C-4</span>
+          <span class="font-mono text-xs text-orange-500 group-hover:text-orange-300">ОТКРЫТЬ →</span>
+        </div>
+        <h2 class="font-mono font-bold text-lg text-white group-hover:text-orange-200 mb-1">Арсенал округов и спецпроект «Беркут»</h2>
+        <p class="text-sm text-neutral-400">Техника РФ/СНГ, Европы и США, прикомандированные Ту-160/Ту-95МС/F-22, авиация 5-го поколения против WSO и 12 Су-47 со сплавом М-47.</p>
+      </a>
+
+      <a href="/sls#cutoff" class="block bg-orange-950/15 border border-orange-900/40 hover:border-orange-500 p-5 rounded transition-colors group relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-purple-500"></div>
+        <div class="flex justify-between items-center mb-2">
+          <span class="font-mono text-[10px] text-purple-300 border border-purple-800 px-1.5 py-0.5 rounded">SYS-012 · МЕТОДИЧКА</span>
+          <span class="font-mono text-xs text-orange-500 group-hover:text-orange-300">ОТКРЫТЬ →</span>
+        </div>
+        <h2 class="font-mono font-bold text-lg text-white group-hover:text-orange-200 mb-1">«Протокол отсечения СЛС» («Штиль»)</h2>
+        <p class="text-sm text-neutral-400">Закрытая боевая методичка д-ра Артура Ковальских по скрытой нейтрализации «Переписчиков» и действиям при просадке КМЖ.</p>
+      </a>
+
+    </div>
+
+    <!-- Боевые нормативы и быстрый доступ к ключевым отрядам -->
+    <section class="bg-neutral-900/40 border border-orange-900/40 p-5 rounded space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h2 class="font-mono font-bold text-sm text-orange-400 uppercase tracking-wider">Оперативные нормативы гарнизона «Территории-1»</h2>
+        <span class="font-mono text-[10px] text-neutral-500">СВЕРКА С SYS-005</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs text-center">
+        <div class="bg-black/60 border border-neutral-800 p-3 rounded">
+          <span class="text-neutral-500 block text-[10px]">ГЕРМЕТИЗАЦИЯ ЯРУСОВ (САПР-5)</span>
+          <span class="text-xl font-bold text-white">8–12 СЕК</span>
+        </div>
+        <div class="bg-black/60 border border-neutral-800 p-3 rounded">
+          <span class="text-neutral-500 block text-[10px]">ВЫХОД ДЕЖУРНЫХ ВЗВОДОВ «БОРИС-7»</span>
+          <span class="text-xl font-bold text-orange-400">2–5 МИН</span>
+        </div>
+        <div class="bg-black/60 border border-neutral-800 p-3 rounded">
+          <span class="text-neutral-500 block text-[10px]">ПЕРЕБРОСКА ВНЕШНИХ РЕЗЕРВОВ (УПР A)</span>
+          <span class="text-xl font-bold text-red-400">&lt; 1 ЧАСА</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</Layout>

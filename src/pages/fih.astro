@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import DocHeader from '../components/DocHeader.astro';
 import FihHeader from '../components/FihHeader.astro';
 ---
 
@@ -8,13 +7,13 @@ import FihHeader from '../components/FihHeader.astro';
 
   <div class="max-w-5xl mx-auto">
 
-    <DocHeader
-      complex="СЕТЬ 1–199"
-      zone="ВНЕШНИЙ КОНТУР / ВНУТРЕННЯЯ БЕЗОПАСНОСТЬ"
-      clearance="УР. 4+"
-      threatClass="Н/П (ВРАЖДЕБНАЯ СТРУКТУРА)"
-      recipient="ОВР / МОД / ОБВ-ООТ"
-      indexC="C-3"
+    <FihHeader
+      cell="СВОДНАЯ СЕТЬ «ОСКОЛКОВ» // ДЕШИФРОВКА ОВР"
+      district="СЕТЬ 1–199 / ТРАНЗИТНЫЕ КОРИДОРЫ"
+      contour="КРОТ / РЕЙД / РЕМЕСЛО"
+      trophyProfile="ИНСТРУМЕНТ / КЛИНОК / РЫЧАГ"
+      source="ПЕРЕХВАТ / РАЗВЕДКА ОВР"
+      indexC="C-1"
     />
 
     <!-- Заголовок документа -->
@@ -39,7 +38,7 @@ import FihHeader from '../components/FihHeader.astro';
     <div class="space-y-12 relative z-10">
 
       <!-- 1. Идеологический треугольник -->
-      <section>
+      <section id="triangle" class="scroll-mt-36">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-red-600"></div>
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">1. Идеологический треугольник</h2>
@@ -61,8 +60,8 @@ import FihHeader from '../components/FihHeader.astro';
         </div>
       </section>
 
-      <!-- 2. Происхождение (Две волны) -->
-      <section>
+      <!-- 2. Происхождение -->
+      <section id="origin" class="scroll-mt-36">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-amber-500"></div>
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">2. Происхождение: две волны формирования</h2>
@@ -92,7 +91,7 @@ import FihHeader from '../components/FihHeader.astro';
       </section>
 
       <!-- 3. Сетевая структура и тактика -->
-      <section>
+      <section id="cells" class="scroll-mt-36">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-orange-500"></div>
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">3. Сетевая структура («Осколки») и тактика</h2>
@@ -157,7 +156,7 @@ import FihHeader from '../components/FihHeader.astro';
       </section>
 
       <!-- 4. Утилитарная классификация ФИХ -->
-      <section>
+      <section id="trophies" class="scroll-mt-36">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-purple-500"></div>
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">4. Утилитарная классификация трофеев ФИХ («Как применить»)</h2>
@@ -183,8 +182,8 @@ import FihHeader from '../components/FihHeader.astro';
         </div>
       </section>
 
-      <!-- 5. Документооборот ФИХ (Форма-F6, индекс Compromise C-0..C-3 и перехваты) -->
-      <section>
+      <!-- 5. Документооборот ФИХ -->
+      <section id="intercepts" class="scroll-mt-36">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-neutral-500"></div>
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">5. Служебная маркировка ФИХ (Форма-F6) и перехваты ОВР</h2>

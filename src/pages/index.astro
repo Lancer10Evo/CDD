@@ -6,14 +6,19 @@ import Layout from '../layouts/Layout.astro';
 
   <!-- Заголовок страницы -->
   <div class="mb-10 border-l-4 border-red-700 pl-4">
-    <h1 class="text-4xl font-mono font-bold text-white mb-2 tracking-tight uppercase">Территория-1 // Главный Сервер</h1>
+    <div class="flex items-center gap-2 mb-1.5 font-mono text-[10px] text-neutral-500 uppercase tracking-widest">
+      <span>СЕТЬ CCD // ИНТРАНЕТ Т-01</span>
+      <span>·</span>
+      <span class="text-red-400">ГЛАВНЫЙ УЗЕЛ</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-mono font-bold text-white mb-2 tracking-tight uppercase">Территория-1 // Главный Сервер</h1>
     <p class="text-neutral-400 font-mono text-sm">Служба контроля CCD. Время последней синхронизации: <span id="time" class="text-neutral-200"></span></p>
     <p class="text-red-500/70 font-mono text-xs mt-2">ТЕКУЩИЙ АДМИНИСТРАТОР: РУКОВОДИТЕЛЬ № 12 [УРОВЕНЬ ДОСТУПА: 7]</p>
   </div>
 
   <!-- Блок статистики (привязан к Территории-1) -->
   <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-3">
-    <div class="bg-neutral-900/40 border border-neutral-800 p-4 rounded-lg backdrop-blur-sm relative overflow-hidden group">
+    <div class="bg-neutral-900/40 border border-neutral-800 p-4 rounded-lg backdrop-blur-sm relative overflow-hidden">
       <div class="absolute top-0 left-0 w-full h-1 bg-neutral-700"></div>
       <p class="text-neutral-500 font-mono text-[10px] mb-1">ПРИПИСНАЯ БАЗА «ТЕРРИТОРИИ-1»</p>
       <p class="text-2xl font-mono font-bold text-white">1 402</p>
@@ -41,91 +46,130 @@ import Layout from '../layouts/Layout.astro';
     * Указана активная приписная база комплекса «Территория-1» без учёта объектов, распределённых по Территориям 2–199, полевых ликвидаций на месте и списанных единиц за период 1920–2026 гг.
   </p>
 
-  <!-- Быстрый доступ к системным разделам -->
-  <div class="mb-6 flex justify-between items-end">
-    <h2 class="text-xl font-mono font-bold text-white border-b border-neutral-800 pb-2 flex-grow uppercase">Системные директивы и реестры</h2>
+  <!-- Внутренние хабы сети CCD (4 ведомственных хаба) -->
+  <div class="mb-5 flex justify-between items-end">
+    <h2 class="text-xl font-mono font-bold text-white border-b border-neutral-800 pb-2 flex-grow uppercase">Внутренние хабы интранета CCD</h2>
   </div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-12 font-mono">
-    <a href="/about" class="bg-neutral-900/40 border border-neutral-800 hover:border-red-700/60 p-4 rounded transition-colors group">
-      <span class="text-[10px] text-red-500 block mb-1">SYS-001</span>
-      <span class="text-sm font-bold text-white group-hover:text-red-300">Директива Альфа</span>
-      <p class="text-xs text-neutral-500 font-sans mt-1">История, Пакт, иерархия и масштаб CCD</p>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+
+    <!-- Хаб I: Администрация (холодный белый / стальной) -->
+    <a href="/hub/admin" class="block bg-slate-950/50 border border-slate-700/70 hover:border-slate-300 p-5 rounded transition-all group relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-1.5 h-full bg-slate-300"></div>
+      <div class="flex items-center justify-between gap-2 mb-2 font-mono">
+        <span class="text-[10px] text-slate-200 bg-slate-800 border border-slate-600 px-2 py-0.5 rounded font-bold">ХАБ I · УР. 6+ / АДМ</span>
+        <span class="text-xs text-slate-400 group-hover:text-white">ВОЙТИ →</span>
+      </div>
+      <h3 class="text-xl font-mono font-bold text-white group-hover:text-slate-200 mb-1.5">Администрация и инфраструктура</h3>
+      <p class="text-sm text-neutral-400 mb-3">Аппарат управления, Президиум № 1–5 и инженерный тыл: Директива Альфа, Закрытый Пакт, Сеть Территорий 1–199, ярусы Т-01, САПР и УПР.</p>
+      <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-slate-400">
+        <span class="bg-black/60 border border-slate-800 px-1.5 py-0.5 rounded">SYS-001</span>
+        <span class="bg-black/60 border border-slate-800 px-1.5 py-0.5 rounded">SYS-001-F</span>
+        <span class="bg-black/60 border border-slate-800 px-1.5 py-0.5 rounded">SYS-010</span>
+        <span class="bg-black/60 border border-slate-800 px-1.5 py-0.5 rounded">SYS-007 САПР</span>
+        <span class="bg-black/60 border border-slate-800 px-1.5 py-0.5 rounded">SYS-005 УПР</span>
+      </div>
     </a>
-    <a href="/floors" class="bg-neutral-900/40 border border-neutral-800 hover:border-amber-700/60 p-4 rounded transition-colors group">
-      <span class="text-[10px] text-amber-500 block mb-1">SYS-001-F</span>
-      <span class="text-sm font-bold text-white group-hover:text-amber-300">Анатомия «Территории-1»</span>
-      <p class="text-xs text-neutral-500 font-sans mt-1">Шесть подземных ярусов и протоколы</p>
+
+    <!-- Хаб II: Наука и Просвещение (холодный синий / циан) -->
+    <a href="/hub/science" class="block bg-cyan-950/15 border border-cyan-900/50 hover:border-cyan-400 p-5 rounded transition-all group relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-1.5 h-full bg-cyan-400"></div>
+      <div class="flex items-center justify-between gap-2 mb-2 font-mono">
+        <span class="text-[10px] text-cyan-300 bg-cyan-950/60 border border-cyan-700/70 px-2 py-0.5 rounded font-bold">ХАБ II · ЯРУСЫ 02–05</span>
+        <span class="text-xs text-cyan-500 group-hover:text-cyan-300">ВОЙТИ →</span>
+      </div>
+      <h3 class="text-xl font-mono font-bold text-white group-hover:text-cyan-200 mb-1.5">Наука и Просвещение</h3>
+      <p class="text-sm text-neutral-400 mb-3">Отдел Науки, Отдел Просвещения и лаборатории Яруса 02: реестр объектов CCD-XXX, классификация угроз, таблица амнезиаков и физика КМЖ / СЛС.</p>
+      <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-cyan-400/80">
+        <span class="bg-black/60 border border-cyan-950 px-1.5 py-0.5 rounded">SYS-OBJ</span>
+        <span class="bg-black/60 border border-cyan-950 px-1.5 py-0.5 rounded">CCD-512</span>
+        <span class="bg-black/60 border border-cyan-950 px-1.5 py-0.5 rounded">SYS-002</span>
+        <span class="bg-black/60 border border-cyan-950 px-1.5 py-0.5 rounded">SYS-003</span>
+        <span class="bg-black/60 border border-cyan-950 px-1.5 py-0.5 rounded">КМЖ / СЛС</span>
+      </div>
     </a>
-    <a href="/territories" class="bg-neutral-900/40 border border-neutral-800 hover:border-blue-700/60 p-4 rounded transition-colors group">
-      <span class="text-[10px] text-blue-400 block mb-1">SYS-010</span>
-      <span class="text-sm font-bold text-white group-hover:text-blue-300">Сеть Территорий 1–199</span>
-      <p class="text-xs text-neutral-500 font-sans mt-1">Глобальный контур, СНГ, Европа и мир</p>
+
+    <!-- Хаб III: Силовой контур (тактический оранжевый) -->
+    <a href="/hub/force" class="block bg-orange-950/15 border border-orange-900/50 hover:border-orange-500 p-5 rounded transition-all group relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-1.5 h-full bg-orange-500"></div>
+      <div class="flex items-center justify-between gap-2 mb-2 font-mono">
+        <span class="text-[10px] text-orange-300 bg-orange-950/60 border border-orange-700/70 px-2 py-0.5 rounded font-bold">ХАБ III · МОД / ОБВ</span>
+        <span class="text-xs text-orange-500 group-hover:text-orange-300">ВОЙТИ →</span>
+      </div>
+      <h3 class="text-xl font-mono font-bold text-white group-hover:text-orange-200 mb-1.5">Силовой контур (МОД / ОБВ)</h3>
+      <p class="text-sm text-neutral-400 mb-3">15 мобильных оперативных групп, гарнизоны ОБВ/ООТ, цветовые коды тревоги, региональный арсенал, 12 Су-47 «Беркут» и методичка «Штиля».</p>
+      <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-orange-400/80">
+        <span class="bg-black/60 border border-orange-950 px-1.5 py-0.5 rounded">SYS-004 МОД</span>
+        <span class="bg-black/60 border border-orange-950 px-1.5 py-0.5 rounded">SYS-006 КОДЫ</span>
+        <span class="bg-black/60 border border-orange-950 px-1.5 py-0.5 rounded">SYS-011 СУ-47</span>
+        <span class="bg-black/60 border border-orange-950 px-1.5 py-0.5 rounded">SYS-012 «ШТИЛЬ»</span>
+      </div>
     </a>
-    <a href="/arsenal" class="bg-neutral-900/40 border border-neutral-800 hover:border-cyan-700/60 p-4 rounded transition-colors group">
-      <span class="text-[10px] text-cyan-400 block mb-1">SYS-011</span>
-      <span class="text-sm font-bold text-white group-hover:text-cyan-300">Арсенал и Су-47 «Беркут»</span>
-      <p class="text-xs text-neutral-500 font-sans mt-1">Техника округов, авиация и сплав М-47</p>
+
+    <!-- Хаб IV: ОВР и надзор (тёмно-бордовый) -->
+    <a href="/hub/ovr" class="block bg-rose-950/20 border border-rose-900/60 hover:border-rose-500 p-5 rounded transition-all group relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-1.5 h-full bg-rose-600"></div>
+      <div class="flex items-center justify-between gap-2 mb-2 font-mono">
+        <span class="text-[10px] text-rose-300 bg-rose-950/80 border border-rose-700 px-2 py-0.5 rounded font-bold">ХАБ IV · ОСОБЫЙ КОНТРОЛЬ</span>
+        <span class="text-xs text-rose-400 group-hover:text-rose-200">ВОЙТИ →</span>
+      </div>
+      <h3 class="text-xl font-mono font-bold text-white group-hover:text-rose-200 mb-1.5">ОВР и внутренний надзор</h3>
+      <p class="text-sm text-neutral-400 mb-3">Контрразведка Ур. 5, Военный Трибунал, личные дела Ковальских, реестр «бумажных» баз дезинформации, дела по «Коду: Серый» и шлюзы перехватов.</p>
+      <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-rose-300/80">
+        <span class="bg-black/60 border border-rose-950 px-1.5 py-0.5 rounded">SYS-PER</span>
+        <span class="bg-black/60 border border-rose-950 px-1.5 py-0.5 rounded">КОВАЛЬСКИХ</span>
+        <span class="bg-black/60 border border-rose-950 px-1.5 py-0.5 rounded">ДЕЗИНФОРМАЦИЯ</span>
+        <span class="bg-black/60 border border-rose-950 px-1.5 py-0.5 rounded">КОД: СЕРЫЙ</span>
+      </div>
     </a>
-    <a href="/classes" class="bg-neutral-900/40 border border-neutral-800 hover:border-neutral-600 p-4 rounded transition-colors group">
-      <span class="text-[10px] text-neutral-400 block mb-1">SYS-002</span>
-      <span class="text-sm font-bold text-white group-hover:text-neutral-200">Классификация угроз</span>
-      <p class="text-xs text-neutral-500 font-sans mt-1">От «Безопасного» до «Эквас»</p>
+
+  </div>
+
+  <!-- Изолированные внешние контуры перехватов (отделены от хабов CCD!) -->
+  <div class="mb-5 flex justify-between items-end">
+    <h2 class="text-xl font-mono font-bold text-neutral-300 border-b border-neutral-800 pb-2 flex-grow uppercase">Изолированные контуры перехватов (песочницы ОВР)</h2>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12 font-mono">
+    <a href="/wso" class="block bg-[#06090f] border border-slate-700 hover:border-slate-400 p-4 rounded transition-colors group">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <span class="text-[10px] text-slate-200 bg-slate-800 border border-slate-500 px-2 py-0.5 rounded">ПЕСОЧНИЦА ОВР · УР. 5+</span>
+        <span class="text-xs text-slate-400 group-hover:text-white">ПЕРЕКЛЮЧИТЬ КОНТУР →</span>
+      </div>
+      <h3 class="text-base font-bold text-slate-100 mb-1">[ ДАМП WSO // ПЕРЕХВАТ ОВР ]</h3>
+      <p class="text-xs text-slate-400 font-sans">Армейское зеркало Синдиката WSO: шифр WTE, «Граф отсечения», Форма-W6 и боевые рапорты по CCD-156 / CCD-231.</p>
     </a>
-    <a href="/objects" class="bg-neutral-900/40 border border-neutral-800 hover:border-red-700/60 p-4 rounded transition-colors group">
-      <span class="text-[10px] text-red-400 block mb-1">SYS-OBJ</span>
-      <span class="text-sm font-bold text-white group-hover:text-red-300">Активные досье</span>
-      <p class="text-xs text-neutral-500 font-sans mt-1">Открытый реестр объектов CCD</p>
-    </a>
-    <a href="/mod" class="bg-neutral-900/40 border border-neutral-800 hover:border-orange-700/60 p-4 rounded transition-colors group">
-      <span class="text-[10px] text-orange-400 block mb-1">SYS-004</span>
-      <span class="text-sm font-bold text-white group-hover:text-orange-300">Департамент МОД</span>
-      <p class="text-xs text-neutral-500 font-sans mt-1">15 мобильных оперативных групп</p>
-    </a>
-    <a href="/sls" class="bg-neutral-900/40 border border-neutral-800 hover:border-purple-700/60 p-4 rounded transition-colors group">
-      <span class="text-[10px] text-purple-400 block mb-1">SYS-012</span>
-      <span class="text-sm font-bold text-white group-hover:text-purple-300">СЛС и методика «Штиля»</span>
-      <p class="text-xs text-neutral-500 font-sans mt-1">Физика КМЖ, Переписчики, отсечение</p>
-    </a>
-    <a href="/personnel" class="bg-neutral-900/40 border border-neutral-800 hover:border-amber-700/60 p-4 rounded transition-colors group">
-      <span class="text-[10px] text-amber-400 block mb-1">SYS-PER</span>
-      <span class="text-sm font-bold text-white group-hover:text-amber-300">Кадровый спецреестр</span>
-      <p class="text-xs text-neutral-500 font-sans mt-1">Личные дела ОВР: Ковальских</p>
-    </a>
-    <a href="/wso" class="bg-neutral-900/40 border border-neutral-800 hover:border-slate-500 p-4 rounded transition-colors group">
-      <span class="text-[10px] text-slate-400 block mb-1">ORG-002</span>
-      <span class="text-sm font-bold text-white group-hover:text-slate-200">Синдикат WSO</span>
-      <p class="text-xs text-neutral-500 font-sans mt-1">Шифр WTE, директораты, перехваты</p>
-    </a>
-    <a href="/fih" class="bg-neutral-900/40 border border-neutral-800 hover:border-red-700/60 p-4 rounded transition-colors group">
-      <span class="text-[10px] text-red-500 block mb-1">ORG-001</span>
-      <span class="text-sm font-bold text-white group-hover:text-red-300">Фронт Истинного Хаоса</span>
-      <p class="text-xs text-neutral-500 font-sans mt-1">Ячейки «Осколки», трофеи, закладки</p>
+
+    <a href="/fih" class="block bg-[#0c0505] border border-dashed border-red-900 hover:border-red-500 p-4 rounded transition-colors group">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <span class="text-[10px] text-red-300 bg-red-950/70 border border-dashed border-red-700 px-2 py-0.5 rounded">ДЕШИФРОВКА ОВР · УР. 5+</span>
+        <span class="text-xs text-red-400 group-hover:text-red-200">ПЕРЕКЛЮЧИТЬ КОНТУР →</span>
+      </div>
+      <h3 class="text-base font-bold text-red-300 mb-1">[ ТЁМНАЯ СЕТЬ ФИХ // ДЕШИФРОВКА ]</h3>
+      <p class="text-xs text-neutral-400 font-sans">Мёртвые дропы и закладки автономных ячеек «Осколков», утилитарная классификация трофеев и Форма-F6 (Compromise C-0..C-3).</p>
     </a>
   </div>
 
-  <!-- Недавние файлы -->
+  <!-- Недавние обновления файлов -->
   <div class="mb-6 flex justify-between items-end">
     <h2 class="text-xl font-mono font-bold text-white border-b border-neutral-800 pb-2 flex-grow uppercase">Недавние обновления файлов CCD</h2>
-    <a href="/objects" class="font-mono text-xs text-neutral-500 hover:text-red-400 border-b border-neutral-800 pb-2 pl-4 transition-colors">ВСЕ ДОСЬЕ →</a>
+    <a href="/objects" class="font-mono text-xs text-neutral-500 hover:text-cyan-400 border-b border-neutral-800 pb-2 pl-4 transition-colors">ВСЕ ДОСЬЕ →</a>
   </div>
 
   <div class="space-y-3">
-    <!-- Объект 0: CCD-512 -->
     <a href="/obj/ccd-512" class="block bg-neutral-900/30 border border-neutral-800 hover:border-rose-700/60 p-4 rounded transition-all group hover:bg-neutral-900/80">
       <div class="flex justify-between items-center sm:flex-row flex-col gap-2 sm:gap-0">
         <div class="flex items-center gap-4">
           <span class="font-mono text-blue-400 bg-blue-950/30 px-2 py-1 rounded text-xs border border-blue-900/50">ГАЛИЛЕСУС</span>
           <div>
             <h3 class="font-bold text-white group-hover:text-rose-300 transition-colors">CCD-512: «Невинная Астра»</h3>
-            <p class="text-sm text-neutral-500 mt-1">Ярус 03 (ЗБС). Вакуумное хранение с хемосорбцией. Приложение ОВР переведено в спецфонд Ур. 6+.</p>
+            <p class="text-sm text-neutral-500 mt-1">Кросс-хабовое дело: Хаб Науки (Ярус 03, вакуум) ↔ Хаб ОВР (спецфонд Ур. 6+) ↔ Дамп WSO (отдел «Трофей»).</p>
           </div>
         </div>
         <span class="font-mono text-xs text-neutral-600">ID: CCD-512</span>
       </div>
     </a>
 
-    <!-- Объект 1 -->
     <a href="/obj/ccd-741" class="block bg-neutral-900/30 border border-neutral-800 hover:border-neutral-600 p-4 rounded transition-all group hover:bg-neutral-900/80">
       <div class="flex justify-between items-center sm:flex-row flex-col gap-2 sm:gap-0">
         <div class="flex items-center gap-4">
@@ -139,35 +183,19 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </a>
 
-    <!-- Объект 2 -->
     <a href="/obj/ccd-156" class="block bg-neutral-900/30 border border-neutral-800 hover:border-neutral-600 p-4 rounded transition-all group hover:bg-neutral-900/80">
       <div class="flex justify-between items-center sm:flex-row flex-col gap-2 sm:gap-0">
         <div class="flex items-center gap-4">
           <span class="font-mono text-green-400 bg-green-950/30 px-2 py-1 rounded text-xs border border-green-900/50">НИМИСПЕР</span>
           <div>
             <h3 class="font-bold text-white group-hover:text-green-300 transition-colors">CCD-156: «Чёрная плесень»</h3>
-            <p class="text-sm text-neutral-500 mt-1">МОГ «Денис-13». Образцы на 3–4 этажах. Режим герметизации.</p>
+            <p class="text-sm text-neutral-500 mt-1">МОГ «Денис-13». Есть зеркальный боевой рапорт WSO (#W-156-К) в Дампе WSO.</p>
           </div>
         </div>
         <span class="font-mono text-xs text-neutral-600">ID: CCD-156</span>
       </div>
     </a>
 
-    <!-- Объект 3 -->
-    <a href="/obj/ccd-501" class="block bg-neutral-900/30 border border-neutral-800 hover:border-neutral-600 p-4 rounded transition-all group hover:bg-neutral-900/80">
-      <div class="flex justify-between items-center sm:flex-row flex-col gap-2 sm:gap-0">
-        <div class="flex items-center gap-4">
-          <span class="font-mono text-cyan-400 bg-cyan-950/30 px-2 py-1 rounded text-xs border border-cyan-900/50">ГАЛИЛЕСУС</span>
-          <div>
-            <h3 class="font-bold text-white group-hover:text-cyan-300 transition-colors">CCD-501: «Эхо-сервер»</h3>
-            <p class="text-sm text-neutral-500 mt-1">МОГ «Егор-18». Изолированный сегмент. Наблюдение продолжается.</p>
-          </div>
-        </div>
-        <span class="font-mono text-xs text-neutral-600">ID: CCD-501</span>
-      </div>
-    </a>
-
-    <!-- Объект 4 -->
     <a href="/obj/ccd-102" class="block bg-neutral-900/30 border border-neutral-800 hover:border-neutral-600 p-4 rounded transition-all group hover:bg-neutral-900/80">
       <div class="flex justify-between items-center sm:flex-row flex-col gap-2 sm:gap-0">
         <div class="flex items-center gap-4">
