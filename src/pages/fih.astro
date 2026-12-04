@@ -1,127 +1,275 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
+import FihHeader from '../components/FihHeader.astro';
 ---
 
 <Layout title="База Данных | Фронт Истинного Хаоса">
 
-  <div class="max-w-4xl mx-auto">
+  <div class="max-w-5xl mx-auto">
+
+    <DocHeader
+      complex="СЕТЬ 1–199"
+      zone="ВНЕШНИЙ КОНТУР / ВНУТРЕННЯЯ БЕЗОПАСНОСТЬ"
+      clearance="УР. 4+"
+      threatClass="Н/П (ВРАЖДЕБНАЯ СТРУКТУРА)"
+      recipient="ОВР / МОД / ОБВ-ООТ"
+      indexC="C-3"
+    />
+
     <!-- Заголовок документа -->
-    <div class="mb-12 border-b border-red-900/30 pb-6 relative">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="text-red-100 bg-red-900 border border-red-500 px-2 py-0.5 text-xs font-mono rounded font-bold shadow-[0_0_10px_rgba(220,38,38,0.5)]">ORG-001</span>
-        <span class="text-red-500 font-mono text-xs uppercase tracking-widest animate-pulse">Враждебная Организация</span>
+    <div class="mb-10 border-b border-red-900/30 pb-6 relative overflow-hidden">
+      <div class="absolute top-0 right-0 opacity-[0.06] pointer-events-none select-none font-mono text-8xl sm:text-9xl font-bold text-red-600 leading-none">
+        ФИХ
       </div>
-      <h1 class="text-3xl sm:text-4xl font-mono font-bold text-neutral-100 uppercase tracking-tight mb-4">
+      <div class="flex items-center gap-3 mb-4 relative z-10 flex-wrap">
+        <span class="text-red-100 bg-red-900 border border-red-500 px-2 py-0.5 text-xs font-mono rounded font-bold shadow-[0_0_10px_rgba(220,38,38,0.5)]">ORG-001</span>
+        <span class="text-red-500 font-mono text-xs uppercase tracking-widest animate-pulse">Аналитическая сводка ОВР · Враждебная структура</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-mono font-bold text-neutral-100 uppercase tracking-tight mb-4 relative z-10">
         Фронт Истинного Хаоса (ФИХ)
       </h1>
 
-      <div class="bg-red-950/20 border-l-4 border-red-600 p-4 text-sm text-neutral-300 leading-relaxed">
-        <strong>Статус:</strong> Активная угроза (КОД: БЕЛЫЙ / КОД: СЕРЫЙ).<br /><br />
-        <strong>Происхождение:</strong> Радикальная террористическая группировка, сформированная из дезертировавших оперативников спецподразделений МОД и бывших сотрудников комплексов CCD.<br /><br />
-        <strong>Цель:</strong> Полное уничтожение инфраструктуры CCD и целенаправленный прорыв условий содержания всех объектов. Идеология ФИХ утверждает, что аномалии являются естественным витком эволюции, а их изоляция — преступлением против природы. Стремятся к неконтролируемому высвобождению аномалий в гражданскую среду.
+      <div class="bg-red-950/20 border-l-4 border-red-600 p-4 text-sm text-neutral-300 leading-relaxed relative z-10 space-y-2">
+        <p><strong>Статус:</strong> Активная сетевая угроза («Код: Белый» на конвоях и периметре / «Код: Серый» внутри комплексов).</p>
+        <p><strong>Идеологическая ниша:</strong> радикальный прагматизм — сломать монополию CCD на аномалии и поставить их на службу как оружие, технологии и рычаг давления.</p>
       </div>
     </div>
 
-    <div class="mb-6">
-      <h2 class="text-xl font-mono font-bold text-neutral-200 mb-2 flex items-center gap-2">
-        <span class="text-red-500">&gt;</span> Иерархия и классификация эшелонов ФИХ
-      </h2>
-      <p class="text-xs font-mono text-neutral-500">
-        Примечание ОВР: приведённые ниже наименования эшелонов являются условными оперативными шифрами радиоперехвата ОВР, закреплёнными за пятью звеньями командной вертикали группировки.
-      </p>
+    <div class="space-y-12 relative z-10">
+
+      <!-- 1. Идеологический треугольник -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-red-600"></div>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">1. Идеологический треугольник</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-xs">
+          <div class="bg-neutral-900/40 border border-neutral-700 p-4 rounded">
+            <span class="text-white font-bold block mb-1">CCD · «ЗАПЕРЕТЬ И СКРЫТЬ»</span>
+            <p class="text-neutral-400 font-sans text-sm">Консервация реальности любой ценой. Изоляция, сокрытие, уничтожение только в крайнем случае.</p>
+          </div>
+          <div class="bg-slate-900/40 border border-slate-700 p-4 rounded">
+            <span class="text-slate-200 font-bold block mb-1">WSO · «ВЫЖЕЧЬ ПОД КОРЕНЬ»</span>
+            <p class="text-neutral-400 font-sans text-sm">Тотальная ликвидация аномалий и свидетелей вместе с кварталом (кроме тайного отдела «Трофей»).</p>
+          </div>
+          <div class="bg-red-950/20 border border-red-800/60 p-4 rounded">
+            <span class="text-red-400 font-bold block mb-1">ФИХ · «ВЗЛОМАТЬ И ИСПОЛЬЗОВАТЬ»</span>
+            <p class="text-neutral-300 font-sans text-sm">Захват, веапонизация и эксплуатация аномалий как инструмента, оружия, рычага шантажа и товара на чёрном рынке.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Происхождение (Две волны) -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-amber-500"></div>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">2. Происхождение: две волны формирования</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded space-y-2.5">
+            <span class="text-[10px] font-mono text-amber-400 border border-amber-900/50 px-2 py-0.5 rounded bg-amber-950/30">ПЕРВАЯ ВОЛНА · 1978 / 1991–1992</span>
+            <h3 class="font-mono font-bold text-white text-base uppercase">Старая гвардия раскола</h3>
+            <p class="text-sm text-neutral-300 leading-relaxed text-justify">
+              Первые пятьдесят лет CCD действовало в полной автономии от государств. Когда в 1978 году (и повторно в 1991–1992 гг.) Президиум № 1–5 заключил <a href="/about" class="text-amber-400 hover:underline">Закрытый Пакт</a> с властями и силовиками, часть опытных командиров МОГ, учёных и инженеров сочла это предательством изначального курса 1920 года. Они ушли в подполье с частью архивов, кодов доступа и мобильных объектов.
+            </p>
+          </div>
+
+          <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded space-y-2.5">
+            <span class="text-[10px] font-mono text-red-400 border border-red-900/50 px-2 py-0.5 rounded bg-red-950/30">ВТОРАЯ ВОЛНА · ПОСТОЯННЫЙ ПРИТОК</span>
+            <h3 class="font-mono font-bold text-white text-base uppercase">Кадровая подпитка от режима CCD</h3>
+            <p class="text-sm text-neutral-300 leading-relaxed text-justify">
+              Жёсткий внутренний режим самого CCD непрерывно кормит врага кадрами: дезертиры МОД, бывшие сотрудники Ур. 1–4, не принявшие практику списания людей в Ур. 0 (94% смертности), крио-капсул и тотальной слежки ОВР, а также беглые «расходники» и наёмники. Этим объясняется знание планировок «Территорий», кодов и наличие спящих «кротов» внутри комплекса.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-black/60 p-3.5 rounded border border-red-900/40 font-mono text-xs text-neutral-400">
+          <strong class="text-red-400">КООРДИНАЦИОННЫЙ КОНТУР («СОВЕТ 45»):</strong> неформальное ядро из 45 старших организаторов и командиров раскола. Физически не собираются в едином штабе; управление ведётся асинхронно через мёртвые дропы и одноразовые шифры.
+        </div>
+      </section>
+
+      <!-- 3. Сетевая структура и тактика -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-orange-500"></div>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">3. Сетевая структура («Осколки») и тактика</h2>
+        </div>
+
+        <p class="text-sm text-neutral-300 mb-5 leading-relaxed text-justify">
+          В открытом бою против бронетехники <a href="/yura-3" class="text-orange-400 hover:underline">МОГ «Юра-3»</a> и авиации WSO у ФИХ нет шансов — танки и истребители им не нужны. Их сила — сетевая децентрализация: <strong>автономные ячейки («Осколки») по 15–40 человек</strong>, не знающие координат и состава соседних групп. Сеть разделена на три специализированных контура:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+
+          <!-- Кроты -->
+          <div class="bg-neutral-900/50 border border-red-900/50 p-5 rounded relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-red-600"></div>
+            <span class="text-[10px] font-mono text-red-400 block mb-1">КОНТУР I · КРОТ</span>
+            <h3 class="font-mono font-bold text-white text-lg uppercase mb-2">«Кроты»</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed mb-3">
+              Спящие агенты и сочувствующие сотрудники внутри комплексов CCD. Сливают графики конвоев, коды доступа и окна смены караулов — главная причина объявления <a href="/codes" class="text-neutral-200 hover:underline">«Кода: Серый»</a>.
+            </p>
+            <div class="bg-black/60 p-2 rounded border border-neutral-800 font-mono text-[11px] text-neutral-400">
+              ИНДЕКСЫ: «Осколок-04», «Осколок-27»
+            </div>
+          </div>
+
+          <!-- Рейдовые группы -->
+          <div class="bg-neutral-900/50 border border-orange-900/40 p-5 rounded relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-orange-500"></div>
+            <span class="text-[10px] font-mono text-orange-400 block mb-1">КОНТУР II · РЕЙД</span>
+            <h3 class="font-mono font-bold text-white text-lg uppercase mb-2">Рейдовые группы</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed mb-3">
+              Бывшие оперативники МОГ. Режут логистические маршруты между Территориями 1–199, перехватывают фуры <a href="/parizh-14" class="text-indigo-400 hover:underline">МОГ «Париж-14»</a> ради кражи объектов и устраивают диверсии на периметре.
+            </p>
+            <div class="bg-black/60 p-2 rounded border border-neutral-800 font-mono text-[11px] text-neutral-400">
+              ИНДЕКСЫ: «Осколок-09», «Осколок-12», «Осколок-31»
+            </div>
+          </div>
+
+          <!-- Ремесленники -->
+          <div class="bg-neutral-900/50 border border-purple-900/40 p-5 rounded relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-purple-500"></div>
+            <span class="text-[10px] font-mono text-purple-400 block mb-1">КОНТУР III · РЕМЕСЛО</span>
+            <h3 class="font-mono font-bold text-white text-lg uppercase mb-2">«Ремесленники»</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed mb-3">
+              Теневая наука и подпольные мастерские. Скрещивают похищенные аномалии классов «Безопасный» и «Персило» с обычным оружием и взрывчаткой; обслуживают аномальный чёрный рынок.
+            </p>
+            <div class="bg-black/60 p-2 rounded border border-neutral-800 font-mono text-[11px] text-neutral-400">
+              ИНДЕКСЫ: «Осколок-14», «Осколок-22», «Осколок-40»
+            </div>
+          </div>
+
+        </div>
+
+        <div class="bg-orange-950/15 border border-orange-900/40 p-5 rounded space-y-3 text-sm text-neutral-300 leading-relaxed">
+          <p>
+            <strong class="text-orange-400 font-mono uppercase text-xs tracking-wider block mb-1">Фирменный приём — «Стравливание титанов»</strong>
+            Ячейка ФИХ намеренно сливает координаты свежего аномального прорыва одновременно в полевые каналы CCD и разведке Контура «Скальпель» (WSO). Пока две тяжёлые военные машины ведут бой на уничтожение друг с другом и с самой угрозой, малочисленная рейдовая группа ФИХ забирает ослабленный объект или артефакт на отходе.
+          </p>
+          <p class="text-neutral-400">
+            <strong>Снаряжение:</strong> сборная солянка из похищенной экипировки МОД, списанного армейского вооружения и кустарных аномальных устройств работы «Ремесленников» (нестабильных, но способных пробивать гермошлюзы и глушить автоматику САПР).
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. Утилитарная классификация ФИХ -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-purple-500"></div>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">4. Утилитарная классификация трофеев ФИХ («Как применить»)</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
+          <div class="bg-amber-950/15 border border-amber-900/50 p-4 rounded">
+            <span class="text-amber-400 font-bold text-sm block mb-1">«ИНСТРУМЕНТ»</span>
+            <p class="text-neutral-300 font-sans text-xs leading-relaxed">Стабильный объект, пригодный для инженерной модификации, разведки, взлома или скрытого обеспечения ячеек.</p>
+          </div>
+          <div class="bg-red-950/20 border border-red-900/50 p-4 rounded">
+            <span class="text-red-400 font-bold text-sm block mb-1">«КЛИНОК»</span>
+            <p class="text-neutral-300 font-sans text-xs leading-relaxed">Боевая аномалия или веапонизированное устройство, предназначенное для рейдов, засад и терактов против CCD и WSO.</p>
+          </div>
+          <div class="bg-purple-950/20 border border-purple-900/50 p-4 rounded">
+            <span class="text-purple-400 font-bold text-sm block mb-1">«РЫЧАГ»</span>
+            <p class="text-neutral-300 font-sans text-xs leading-relaxed">Масштабная или когнитивная угроза, используемая для шантажа, срыва операций и саботажа комплексов «Территорий».</p>
+          </div>
+          <div class="bg-neutral-900/50 border border-neutral-700 p-4 rounded">
+            <span class="text-neutral-300 font-bold text-sm block mb-1">«ШЛАК»</span>
+            <p class="text-neutral-400 font-sans text-xs leading-relaxed">Нестабильная или бесполезная в хозяйстве аномалия — применяется лишь как приманка для «стравливания титанов».</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Документооборот ФИХ (Форма-F6, индекс Compromise C-0..C-3 и перехваты) -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-neutral-500"></div>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">5. Служебная маркировка ФИХ (Форма-F6) и перехваты ОВР</h2>
+        </div>
+
+        <p class="text-sm text-neutral-400 mb-4 leading-relaxed">
+          В перехватах ОВР закладки и лоты ФИХ приводятся к 6-польной форме <strong>«Форма-F6»</strong> (асимметричной к бланкам CCD и WSO). Шестая графа <strong class="font-mono text-red-400">ИНДЕКС C (Compromise)</strong> обозначает степень засветки ячейки перед контрразведкой ОВР:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 font-mono text-xs mb-6">
+          <div class="bg-black/70 border border-neutral-800 p-3 rounded">
+            <span class="text-neutral-300 font-bold block mb-1">C-0 · ЧИСТО</span>
+            <span class="text-neutral-400 font-sans">Ячейка чиста, слежки не зафиксировано.</span>
+          </div>
+          <div class="bg-black/70 border border-amber-900/50 p-3 rounded">
+            <span class="text-amber-300 font-bold block mb-1">C-1 · «ХВОСТ»</span>
+            <span class="text-neutral-400 font-sans">Замечен интерес ОВР или наружное наблюдение.</span>
+          </div>
+          <div class="bg-black/70 border border-orange-900/60 p-3 rounded">
+            <span class="text-orange-400 font-bold block mb-1">C-2 · СРОЧНЫЙ СБРОС</span>
+            <span class="text-neutral-400 font-sans">Срочная смена частот, шифров и точек дропа.</span>
+          </div>
+          <div class="bg-red-950/30 border border-red-800/70 p-3 rounded">
+            <span class="text-red-400 font-bold block mb-1">C-3 · ЛИКВИДАЦИЯ БАЗЫ</span>
+            <span class="text-neutral-300 font-sans">«Сжечь всё и уйти на дно» — экстренный роспуск точки.</span>
+          </div>
+        </div>
+
+        <div class="space-y-5 font-mono text-xs">
+
+          <!-- Перехват 1: эталон из Части 3.3 -->
+          <div class="bg-neutral-950 border border-neutral-800 p-4 rounded space-y-2">
+            <FihHeader
+              cell="ОСКОЛОК-14"
+              district="ТРАНЗИТ-УРАЛ"
+              contour="РЕЙД / РЕМЕСЛО"
+              trophyProfile="КЛИНОК"
+              source="КРОТ / ПЕРЕХВАТ"
+              indexC="C-1"
+            />
+            <div class="text-neutral-300">&gt; <span class="text-neutral-500">ИЗДЕЛИЕ:</span> три кустарных заряда на базе резонансного кристалла (изъят с фуры <a href="/parizh-14" class="text-indigo-400 hover:underline">МОГ «Париж-14»</a>).</div>
+            <div class="text-neutral-300">&gt; <span class="text-neutral-500">СТАТУС:</span> готов к передаче рейдовой группе / применению против гермошлюзов.</div>
+            <div class="text-amber-400/90">&gt; <span class="text-neutral-500">ЗАМЕТКА:</span> зафиксирован интерес ОВР по уральскому плечу; точку дропа сместить на резервную.</div>
+          </div>
+
+          <!-- Перехват 2: Осколок-09 -->
+          <div class="bg-neutral-950 border border-neutral-800 p-4 rounded space-y-2">
+            <FihHeader
+              cell="ОСКОЛОК-09"
+              district="КОНВОЙ Т-19 / СЕВЕР"
+              contour="РЕЙД"
+              trophyProfile="ИНСТРУМЕНТ"
+              source="ПЕРЕХВАТ"
+              indexC="C-0"
+            />
+            <div class="text-neutral-300">&gt; <span class="text-neutral-500">ГРУЗ:</span> объект класса «Персило» (изъят с конвоя «Территории-19» после стравливания с группой WSO).</div>
+            <div class="text-neutral-300">&gt; <span class="text-neutral-500">СТАТУС:</span> готов к передаче «Ремесленникам» / заказчику.</div>
+            <div class="text-neutral-300">&gt; <span class="text-neutral-500">ЗАМЕТКА:</span> «Хвост» из <a href="/furiya-6" class="text-neutral-200 hover:underline">МОГ «Фурия-6»</a> отсечён.</div>
+          </div>
+
+          <!-- Перехват 3: Осколок-27 (Кроты, C-3) -->
+          <div class="bg-neutral-950 border border-neutral-800 p-4 rounded space-y-2">
+            <FihHeader
+              cell="ОСКОЛОК-27"
+              district="ТЕРРИТОРИЯ-1 / ЯРУС 03"
+              contour="КРОТ"
+              trophyProfile="РЫЧАГ"
+              source="КРОТ"
+              indexC="C-3"
+            />
+            <div class="text-neutral-300">&gt; <span class="text-neutral-500">ОКНО:</span> смена караула на Ярусе 03 (ЗБС) в 03:40. Два замка переведены в ручной тест.</div>
+            <div class="text-neutral-300">&gt; <span class="text-neutral-500">ЗАДАЧА:</span> выпустить соседнюю камеру для отвлечения МОГ «Борис-7», вынести контейнер B-14 через грузовой шлюз.</div>
+            <div class="text-red-400/90">&gt; <span class="text-neutral-500">ПОМЕТКА ОВР:</span> закладка вскрыта за 40 минут до окна. Исполнитель задержан и передан в Военный Трибунал; ячейка перешла на режим C-3.</div>
+          </div>
+
+        </div>
+      </section>
+
     </div>
 
-    <!-- Контент: Классы -->
-    <div class="space-y-4 relative">
-
-      <div class="absolute left-[15px] top-4 bottom-4 w-px bg-gradient-to-b from-neutral-800 via-red-900/50 to-red-600 z-0 hidden sm:block"></div>
-
-      <!-- Эшелон I: Широ -->
-      <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded relative group z-10 sm:ml-8">
-        <div class="absolute -left-[38px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-neutral-800 border-2 border-neutral-600 hidden sm:block group-hover:bg-neutral-400 transition-colors"></div>
-
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <h3 class="text-lg font-mono font-bold text-neutral-300">ЭШЕЛОН I · КОД «ШИРО»</h3>
-          <span class="text-[10px] font-mono text-neutral-500 border border-neutral-700 px-2 py-0.5 rounded shrink-0">НИЗШИЙ ЭШЕЛОН</span>
-        </div>
-        <p class="text-sm text-neutral-300 mb-3 leading-relaxed">
-          Низшее звено организации. Формируется преимущественно из бывших сотрудников CCD уровня допуска 0 и дезертиров, завербованных в ходе инцидентов и бунтов.
-        </p>
-        <div class="bg-black/50 p-2.5 rounded border border-neutral-800 font-mono text-xs">
-          <span class="text-neutral-500">ЭКИПИРОВКА:</span> Минимальная / импровизированная.<br />
-          <span class="text-neutral-500">РОЛЬ:</span> Штурмовой расходный контингент, разрядка автоматических систем САПР и изматывание передовых рубежей обороны CCD.
-        </div>
-      </div>
-
-      <!-- Эшелон II: Электроник -->
-      <div class="bg-neutral-900/60 border border-blue-900/20 p-5 rounded relative group z-10 sm:ml-8">
-        <div class="absolute -left-[38px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-black border-2 border-blue-900 hidden sm:block group-hover:border-blue-500 transition-colors"></div>
-
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <h3 class="text-lg font-mono font-bold text-blue-400">ЭШЕЛОН II · КОД «ЭЛЕКТРОНИК»</h3>
-          <span class="text-[10px] font-mono text-blue-400 border border-blue-900/50 px-2 py-0.5 rounded bg-blue-950/20 shrink-0">ОФИЦЕРСКИЙ СОСТАВ</span>
-        </div>
-        <p class="text-sm text-neutral-300 mb-3 leading-relaxed">
-          Среднее звено группировки. Опытные дезертиры, выступающие в роли полевых сержантов. Возглавляют группы эшелона «Широ» и контролируют выполнение локальных задач при вторжении.
-        </p>
-        <div class="bg-black/50 p-2.5 rounded border border-blue-900/30 font-mono text-xs">
-          <span class="text-neutral-500">ЭКИПИРОВКА:</span> Штатное тактическое вооружение, похищенное со складов МОД.<br />
-          <span class="text-neutral-500">РОЛЬ:</span> Полевое командование малыми штурмовыми группами, контроль периметра.
-        </div>
-      </div>
-
-      <!-- Эшелон III: Зевс -->
-      <div class="bg-orange-950/10 border border-orange-900/30 p-5 rounded relative group z-10 sm:ml-8">
-        <div class="absolute -left-[38px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-black border-2 border-orange-700 hidden sm:block group-hover:border-orange-400 transition-colors"></div>
-
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <h3 class="text-lg font-mono font-bold text-orange-500">ЭШЕЛОН III · КОД «ЗЕВС»</h3>
-          <span class="text-[10px] font-mono text-orange-400 border border-orange-900/50 px-2 py-0.5 rounded bg-orange-950/30 shrink-0">ШТУРМОВОЕ КОМАНДОВАНИЕ</span>
-        </div>
-        <p class="text-sm text-neutral-300 mb-3 leading-relaxed">
-          Высокопоставленные полевые командиры. Как правило, это бывшие бойцы тяжёлых подразделений (в частности, МОГ «Юра-3» или «Иридий-22»), обладающие обширным боевым опытом.
-        </p>
-        <div class="bg-black/50 p-2.5 rounded border border-orange-900/30 font-mono text-xs">
-          <span class="text-neutral-500">ЭКИПИРОВКА:</span> Сверхтяжёлая броня, крупнокалиберное оружие, ПТРК.<br />
-          <span class="text-neutral-500">РОЛЬ:</span> Непосредственное руководство штурмом, прорыв гермодверей, огневое подавление сил ОБВ комплекса.
-        </div>
-      </div>
-
-      <!-- Эшелон IV: Бит -->
-      <div class="bg-purple-950/10 border border-purple-900/30 p-5 rounded relative group z-10 sm:ml-8">
-        <div class="absolute -left-[38px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-black border-2 border-purple-700 hidden sm:block group-hover:border-purple-400 transition-colors"></div>
-
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <h3 class="text-lg font-mono font-bold text-purple-400">ЭШЕЛОН IV · КОД «БИТ»</h3>
-          <span class="text-[10px] font-mono text-purple-400 border border-purple-900/50 px-2 py-0.5 rounded bg-purple-950/30 shrink-0">ШТАБНОЙ КИБЕРУЗЕЛ</span>
-        </div>
-        <p class="text-sm text-neutral-300 mb-3 leading-relaxed">
-          Координационный и аналитический центр организации. Физически находятся за пределами зоны боевых действий, в защищённых мобильных штабах.
-        </p>
-        <div class="bg-black/50 p-2.5 rounded border border-purple-900/30 font-mono text-xs">
-          <span class="text-neutral-500">ЭКИПИРОВКА:</span> Вычислительные кластеры, комплексы взлома сетей CCD.<br />
-          <span class="text-neutral-500">РОЛЬ:</span> Кибератаки, перехват камер, логистика, передача разведданных командирам эшелона «Зевс» в режиме реального времени.
-        </div>
-      </div>
-
-      <!-- Эшелон V: Симпл -->
-      <div class="bg-red-950/30 border border-red-600/50 p-5 rounded relative group z-10 sm:ml-8 overflow-hidden">
-        <div class="absolute right-0 top-0 w-32 h-32 bg-red-600/10 blur-3xl rounded-full pointer-events-none"></div>
-        <div class="absolute -left-[38px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-red-600 border-2 border-red-500 shadow-[0_0_10px_red] hidden sm:block animate-pulse"></div>
-
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <h3 class="text-lg font-mono font-bold text-red-500">ЭШЕЛОН V · КОД «СИМПЛ»</h3>
-          <span class="text-[10px] font-mono text-red-100 border border-red-500 px-2 py-0.5 rounded bg-red-900 font-bold shrink-0">ВЕРХОВНЫЙ СОВЕТ (45)</span>
-        </div>
-        <p class="text-sm text-neutral-300 mb-3 leading-relaxed">
-          Высшее руководство ФИХ. Совет состоит <span class="text-red-400 font-mono font-bold border-b border-red-900 border-dashed">строго из 45 человек</span> — основателей группировки. Настоящие имена и биографии большинства участников не установлены.
-        </p>
-        <div class="bg-black/60 p-3 rounded border border-red-900/50 font-mono text-xs">
-          <span class="text-neutral-500">ЭКИПИРОВКА:</span> Тяжёлое, экспериментальное, а в отдельных случаях — аномальное вооружение.<br />
-          <span class="text-neutral-500">РОЛЬ:</span> Стратегическое управление. Редко вступают в прямое столкновение, однако их появление в секторе означает критический уровень операции (сценарий КОД: СВИНЕЦ).
-        </div>
-      </div>
-
+    <div class="mt-12 pt-6 border-t border-neutral-800 flex flex-wrap gap-4">
+      <a href="/wso" class="font-mono text-sm text-neutral-500 hover:text-slate-300 transition-colors">Сравнить с Синдикатом WSO (ORG-002) →</a>
+      <a href="/codes" class="font-mono text-sm text-neutral-500 hover:text-red-400 transition-colors">Коды угроз (Белый / Серый) →</a>
+      <a href="/parizh-14" class="font-mono text-sm text-neutral-500 hover:text-indigo-400 transition-colors">МОГ «Париж-14» →</a>
     </div>
+
   </div>
 </Layout>

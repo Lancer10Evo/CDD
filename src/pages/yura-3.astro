@@ -1,10 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
 ---
 
 <Layout title="CCD | МОГ «Юра-3»">
 
   <div class="max-w-5xl mx-auto">
+
+
+    <DocHeader
+      complex="Т-01 / ОКРУГ РФ-СНГ"
+      zone="ВНЕШНИЙ ПЕРИМЕТР / ШЛЮЗЫ"
+      clearance="УР. 4+"
+      threatClass="Н/П (ТЯЖЁЛАЯ БРИГАДА)"
+      recipient="МОД / АДМ"
+      indexC="C-2"
+    />
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
       <div class="absolute top-0 right-0 opacity-10 pointer-events-none font-mono text-9xl font-bold text-orange-600 overflow-hidden">
@@ -71,7 +82,7 @@ import Layout from '../layouts/Layout.astro';
         <div class="bg-neutral-900/60 border border-neutral-800 p-5 rounded">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
             <div>
-              <p class="text-[10px] font-mono text-neutral-500 uppercase mb-1">Активных оперативников</p>
+              <p class="text-[10px] font-mono text-neutral-500 uppercase mb-1">Оперативников (округ РФ/СНГ)</p>
               <p class="text-2xl font-mono font-bold text-white">3 200</p>
             </div>
             <div>

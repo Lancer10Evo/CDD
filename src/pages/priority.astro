@@ -1,10 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
 ---
 
 <Layout title="База Данных | Уровни Приоритета">
 
   <div class="max-w-4xl mx-auto">
+
+    <DocHeader
+      complex="Т-01 / СЕТЬ 1–199"
+      zone="ОПЕРАТИВНЫЙ КОНТУР"
+      clearance="УР. 3+"
+      threatClass="Н/П (ТАКТИЧЕСКАЯ ШКАЛА)"
+      recipient="МОД / ОБВ-ООТ / АДМ"
+      indexC="C-1"
+    />
+
     <!-- Заголовок документа -->
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
       <div class="flex items-center gap-3 mb-4">

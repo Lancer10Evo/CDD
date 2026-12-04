@@ -1,10 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
 ---
 
 <Layout title="CCD | МОГ «Захар-1»">
   
   <div class="max-w-5xl mx-auto">
+
+
+    <DocHeader
+      complex="Т-01 / СЕТЬ 1–199"
+      zone="ЯРУС 04–05 / ЗОНЫ РАЗРЫВА"
+      clearance="УР. 4+"
+      threatClass="Н/П (МЕТРИКА / ПРОСТРАНСТВО)"
+      recipient="МОД / ИНЖ-ТЕХ"
+      indexC="C-2"
+    />
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
       <div class="absolute top-0 right-0 opacity-10 pointer-events-none font-mono text-9xl font-bold text-neutral-400 overflow-hidden">
@@ -38,7 +49,7 @@ import Layout from '../layouts/Layout.astro';
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">2. СНАРЯЖЕНИЕ</h2>
         </div>
         <ul class="list-disc list-inside space-y-2 text-sm text-neutral-400 ml-2">
-          <li>Портативные генераторы пространственных якорей</li>
+          <li>Портативные генераторы пространственных якорей и временные реперные маяки, замедляющие просадку КМЖ в зонах <a href="/sls" class="text-purple-400 hover:underline">СЛС (SYS-012)</a></li>
           <li>Лазерные и инерциальные системы измерения геометрии</li>
           <li>Специальные маркеры и «гвозди реальности»</li>
           <li>Оборудование для принудительного схлопывания аномальных объёмов</li>

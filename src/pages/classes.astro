@@ -1,10 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
 ---
 
 <Layout title="CCD | Система Классов">
 
   <div class="max-w-5xl mx-auto">
+
+    <DocHeader
+      complex="Т-01 / СЕТЬ 1–199"
+      zone="ЯРУСЫ 02–05"
+      clearance="УР. 1+"
+      threatClass="ВСЕ КЛАССЫ (01–06)"
+      recipient="НАУКА / МОД / ОБВ-ООТ"
+      indexC="C-0"
+    />
+
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
       <div class="flex items-center gap-3 mb-3 relative z-10">
         <span class="bg-red-900/50 text-red-500 border border-red-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ПРОТОКОЛ УГРОЗ</span>

@@ -1,10 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
 ---
 
 <Layout title="CCD | МОГ «Око-17»">
   
   <div class="max-w-5xl mx-auto">
+
+
+    <DocHeader
+      complex="Т-01"
+      zone="ЯРУС 03–04 / ПОЛЕ"
+      clearance="УР. 4+"
+      threatClass="Н/П (ЗРИТЕЛЬНЫЕ УГРОЗЫ)"
+      recipient="МОД / НАУКА"
+      indexC="C-2"
+    />
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
       <div class="absolute top-0 right-0 opacity-10 pointer-events-none font-mono text-9xl font-bold text-pink-600 overflow-hidden">
@@ -52,10 +63,14 @@ import Layout from '../layouts/Layout.astro';
           <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">3. ИЗВЕСТНЫЕ ОБЪЕКТЫ</h2>
         </div>
         <div class="space-y-3">
-          <div class="bg-neutral-900/50 border border-neutral-800 p-4 rounded">
-            <p class="font-mono text-sm text-pink-400">CCD-334 «Слепой коридор»</p>
+          <a href="/obj/ccd-334" class="block bg-neutral-900/50 border border-neutral-800 hover:border-pink-900/60 p-4 rounded transition-colors">
+            <p class="font-mono text-sm text-pink-400">CCD-334 «Слепой коридор» →</p>
             <p class="text-sm text-neutral-400 mt-1">Пространственная + зрительная аномалия. Совместная операция с МОГ «Захар-1». Коридор, в котором зрение полностью отказывает, а пространство искажается. МОГ «Око-17» обеспечила навигацию и извлечение персонала.</p>
-          </div>
+          </a>
+          <a href="/obj/ccd-512" class="block bg-neutral-900/50 border border-neutral-800 hover:border-rose-900/60 p-4 rounded transition-colors">
+            <p class="font-mono text-sm text-rose-400">CCD-512 «Невинная Астра» →</p>
+            <p class="text-sm text-neutral-400 mt-1">Изъятие в Саратовской области (21.08.2019) по каналам МОГ «Фурия-6». По итогам инцидента обновлён регламент: обязательное совмещение глухих визоров с изолирующими дыхательными аппаратами (СИЗОД).</p>
+          </a>
         </div>
       </section>
 

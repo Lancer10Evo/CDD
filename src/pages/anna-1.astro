@@ -1,10 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
 ---
 
 <Layout title="CCD | МОГ «Анна-1»">
 
   <div class="max-w-5xl mx-auto">
+
+
+    <DocHeader
+      complex="СЕТЬ 1–199"
+      zone="СЕКРЕТНЫЙ КОНТУР УР. 7"
+      clearance="ПРЕЗИДИУМ 1–5"
+      threatClass="Н/П (ЛИЧНАЯ ГВАРДИЯ)"
+      recipient="АДМ / УР. 7"
+      indexC="C-4"
+    />
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
       <div class="absolute top-0 right-0 opacity-10 pointer-events-none font-mono text-9xl font-bold text-neutral-500 overflow-hidden">

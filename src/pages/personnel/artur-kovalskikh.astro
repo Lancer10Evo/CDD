@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import DocHeader from '../../components/DocHeader.astro';
+---
+
+<Layout title="CCD | Личное дело: д-р Артур Ковальских («Штиль»)">
+
+  <div class="max-w-5xl mx-auto">
+
+    <DocHeader
+      complex="Т-01"
+      zone="ЯРУС 01–02 / ПОЛИГОНЫ МОД"
+      clearance="УР. 4 (ОГРАН.)"
+      threatClass="Н/П (ЛИЧНОЕ ДЕЛО)"
+      recipient="МОД / НАУКА / ОВР"
+      indexC="C-3"
+    />
+
+    <div class="mb-10 border-b border-neutral-800 pb-6 relative overflow-hidden">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-6 relative z-10">
+        <div>
+          <div class="flex items-center gap-3 mb-3 flex-wrap">
+            <span class="bg-amber-900/50 text-amber-400 border border-amber-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ЛИЧНОЕ ДЕЛО #01</span>
+            <span class="bg-red-950/40 text-red-400 border border-red-900/60 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ОСОБЫЙ КОНТРОЛЬ ОВР (УР. 5)</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-mono font-bold text-white uppercase tracking-tight">д-р Артур Ковальских</h1>
+          <p class="text-amber-400 font-mono mt-1 text-sm">Оперативный позывной: «Штиль» · 54 года (1972 г. р.)</p>
+          <p class="text-neutral-400 font-mono mt-2 text-xs max-w-2xl">
+            Старший методист тактического противодействия (Отдел Науки / прикомандирован к МОД)
+          </p>
+        </div>
+
+        <!-- Заретушированное фото ОВР -->
+        <div class="w-36 h-40 shrink-0 bg-neutral-950 border border-neutral-700 rounded flex flex-col items-center justify-center p-3 text-center font-mono">
+          <div class="w-12 h-12 rounded-full border border-dashed border-neutral-600 flex items-center justify-center text-neutral-600 text-lg mb-2">✕</div>
+          <span class="text-[9px] text-red-400/90 tracking-widest uppercase">ФОТО ЗАРЕТУШИРОВАНО</span>
+          <span class="text-[8px] text-neutral-600 mt-1">ОРДЕР WSO НА ЛИКВИДАЦИЮ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-10 text-neutral-300 font-sans leading-relaxed relative z-10">
+
+      <!-- Режим надзора -->
+      <div class="bg-red-950/15 border border-red-900/40 border-l-4 border-l-red-600 p-4 rounded font-mono text-xs text-neutral-300">
+        <strong class="text-red-400">РЕЖИМ НАДЗОРА ОВР:</strong> Особый контроль ОВР (Ур. 5). Доступ к Ярусу 06, архивам Закрытого Пакта и каналам Президиума № 1–5 закрыт. Фотографические материалы в сетевых реестрах принудительно заретушированы ОВР ввиду действующего ордера Синдиката WSO на ликвидацию.
+      </div>
+
+      <!-- Биографическая справка -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-amber-500"></div>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">1. БИОГРАФИЧЕСКАЯ СПРАВКА</h2>
+        </div>
+        <div class="space-y-4 text-justify">
+          <p>Бывший старший специалист-ликвидатор ударного крыла Синдиката WSO (профиль L-1; специализация — дистанционная нейтрализация гуманоидных аномалий и субъектов локального сдвига). Имеет старую академическую степень в области прикладной баллистики и военной токсикологии (используется как штатное прикрытие в реестрах Отдела Науки).</p>
+          <p>Весной 2020 года, отказавшись исполнить приказ о зачистке скомпрометированной закрытой биолаборатории WSO и подпав после контакта со «Срывником» (СЛС) под регламент списания в штрафной авангард «Меченые», сорвал зачистку и организовал побег совместно с <a href="/personnel/mria-kovalskikh" class="text-rose-400 hover:underline">д-ром М. Ковальских</a>. Через резидентуру <a href="/olga-19" class="text-neutral-200 hover:underline">МОГ «Ольга-19»</a> передал CCD массив внутренних протоколов WSO (включая систему классификации L-1–L-5), на основании чего принят в штат под новой фамилией.</p>
+        </div>
+      </section>
+
+      <!-- Специализация и особенности -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-purple-500"></div>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">2. СПЕЦИАЛИЗАЦИЯ И ОСОБЕННОСТИ</h2>
+        </div>
+        <ul class="space-y-3 text-sm text-neutral-300">
+          <li class="bg-neutral-900/40 border border-neutral-800 p-4 rounded">
+            <strong class="text-white block font-mono text-xs mb-1">ПРОФИЛЬ ПОДГОТОВКИ</strong>
+            Ведущий разработчик закрытой методики <a href="/sls" class="text-purple-400 hover:underline">«Протокол отсечения СЛС» (SYS-012)</a> по нейтрализации субъектов локального сдвига («Переписчиков») и полевой инструктор ударных групп МОД.
+          </li>
+          <li class="bg-neutral-900/40 border border-neutral-800 p-4 rounded">
+            <strong class="text-amber-400 block font-mono text-xs mb-1">«КОГНИТИВНАЯ ГЛУХОТА»</strong>
+            Обладает выраженной «когнитивной глухотой» (последствие нелетального контакта со срывом СЛС и длительного приёма нейростабилизаторов в период службы в WSO): аномально низкая внушаемость и отсутствие панической реакции при искажении среды. Побочный эффект — хроническая бессонница и эмоциональная уплощённость.
+          </li>
+          <li class="bg-neutral-900/40 border border-neutral-800 p-4 rounded">
+            <strong class="text-cyan-400 block font-mono text-xs mb-1">ПОЛЕВАЯ ИНСТРУМЕНТАЛЬНАЯ ДИАГНОСТИКА КМЖ</strong>
+            На службе постоянно использует двое механических часов (стандартные и эталонный камертонный хронометр) и стрелочный компас для ранней фиксации просадки коэффициента метрической жёсткости (КМЖ).
+          </li>
+        </ul>
+      </section>
+
+      <!-- Семейное положение -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-neutral-500"></div>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">3. СЕМЕЙНОЕ ПОЛОЖЕНИЕ</h2>
+        </div>
+        <div class="bg-neutral-900/50 border border-neutral-800 p-5 rounded text-sm text-neutral-300">
+          Состоит в добровольном зарегистрированном браке с <a href="/personnel/mria-kovalskikh" class="text-rose-400 hover:underline">д-ром М. Ковальских</a> с 2023 года (фактические отношения подтверждены мониторингом ОВР с 2020–2021 гг.). По заключению ОВР от 14.06.2023 союз признан подлинным, не создающим угрозы сговора и повышающим психологическую стабильность обоих сотрудников.
+        </div>
+      </section>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-neutral-800 flex flex-wrap gap-4">
+      <a href="/personnel" class="font-mono text-sm text-neutral-500 hover:text-white transition-colors">← Кадровый реестр ОВР</a>
+      <a href="/sls" class="font-mono text-sm text-neutral-500 hover:text-purple-400 transition-colors">Методичка «Протокол отсечения СЛС» (SYS-012) →</a>
+      <a href="/personnel/mria-kovalskikh" class="font-mono text-sm text-neutral-500 hover:text-rose-400 transition-colors">Личное дело д-ра М. Ковальских →</a>
+    </div>
+
+  </div>
+</Layout>

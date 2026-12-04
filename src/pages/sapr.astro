@@ -1,10 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
 ---
 
 <Layout title="База Данных | Системы САПР">
 
   <div class="max-w-4xl mx-auto">
+
+    <DocHeader
+      complex="Т-01"
+      zone="ЯРУСЫ 01–06 / ШЛЮЗЫ"
+      clearance="УР. 5+"
+      threatClass="Н/П (ИНЖЕНЕРНАЯ ЗАЩИТА)"
+      recipient="ИНЖ-ТЕХ / ОБВ-ООТ / АДМ"
+      indexC="C-3"
+    />
+
     <!-- Заголовок документа -->
     <div class="mb-12 border-b border-neutral-800 pb-6 relative">
       <div class="flex items-center gap-3 mb-4">

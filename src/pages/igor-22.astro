@@ -1,10 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
 ---
 
 <Layout title="CCD | МОГ «Игорь-22»">
   
   <div class="max-w-5xl mx-auto">
+
+
+    <DocHeader
+      complex="Т-01 / Т-47"
+      zone="ПОЛИГОНЫ СТЕРИЛИЗАЦИИ"
+      clearance="УР. 5+"
+      threatClass="Н/П (ТЕРМИЧЕСКАЯ ЗАЧИСТКА)"
+      recipient="МОД / ОБВ-ООТ"
+      indexC="C-3"
+    />
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
       <div class="absolute top-0 right-0 opacity-10 pointer-events-none font-mono text-9xl font-bold text-orange-600 overflow-hidden">

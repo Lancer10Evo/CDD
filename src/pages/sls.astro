@@ -1,0 +1,218 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
+---
+
+<Layout title="CCD | СЛС («Переписчики») и Протокол отсечения">
+
+  <div class="max-w-5xl mx-auto">
+
+    <DocHeader
+      complex="Т-01 / СЕТЬ 1–199"
+      zone="ЯРУСЫ 04–05 / ПОЛЕВЫЕ ОПЕРАЦИИ"
+      clearance="УР. 4+"
+      threatClass="ТАУМПЕР / НИМИСПЕР"
+      recipient="МОД / НАУКА / ОВР"
+      indexC="C-3"
+    />
+
+    <div class="mb-10 border-b border-neutral-800 pb-6 relative overflow-hidden">
+      <div class="absolute top-2 right-0 opacity-[0.07] pointer-events-none select-none font-mono text-6xl sm:text-8xl font-bold text-purple-500 leading-none">
+        КМЖ
+      </div>
+      <div class="flex items-center gap-3 mb-3 relative z-10 flex-wrap">
+        <span class="bg-purple-900/50 text-purple-300 border border-purple-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded animate-pulse">ТАКТИЧЕСКАЯ МЕТОДИКА</span>
+        <span class="bg-neutral-800 text-neutral-400 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">SYS-012</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10 pr-24 sm:pr-44">
+        Субъекты локального сдвига (СЛС)
+      </h1>
+      <p class="text-neutral-500 font-mono mt-2 text-sm max-w-2xl relative z-10">
+        Физика коэффициента метрической жёсткости (КМЖ), стадии онтологического выгорания и закрытый «Протокол отсечения СЛС» под редакцией д-ра Артура Ковальских («Штиля»).
+      </p>
+    </div>
+
+    <div class="space-y-12 text-neutral-300 font-sans leading-relaxed relative z-10">
+
+      <!-- 1. Терминология -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-purple-500"></div>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">1. Ведомственная терминология</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
+          <div class="bg-neutral-900/50 border border-neutral-800 p-4 rounded">
+            <span class="text-purple-400 font-bold block mb-1">ОФИЦИАЛЬНО (CCD)</span>
+            <p class="text-neutral-200 font-sans text-sm"><strong>Субъект локального сдвига (СЛС)</strong> / Онто-деформатор — живой носитель аномалии, способный перестраивать локальные физические константы.</p>
+          </div>
+          <div class="bg-neutral-900/50 border border-neutral-800 p-4 rounded">
+            <span class="text-amber-400 font-bold block mb-1">ПОЛЕВОЙ ЖАРГОН МОГ</span>
+            <p class="text-neutral-200 font-sans text-sm"><strong>«Переписчики»</strong> или <strong>«Дикторы»</strong> — за способность переписывать геометрию и материю в пределах своего восприятия.</p>
+          </div>
+          <div class="bg-slate-900/40 border border-slate-700/70 p-4 rounded">
+            <span class="text-red-400 font-bold block mb-1">МАРКИРОВКА WSO</span>
+            <p class="text-neutral-200 font-sans text-sm">Цель типа <strong>ВЕКТОР-П / М</strong> (жаргон — <strong>«Срывник»</strong>). Абсолютный приоритет на немедленную ликвидацию снайпером L-1 до осознания субъектом угрозы.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Физика явления: КМЖ -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-cyan-500"></div>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">2. Физика явления: Коэффициент метрической жёсткости (КМЖ)</h2>
+        </div>
+
+        <div class="bg-neutral-900/40 border border-neutral-800 p-6 rounded space-y-4">
+          <p class="text-sm text-neutral-300 text-justify">
+            <strong>Коэффициент метрической жёсткости (КМЖ)</strong> — приборно измеряемая величина устойчивости локальных физических констант (геометрии пространства, скорости радиоактивного распада, термодинамического равновесия и хода эталонных осцилляторов).
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-xs">
+            <div class="bg-black/70 border border-emerald-900/50 p-3.5 rounded">
+              <span class="text-emerald-400 font-bold text-base block">КМЖ = 1,00</span>
+              <span class="text-neutral-400 font-sans block mt-1">Базовая норма. Стабильные физические законы; аномальные искажения отсутствуют.</span>
+            </div>
+            <div class="bg-black/70 border border-amber-900/50 p-3.5 rounded">
+              <span class="text-amber-400 font-bold text-base block">КМЖ = 0,70 → 0,40</span>
+              <span class="text-neutral-400 font-sans block mt-1">Зона активного СЛС. Законы физики «размягчаются», среда начинает подстраиваться под сознание субъекта.</span>
+            </div>
+            <div class="bg-black/70 border border-purple-800/70 p-3.5 rounded">
+              <span class="text-purple-400 font-bold text-base block">КМЖ ≤ 0,20</span>
+              <span class="text-neutral-400 font-sans block mt-1">Критический провал метрики. Неуправляемый срыв, переход сектора в «Код: Пурпурный».</span>
+            </div>
+          </div>
+
+          <div class="bg-cyan-950/20 border border-cyan-900/50 p-4 rounded font-mono text-xs text-cyan-200/90">
+            <strong class="text-cyan-400">ТАКТИЧЕСКИЙ ПРИЗНАК РАННЕЙ ДЕТЕКЦИИ:</strong> первыми на просадку КМЖ реагируют не глаза оперативников, а <strong>механические приборы, эталонные часы и кварцевые генераторы</strong> (рассинхронизация хода, срыв стрелочного компаса). Это даёт группам ранний детектор СЛС ещё до появления визуальных искажений.
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Четыре стадии и «Онтологическое выгорание» -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-amber-500"></div>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">3. Четыре стадии и «Онтологическое выгорание»</h2>
+        </div>
+
+        <p class="text-sm text-neutral-400 mb-5">
+          Способность переписывать реальность не является безграничной — каждый сдвиг разрушает нейрокогнитивный каркас самого носителя и неизбежно ведёт к необратимому онтологическому выгоранию:
+        </p>
+
+        <div class="space-y-3">
+          <div class="bg-neutral-900/40 border border-neutral-800 border-l-4 border-l-neutral-400 p-4 rounded">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
+              <h3 class="font-mono font-bold text-neutral-200">СТАДИЯ I — ЛАТЕНТНАЯ («ВЕЗЕНИЕ»)</h3>
+              <span class="text-[10px] font-mono text-neutral-400 border border-neutral-700 px-2 py-0.5 rounded">КМЖ: 0,95 – 0,85</span>
+            </div>
+            <p class="text-sm text-neutral-400">Субъект не осознаёт собственной аномалии. Фиксируются мелкие статистические отклонения в его пользу: случайные пули идут мимо, тяжёлые заболевания отступают, аппаратура отказывает в критический момент.</p>
+          </div>
+
+          <div class="bg-amber-950/10 border border-amber-900/40 border-l-4 border-l-amber-500 p-4 rounded">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
+              <h3 class="font-mono font-bold text-amber-400">СТАДИЯ II — ОСОЗНАННАЯ («КОРРЕКЦИЯ»)</h3>
+              <span class="text-[10px] font-mono text-amber-400 border border-amber-900/50 px-2 py-0.5 rounded">КМЖ: 0,80 – 0,45</span>
+            </div>
+            <p class="text-sm text-neutral-300">Субъект начинает целенаправленно менять материю и геометрию, но строго в пределах своего <strong>когнитивного горизонта</strong> — он способен воздействовать лишь на то, что видит, слышит или отчётливо осознаёт в данный момент.</p>
+          </div>
+
+          <div class="bg-red-950/15 border border-red-900/50 border-l-4 border-l-red-600 p-4 rounded">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
+              <h3 class="font-mono font-bold text-red-400">СТАДИЯ III — РАСПАД ЯКОРЯ («СИНДРОМ ДЕМИУРГА»)</h3>
+              <span class="text-[10px] font-mono text-red-400 border border-red-900/60 px-2 py-0.5 rounded">КМЖ: 0,45 – 0,20</span>
+            </div>
+            <p class="text-sm text-neutral-300">Мозг субъекта теряет границу между собственным восприятием и базовой реальностью. Контроль утрачивается: любая вспышка паники, боли или кошмара мгновенно материализуется в окружающем пространстве.</p>
+          </div>
+
+          <div class="bg-purple-950/25 border border-purple-800/60 border-l-4 border-l-purple-500 p-4 rounded">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
+              <h3 class="font-mono font-bold text-purple-300">СТАДИЯ IV — КРИТИЧЕСКИЙ СРЫВ</h3>
+              <span class="text-[10px] font-mono text-purple-300 border border-purple-700 px-2 py-0.5 rounded bg-purple-950/50">КМЖ &lt; 0,20 · КОД: ПУРПУРНЫЙ</span>
+            </div>
+            <p class="text-sm text-purple-100/90">Личность носителя окончательно выгорает. На месте субъекта остаётся неконтролируемая зона <a href="/codes" class="text-purple-300 underline">«Кода: Пурпурный»</a> — устойчивый пространственный разрыв, требующий полной изоляции либо воздушной работы звена <a href="/arsenal" class="text-cyan-400 hover:underline">Су-47 «Беркут»</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Сдерживание и ограничения -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-blue-500"></div>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">4. Инженерное сдерживание и полевая реальность</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded space-y-2">
+            <span class="text-[10px] font-mono text-purple-400 block">СТАЦИОНАРНЫЙ КОНТУР</span>
+            <h3 class="font-mono font-bold text-white text-sm uppercase">Стабилизаторы Яруса 06</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">
+              Евклидовы стабилизаторы реальности (<a href="/sapr" class="text-purple-400 hover:underline">САПР-7</a>) — не карманные устройства, а массивные энергоёмкие установки, жёстко запитанные от главного реактора Яруса 06; они принудительно возвращают КМЖ к 1,00 внутри камер ЗТС.
+            </p>
+          </div>
+
+          <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded space-y-2">
+            <span class="text-[10px] font-mono text-amber-400 block">ПОЛЕВЫЕ ОПЕРАЦИИ</span>
+            <h3 class="font-mono font-bold text-white text-sm uppercase">Без «карманных анти-богов»</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">
+              Переносных подавителей СЛС не существует. <a href="/zakhar-1" class="text-neutral-200 hover:underline">МОГ «Захар-1»</a> выставляет временные реперные маяки, лишь замедляющие просадку КМЖ; <a href="/rudolf-5" class="text-purple-400 hover:underline">МОГ «Рудольф-5»</a> сбивает фокус внимания цели. Основной метод — скрытая нейтрализация (седат или снайпер) строго вне когнитивного горизонта.
+            </p>
+          </div>
+
+          <div class="bg-neutral-900/40 border border-neutral-800 p-5 rounded space-y-2">
+            <span class="text-[10px] font-mono text-cyan-400 block">ОГРАНИЧЕНИЕ СПЛАВА М-47</span>
+            <h3 class="font-mono font-bold text-white text-sm uppercase">Лимит в 1 тонну</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">
+              Аномальный сплав М-47 экранирует сдвиги КМЖ, однако весь невосполнимый запас в 1 000 кг израсходован на 12 бортов <a href="/arsenal" class="text-cyan-400 hover:underline">Су-47 «Беркут»</a>. Массовой пехотной брони из М-47 нет — СЛС остаётся смертельно опасной целью для любой группы.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Закрытая методичка «Штиля» — Протокол отсечения СЛС (Part 7.4) -->
+      <section class="bg-red-950/15 border border-red-800/60 p-6 rounded relative overflow-hidden space-y-5">
+        <div class="absolute top-0 left-0 w-1 h-full bg-red-600 shadow-[0_0_15px_rgba(220,38,38,0.8)]"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-red-900/40 pb-4">
+          <div>
+            <span class="text-[10px] font-mono text-red-400 uppercase tracking-widest block">ЗАКРЫТАЯ МЕТОДИЧКА МОД · ПРИЛОЖЕНИЕ К SYS-012</span>
+            <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider mt-1">5. «Протокол отсечения СЛС»</h2>
+          </div>
+          <a href="/personnel/artur-kovalskikh" class="text-[10px] font-mono text-amber-300 bg-amber-950/40 border border-amber-800/60 px-2.5 py-1 rounded hover:border-amber-500 transition-colors">
+            АВТОР: Д-Р А. КОВАЛЬСКИХ («ШТИЛЬ») →
+          </a>
+        </div>
+
+        <p class="text-xs font-mono text-neutral-400">
+          Утверждено Командованием МОД (Ур. 6) для обязательного инструктажа командиров ударных звеньев. Три правила, нарушение любого из которых приравнивается к потере группы:
+        </p>
+
+        <div class="space-y-4">
+          <blockquote class="bg-black/75 border-l-4 border-red-600 p-4 rounded text-sm text-neutral-200 leading-relaxed">
+            <span class="font-mono text-xs font-bold text-red-400 block mb-1">ПРАВИЛО I · ЗАПРЕТ НА ВЕРБАЛЬНЫЙ КОНТАКТ</span>
+            «Не вступай в диалог с Переписчиком. Пока он объясняет тебе, почему он бог, он закрепляет свою картину мира. Стреляй до того, как он поймёт, что ты в комнате.»
+          </blockquote>
+
+          <blockquote class="bg-black/75 border-l-4 border-amber-500 p-4 rounded text-sm text-neutral-200 leading-relaxed">
+            <span class="font-mono text-xs font-bold text-amber-400 block mb-1">ПРАВИЛО II · РАЗРЫВ КОГНИТИВНОГО ГОРИЗОНТА</span>
+            «Если ты видишь, как стены плавятся — ты уже опоздал и находишься внутри его горизонта. Не пытайся его перестрелять: рви дистанцию и вызывай артиллерию или группу с маяками „Захара-1“.»
+          </blockquote>
+
+          <blockquote class="bg-black/75 border-l-4 border-purple-500 p-4 rounded text-sm text-neutral-200 leading-relaxed">
+            <span class="font-mono text-xs font-bold text-purple-400 block mb-1">ПРАВИЛО III · БЕЗУСЛОВНАЯ ЛИКВИДАЦИЯ СТАДИИ III</span>
+            «Стадия III не подлежит захвату. Как бы Отдел Науки ни просил доставить образец живым — в момент распада личности перед тобой уже не человек, а неразорвавшийся заряд „Кода: Пурпурный“.»
+          </blockquote>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-neutral-800 flex flex-wrap gap-4">
+      <a href="/personnel/artur-kovalskikh" class="font-mono text-sm text-neutral-500 hover:text-amber-400 transition-colors">Личное дело д-ра А. Ковальских («Штиля») →</a>
+      <a href="/zakhar-1" class="font-mono text-sm text-neutral-500 hover:text-neutral-200 transition-colors">МОГ «Захар-1» →</a>
+      <a href="/arsenal" class="font-mono text-sm text-neutral-500 hover:text-cyan-400 transition-colors">Сплав М-47 и Су-47 «Беркут» →</a>
+    </div>
+
+  </div>
+</Layout>

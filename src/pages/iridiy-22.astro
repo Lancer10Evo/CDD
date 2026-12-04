@@ -1,10 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
 ---
 
 <Layout title="CCD | МОГ «Иридий-22»">
 
   <div class="max-w-5xl mx-auto">
+
+
+    <DocHeader
+      complex="Т-01 / РЕЗЕРВ УР. 7"
+      zone="ЯРУС 05–06 / ЭКСТРЕННЫЙ ВВОД"
+      clearance="ПРЕЗИДИУМ 1–5"
+      threatClass="Н/П (ЭКСПЕРИМЕНТАЛЬНАЯ МОГ)"
+      recipient="МОД / АДМ"
+      indexC="C-4"
+    />
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
       <div class="absolute top-0 right-0 opacity-10 pointer-events-none font-mono text-9xl font-bold text-purple-600 overflow-hidden">

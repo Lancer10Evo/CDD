@@ -1,0 +1,113 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import DocHeader from '../../components/DocHeader.astro';
+---
+
+<Layout title="CCD | Личное дело: д-р Мрия Ковальских">
+
+  <div class="max-w-5xl mx-auto">
+
+    <DocHeader
+      complex="Т-01"
+      zone="ЯРУС 02 / ЛАБОРАТОРНЫЙ ЯРУС"
+      clearance="УР. 4 (ОГРАН.)"
+      threatClass="Н/П (ЛИЧНОЕ ДЕЛО)"
+      recipient="НАУКА / ПРОСВЕЩЕНИЕ / ОВР"
+      indexC="C-3"
+    />
+
+    <div class="mb-10 border-b border-neutral-800 pb-6 relative overflow-hidden">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-6 relative z-10">
+        <div>
+          <div class="flex items-center gap-3 mb-3 flex-wrap">
+            <span class="bg-rose-900/50 text-rose-300 border border-rose-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ЛИЧНОЕ ДЕЛО #02</span>
+            <span class="bg-red-950/40 text-red-400 border border-red-900/60 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ОСОБЫЙ КОНТРОЛЬ ОВР (УР. 5)</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-mono font-bold text-white uppercase tracking-tight">д-р Мрия Ковальских</h1>
+          <p class="text-rose-400 font-mono mt-1 text-sm">35 лет (1991 г. р.) · Сектор биохимии и нейроаномалий</p>
+          <p class="text-neutral-400 font-mono mt-2 text-xs max-w-2xl">
+            Старший научный сотрудник Отдела Науки (Ярус 02 комплекса «Территория-1»)
+          </p>
+        </div>
+
+        <div class="w-36 h-40 shrink-0 bg-neutral-950 border border-neutral-700 rounded flex flex-col items-center justify-center p-3 text-center font-mono">
+          <div class="w-12 h-12 rounded-full border border-dashed border-neutral-600 flex items-center justify-center text-neutral-600 text-lg mb-2">✕</div>
+          <span class="text-[9px] text-amber-400/90 tracking-widest uppercase">ОГРАНИЧЕННЫЙ КОНТУР</span>
+          <span class="text-[8px] text-neutral-600 mt-1">ПРОТОКОЛ ЗАЩИТЫ ПЕРЕБЕЖЧИКОВ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-10 text-neutral-300 font-sans leading-relaxed relative z-10">
+
+      <!-- Режим надзора -->
+      <div class="bg-red-950/15 border border-red-900/40 border-l-4 border-l-red-600 p-4 rounded font-mono text-xs text-neutral-300">
+        <strong class="text-red-400">РЕЖИМ НАДЗОРА ОВР:</strong> Особый контроль ОВР (Ур. 5). Запрет на несопровождаемый выезд за пределы «Территории-1» и доступ к архивам Ур. 5+. Сведения о ранних прототипах из лаборатории WSO отнесены к спецфонду Ур. 6+.
+      </div>
+
+      <!-- Биографическая справка -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-rose-500"></div>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">1. БИОГРАФИЧЕСКАЯ СПРАВКА</h2>
+        </div>
+        <div class="space-y-4 text-justify">
+          <p>Биохимик, специалист по летучим нейроактивным соединениям и микроинженерии органических тканей. В 2017–2020 гг. работала в закрытом теневом подразделении при верхушке Синдиката WSO (биолаборатория отдела «Трофей» Интендантства «Арсенал»), занимавшемся негласной адаптацией аномальной органики под диверсионные задачи.</p>
+          <p>Весной 2020 года эвакуирована из ликвидируемой лаборатории WSO <a href="/personnel/artur-kovalskikh" class="text-amber-400 hover:underline">д-ром А. Ковальских</a>, добровольно перешла на сторону CCD и прошла полный цикл фильтрации ОВР. В обмен на амнистию передала документацию по ряду засекреченных разработок Синдиката (материалы отнесены к спецфонду Ур. 6+).</p>
+        </div>
+      </section>
+
+      <!-- Специализация и особенности -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-blue-500"></div>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">2. СПЕЦИАЛИЗАЦИЯ И ОСОБЕННОСТИ</h2>
+        </div>
+        <ul class="space-y-3 text-sm text-neutral-300">
+          <li class="bg-neutral-900/40 border border-neutral-800 p-4 rounded">
+            <strong class="text-green-400 block font-mono text-xs mb-1">ХИМБИОЗАЩИТА И КОНТРМЕРЫ</strong>
+            Разработка средств химико-биологической защиты, протоколов деконтаминации и контрмер против нелетальных и когнитивных биоаномалий (консультирует <a href="/denis-13" class="text-green-400 hover:underline">МОГ «Денис-13»</a> и <a href="/oko-17" class="text-pink-400 hover:underline">МОГ «Око-17»</a>).
+          </li>
+          <li class="bg-neutral-900/40 border border-neutral-800 p-4 rounded">
+            <strong class="text-amber-400 block font-mono text-xs mb-1">АМНЕЗИАКИ И АНАЛИЗ ТРОФЕЕВ WSO</strong>
+            Участвует в модернизации формул <a href="/amnestics" class="text-amber-400 hover:underline">амнезиаков</a> совместно с Отделом Просвещения и лабораторном анализе трофейных спецбоеприпасов Синдиката WSO.
+          </li>
+          <li class="bg-neutral-900/40 border border-neutral-800 p-4 rounded">
+            <strong class="text-neutral-200 block font-mono text-xs mb-1">ПСИХОЛОГИЧЕСКИЙ ПРОФИЛЬ ОВР</strong>
+            По психологической оценке ОВР отличается холодным прагматизмом, высокой стрессоустойчивостью и жёстким отторжением прежних методов Синдиката.
+          </li>
+        </ul>
+      </section>
+
+      <!-- Закрытая вставка ОВР Ур. 6+ (связка с CCD-512) -->
+      <section class="bg-red-950/20 border border-red-900/50 p-5 rounded font-mono text-xs space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-red-900/40 pb-2">
+          <span class="text-red-400 font-bold">ЗАКРЫТАЯ ВСТАВКА СПЕЦФОНДА ОВР [ДОПУСК: УР. 6+]</span>
+          <span class="text-red-300 border border-red-800 px-1.5 py-0.5 rounded bg-red-950/40">ГРИФ: C-3</span>
+        </div>
+        <p class="text-neutral-300 font-sans text-sm leading-relaxed">
+          В ходе фильтрации 04.2020 установлена прямая причастность сотрудницы в период службы в закрытой биолаборатории WSO к разработке прототипа <a href="/obj/ccd-512" class="text-rose-400 hover:underline">CCD-512 («Невинная Астра»)</a> (метка «Dr.Mria» на стебле). В соответствии с условиями амнистии доступ к материалам связки закрыт для персонала Яруса 03 и личного состава МОГ «Око-17».
+        </p>
+      </section>
+
+      <!-- Семейное положение -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-neutral-500"></div>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">3. СЕМЕЙНОЕ ПОЛОЖЕНИЕ</h2>
+        </div>
+        <div class="bg-neutral-900/50 border border-neutral-800 p-5 rounded text-sm text-neutral-300">
+          Состоит в добровольном зарегистрированном браке с <a href="/personnel/artur-kovalskikh" class="text-amber-400 hover:underline">д-ром А. Ковальских</a> с 2023 года. По заключению ОВР от 14.06.2023 брак признан подлинным, не создающим угрозы сговора и повышающим психологическую устойчивость обоих сотрудников в условиях закрытого объекта.
+        </div>
+      </section>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-neutral-800 flex flex-wrap gap-4">
+      <a href="/personnel" class="font-mono text-sm text-neutral-500 hover:text-white transition-colors">← Кадровый реестр ОВР</a>
+      <a href="/personnel/artur-kovalskikh" class="font-mono text-sm text-neutral-500 hover:text-amber-400 transition-colors">Личное дело д-ра А. Ковальских →</a>
+      <a href="/obj/ccd-512" class="font-mono text-sm text-neutral-500 hover:text-rose-400 transition-colors">Досье CCD-512 →</a>
+    </div>
+
+  </div>
+</Layout>

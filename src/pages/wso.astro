@@ -1,10 +1,22 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
+import WsoHeader from '../components/WsoHeader.astro';
 ---
 
 <Layout title="База Данных | Синдикат WSO">
 
   <div class="max-w-5xl mx-auto">
+
+    <DocHeader
+      complex="СЕТЬ 1–199"
+      zone="ВНЕШНИЙ КОНТУР / ТВД"
+      clearance="УР. 4+"
+      threatClass="Н/П (ВРАЖДЕБНАЯ СТРУКТУРА)"
+      recipient="ОВР / МОД / АДМ"
+      indexC="C-3"
+    />
+
     <!-- Заголовок документа -->
     <div class="mb-10 border-b border-slate-700/50 pb-6 relative overflow-hidden">
       <div class="absolute top-0 right-0 opacity-[0.06] pointer-events-none select-none font-mono text-8xl sm:text-9xl font-bold text-slate-400 leading-none">
@@ -129,7 +141,7 @@ import Layout from '../layouts/Layout.astro';
               Собственный ВПК, обеспечивающий подразделения спецбоеприпасами, модифицированным вооружением и авиаплатформами.
             </p>
             <div class="bg-purple-950/25 border border-purple-800/50 p-2.5 rounded font-mono text-[11px] text-purple-200/90">
-              <strong class="text-purple-400">СЕКРЕТНАЯ ВСТАВКА ОВР — ОТДЕЛ «ТРОФЕЙ»:</strong> главное лицемерие Синдиката. Внутри верхушки «Арсенала» действует строго засекреченная группа, которая вопреки публичной Догме II тайно изымает уцелевшие обломки аномалий для создания экспериментального оружия против CCD. Линейным бойцам WSO о существовании «Трофея» неизвестно.
+              <strong class="text-purple-400">СЕКРЕТНАЯ ВСТАВКА ОВР — ОТДЕЛ «ТРОФЕЙ»:</strong> главное лицемерие Синдиката. Внутри верхушки «Арсенала» действует строго засекреченная группа (включая закрытую биолабораторию), которая вопреки публичной Догме II тайно изымает обломки и органику аномалий для создания диверсионного оружия против CCD (см. материалы спецфонда по <a href="/obj/ccd-512" class="text-rose-400 hover:underline">CCD-512</a> и перебегу <a href="/personnel/mria-kovalskikh" class="text-rose-300 hover:underline">д-ра М. Ковальских</a>). Линейным бойцам WSO о существовании «Трофея» неизвестно.
             </div>
           </div>
         </div>
@@ -201,7 +213,7 @@ import Layout from '../layouts/Layout.astro';
               <span class="text-slate-300 font-bold bg-slate-800/80 border border-slate-600 px-2 py-0.5 rounded shrink-0 w-24 text-center">L-1</span>
               <div class="flex-grow">
                 <span class="text-white font-semibold block">Точечные / гуманоидные цели</span>
-                <span class="text-neutral-400 font-sans">Снайперы-одиночки с высокоточными болтовыми винтовками (платформа SSG) — бесшумная ликвидация цели с одного выстрела.</span>
+                <span class="text-neutral-400 font-sans">Снайперы-одиночки с высокоточными болтовыми винтовками (платформа SSG) — бесшумная ликвидация гуманоидных целей и <a href="/sls" class="text-purple-400 hover:underline">«Срывников» (СЛС)</a> с одного выстрела до осознания угрозы.</span>
               </div>
             </div>
             <div class="bg-black/70 border border-neutral-800 p-3 rounded flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
@@ -395,20 +407,57 @@ import Layout from '../layouts/Layout.astro';
         </div>
       </section>
 
-      <!-- 9. Перехваченные боевые рапорты WSO по объектам из базы CCD (Часть 2.5) -->
+      <!-- 9. Асимметричная шапка перехватов WSO (Форма-W6) и шкала Cleanse -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-slate-500"></div>
+          <h2 class="text-xl font-mono font-bold text-white uppercase tracking-wider">9. Служебная маркировка WSO (Форма-W6 и статус зачистки C)</h2>
+        </div>
+        <p class="text-sm text-neutral-400 mb-4 leading-relaxed">
+          В отличие от 6-польных бланков CCD, где индекс <strong class="text-neutral-200">C (Classified)</strong> задаёт режим секретности файла, в 6-польных боевых сводках WSO графа <strong class="text-slate-200">СТАТУС C (Cleanse)</strong> фиксирует текущий статус ликвидации цели:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 font-mono text-xs mb-2">
+          <div class="bg-black/70 border border-amber-900/50 p-3 rounded">
+            <span class="text-amber-300 font-bold block mb-1">C-0 · АКТИВНА</span>
+            <span class="text-neutral-400 font-sans">Цель обнаружена, развёртывание сил.</span>
+          </div>
+          <div class="bg-black/70 border border-red-900/60 p-3 rounded">
+            <span class="text-red-400 font-bold block mb-1">C-1 · КОНТАКТ</span>
+            <span class="text-neutral-400 font-sans">Идёт огневой бой или разведка «Мечеными».</span>
+          </div>
+          <div class="bg-black/70 border border-emerald-900/60 p-3 rounded">
+            <span class="text-emerald-300 font-bold block mb-1">C-2 · ЗАЧИЩЕНО</span>
+            <span class="text-neutral-400 font-sans">Объект и все свидетели ликвидированы.</span>
+          </div>
+          <div class="bg-black/70 border border-cyan-900/60 p-3 rounded">
+            <span class="text-cyan-300 font-bold block mb-1">C-X · ПЕРЕХВАТ CCD</span>
+            <span class="text-neutral-400 font-sans">Операция сорвана, объект изъят силами CCD.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Перехваченные боевые рапорты WSO по объектам из базы CCD -->
       <section>
         <div class="flex items-center gap-3 mb-4">
           <div class="w-8 h-px bg-red-500"></div>
-          <h2 class="text-xl font-mono font-bold text-white uppercase tracking-wider">9. Перехваченные боевые рапорты WSO (приложение ОВР)</h2>
+          <h2 class="text-xl font-mono font-bold text-white uppercase tracking-wider">10. Перехваченные боевые рапорты WSO (приложение ОВР)</h2>
         </div>
         <p class="text-sm text-neutral-400 mb-4">
-          Два дешифрованных донесения Синдиката по инцидентам, уже зафиксированным в базе CCD — для сопоставления тактики «ликвидаторов» и «содержателей»:
+          Два дешифрованных донесения Синдиката в штатной 6-польной форме WSO по инцидентам, зафиксированным в базе CCD — для сопоставления тактики «ликвидаторов» и «содержателей»:
         </p>
 
-        <div class="space-y-4 font-mono text-xs">
+        <div class="space-y-5 font-mono text-xs">
 
           <!-- Рапорт 1: CCD-156 -->
           <div class="bg-neutral-950 border border-neutral-800 border-l-4 border-l-green-600 p-5 rounded space-y-2.5">
+            <WsoHeader
+              node="УЗЕЛ-ВОСТОК (КАМЧАТКА)"
+              square="КВ-53N / КАМЧАТСКИЙ ТВД"
+              category="КОМСОСТАВ"
+              strikeCode="ВЕКТОР-Б / L-3 / Z-1"
+              directorate="МОЛОТ / СКАЛЬПЕЛЬ"
+              statusC="C-X"
+            />
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800 pb-2">
               <span class="text-green-400 font-bold">ПЕРЕХВАТ #W-156-К · ЦЕЛЬ: WTE-0156 / ВЕКТОР-Б / L-3 / Z-1</span>
               <span class="text-neutral-500">СООТВЕТСТВИЕ В БАЗЕ CCD: <a href="/obj/ccd-156" class="text-green-400 hover:underline">CCD-156 «Чёрная плесень»</a></span>
@@ -424,6 +473,14 @@ import Layout from '../layouts/Layout.astro';
 
           <!-- Рапорт 2: CCD-231 -->
           <div class="bg-neutral-950 border border-neutral-800 border-l-4 border-l-blue-500 p-5 rounded space-y-2.5">
+            <WsoHeader
+              node="СЕКТОР-АРКТИКА"
+              square="74°N / КАРСКИЙ"
+              category="КОМСОСТАВ"
+              strikeCode="ВЕКТОР-П / L-4 / Z-2"
+              directorate="МОЛОТ / ПЕПЕЛ"
+              statusC="C-1"
+            />
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800 pb-2">
               <span class="text-blue-400 font-bold">ПЕРЕХВАТ #W-231-А · ЦЕЛЬ: WTE-0231 / ВЕКТОР-П / L-4 → L-5 / Z-2</span>
               <span class="text-neutral-500">СООТВЕТСТВИЕ В БАЗЕ CCD: <a href="/daniil-17" class="text-blue-400 hover:underline">CCD-231 «Чёрный Столб»</a></span>

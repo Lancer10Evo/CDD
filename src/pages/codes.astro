@@ -1,10 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
 ---
 
 <Layout title="База Данных | Коды Угроз">
 
   <div class="max-w-6xl mx-auto">
+
+    <DocHeader
+      complex="Т-01"
+      zone="ВНУТРЕННЯЯ СВЯЗЬ ЯРУСОВ"
+      clearance="УР. 2+"
+      threatClass="ВСЕ КОДЫ УГРОЗ"
+      recipient="ОБВ-ООТ / МОД / ВСЕ ОТДЕЛЫ"
+      indexC="C-1"
+    />
+
     <!-- Заголовок документа -->
     <div class="mb-10 border-b border-neutral-800 pb-6">
       <div class="flex items-center gap-3 mb-4">
@@ -133,7 +144,7 @@ import Layout from '../layouts/Layout.astro';
         <div class="mt-auto space-y-2 font-mono text-xs">
           <div class="bg-black/50 p-2 rounded border border-neutral-800">
             <span class="text-neutral-500 block text-[10px] mb-1">УКАЗАНИЯ:</span>
-            <span class="text-neutral-400">Блокировка архивов и серверных. Разрешено применение летального оружия.</span>
+            <span class="text-neutral-400">Блокировка архивов и серверных. Открытие огня на поражение без предупреждения; отражение штурма всеми штатными средствами.</span>
           </div>
           <div class="bg-black/50 p-2 rounded border border-neutral-800">
             <span class="text-white/70 block text-[10px] mb-1">НАЗНАЧЕННЫЕ СИЛЫ:</span>
@@ -146,7 +157,7 @@ import Layout from '../layouts/Layout.astro';
       <div class="bg-neutral-900/30 border border-neutral-600/50 p-5 rounded relative flex flex-col">
         <div class="absolute left-0 top-0 w-1 h-full bg-neutral-500"></div>
         <h2 class="text-xl font-mono font-bold text-neutral-400 mb-2">КОД: СЕРЫЙ</h2>
-        <p class="text-sm text-neutral-300 mb-4 min-h-[60px]">Внутренний мятеж или саботаж (измена среди командного состава, диверсия на узлах управления).</p>
+        <p class="text-sm text-neutral-300 mb-4 min-h-[60px]">Внутренний мятеж или саботаж (измена среди командного состава, диверсия на узлах управления, вскрытие ячеек «Кротов» ФИХ).</p>
         <div class="mt-auto space-y-2 font-mono text-xs">
           <div class="bg-black/50 p-2 rounded border border-neutral-700">
             <span class="text-neutral-500 block text-[10px] mb-1">УКАЗАНИЯ:</span>
@@ -163,7 +174,7 @@ import Layout from '../layouts/Layout.astro';
       <div class="bg-purple-950/10 border border-purple-900/30 p-5 rounded relative flex flex-col">
         <div class="absolute left-0 top-0 w-1 h-full bg-purple-500"></div>
         <h2 class="text-xl font-mono font-bold text-purple-400 mb-2">КОД: ПУРПУРНЫЙ</h2>
-        <p class="text-sm text-neutral-300 mb-4 min-h-[60px]">Экстрамерная угроза (искривление геометрии, пространственные разрывы и метрические аномалии).</p>
+        <p class="text-sm text-neutral-300 mb-4 min-h-[60px]">Экстрамерная угроза (искривление геометрии, пространственные разрывы, критический срыв <a href="/sls" class="text-purple-300 hover:underline">СЛС Стадии IV</a> и провал КМЖ).</p>
         <div class="mt-auto space-y-2 font-mono text-xs">
           <div class="bg-black/50 p-2 rounded border border-neutral-800">
             <span class="text-neutral-500 block text-[10px] mb-1">УКАЗАНИЯ:</span>

@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
+---
+
+<Layout title="CCD | Личные дела спецконтингента">
+
+  <div class="max-w-5xl mx-auto">
+
+    <DocHeader
+      complex="Т-01"
+      zone="ЯРУСЫ 01–02 / КОНТУР ОВР"
+      clearance="УР. 4+ (ОСОБЫЙ КОНТРОЛЬ ОВР)"
+      threatClass="Н/П (КАДРОВЫЙ РЕЕСТР)"
+      recipient="ОВР / АДМ / МОД / НАУКА"
+      indexC="C-3"
+    />
+
+    <div class="mb-10 border-b border-neutral-800 pb-6 relative overflow-hidden">
+      <div class="absolute top-0 right-0 opacity-[0.06] pointer-events-none select-none font-mono text-8xl sm:text-9xl font-bold text-amber-500 leading-none">
+        ОВР
+      </div>
+      <div class="flex items-center gap-3 mb-3 relative z-10 flex-wrap">
+        <span class="bg-amber-900/50 text-amber-400 border border-amber-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">КАДРОВЫЙ СПЕЦРЕЕСТР ОВР</span>
+        <span class="bg-neutral-800 text-neutral-400 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">SYS-PER</span>
+      </div>
+      <h1 class="text-4xl font-mono font-bold text-white uppercase tracking-tight relative z-10">Личные дела ключевых специалистов</h1>
+      <p class="text-neutral-500 font-mono mt-2 text-sm max-w-3xl relative z-10">
+        Сотрудники Отдела Науки и МОД с особым режимом надзора Отдела внутренней разведки (Ур. 5). Досье синхронизированы по состоянию на 2026 год.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10 relative z-10">
+
+      <!-- Карточка 1: д-р Артур Ковальских -->
+      <a href="/personnel/artur-kovalskikh" class="block bg-neutral-900/40 border border-neutral-800 hover:border-amber-700/70 p-6 rounded transition-all group relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-amber-500"></div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="font-mono text-xs text-amber-400 border border-amber-900/60 bg-amber-950/30 px-2 py-0.5 rounded">ПОЗЫВНОЙ: «ШТИЛЬ»</span>
+          <span class="font-mono text-[10px] text-neutral-500">УР. 4 (ОГРАН.) · C-3</span>
+        </div>
+        <h2 class="text-2xl font-mono font-bold text-white group-hover:text-amber-300 transition-colors mb-1">д-р Артур Ковальских</h2>
+        <p class="text-xs font-mono text-neutral-500 mb-3">54 года (1972 г. р.) · Старший методист тактического противодействия (Отдел Науки / МОД)</p>
+        <p class="text-sm text-neutral-400 leading-relaxed mb-4">
+          Бывший снайпер-ликвидатор L-1 Синдиката WSO. Перебежчик 2020 года, передавший CCD протоколы WSO в обмен на убежище. Автор закрытой методики «Протокол отсечения СЛС» (SYS-012).
+        </p>
+        <span class="font-mono text-xs text-amber-400 group-hover:underline">Открыть личное дело →</span>
+      </a>
+
+      <!-- Карточка 2: д-р Мрия Ковальских -->
+      <a href="/personnel/mria-kovalskikh" class="block bg-neutral-900/40 border border-neutral-800 hover:border-rose-700/70 p-6 rounded transition-all group relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1 h-full bg-rose-500"></div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="font-mono text-xs text-rose-400 border border-rose-900/60 bg-rose-950/30 px-2 py-0.5 rounded">БИОХИМИЯ / НЕЙРОАНОМАЛИИ</span>
+          <span class="font-mono text-[10px] text-neutral-500">УР. 4 (ОГРАН.) · C-3</span>
+        </div>
+        <h2 class="text-2xl font-mono font-bold text-white group-hover:text-rose-300 transition-colors mb-1">д-р Мрия Ковальских</h2>
+        <p class="text-xs font-mono text-neutral-500 mb-3">35 лет (1991 г. р.) · Старший научный сотрудник Отдела Науки (Ярус 02)</p>
+        <p class="text-sm text-neutral-400 leading-relaxed mb-4">
+          Биохимик, специалист по летучим нейроактивным соединениям. Бывшая сотрудница теневой биолаборатории WSO (2017–2020 гг.), перешедшая в CCD после эвакуации 2020 года. Консультант МОГ «Денис-13» и «Око-17».
+        </p>
+        <span class="font-mono text-xs text-rose-400 group-hover:underline">Открыть личное дело →</span>
+      </a>
+
+    </div>
+
+    <!-- Сводная хронология дела Ковальских -->
+    <section class="bg-neutral-900/30 border border-neutral-800 p-6 rounded space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-px bg-neutral-500"></div>
+        <h2 class="text-lg font-mono font-bold text-white uppercase tracking-wider">Сводная хронология фильтрации ОВР (2017–2026)</h2>
+      </div>
+      <div class="space-y-2.5 text-sm text-neutral-400">
+        <p><strong class="font-mono text-neutral-200">2017–2019 гг.:</strong> д-р Мрия завербована в теневую биолабораторию при верхушке WSO (отдел «Трофей»); Артур (снайпер L-1) периодически прикрывает объект и закрывает внешние хвосты. Строго деловое взаимодействие.</p>
+        <p><strong class="font-mono text-neutral-200">08.2019:</strong> Инцидент <a href="/obj/ccd-512" class="text-rose-400 hover:underline">CCD-512 («Невинная Астра»)</a> в Саратовской области; образец с гравировкой «Dr.Mria» попадает в CCD через МОГ «Око-17».</p>
+        <p><strong class="font-mono text-neutral-200">Весна 2020 г.:</strong> Верхушка WSO приказывает зачистить скомпрометированную лабораторию; Артур после контакта со «Срывником» (СЛС) попадает под списание в «Меченые». Он срывает зачистку, эвакуирует Мрию с частью архивов и через резидентуру <a href="/olga-19" class="text-neutral-200 hover:underline">МОГ «Ольга-19»</a> выменивает у CCD убежище для обоих на внутренние протоколы WSO.</p>
+        <p><strong class="font-mono text-neutral-200">2020–2021 гг.:</strong> Годовой цикл фильтрации ОВР и адаптации в «Территории-1». На фоне общего пережитого и изоляции доверие добровольно перерастает в личные отношения.</p>
+        <p><strong class="font-mono text-neutral-200">2023 г. (заключение ОВР от 14.06.2023):</strong> Добровольная регистрация брака внутри системы под общей фамилией Ковальских. ОВР признал союз подлинным, не создающим угрозы сговора и повышающим психологическую стабильность обоих специалистов.</p>
+      </div>
+    </section>
+
+  </div>
+</Layout>

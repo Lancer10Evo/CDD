@@ -1,10 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
 ---
 
 <Layout title="CCD | Общая информация">
 
   <div class="max-w-5xl mx-auto">
+
+
+    <DocHeader
+      complex="Т-01 / СЕТЬ 1–199"
+      zone="ВСЕ ЯРУСЫ (01–06)"
+      clearance="УР. 1+"
+      threatClass="Н/П (УСТАВНОЙ ДОКУМЕНТ)"
+      recipient="АДМ / ВСЕ ОТДЕЛЫ"
+      indexC="C-0"
+    />
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative overflow-hidden">
       <div class="absolute top-0 right-0 opacity-[0.07] pointer-events-none select-none font-mono text-8xl sm:text-9xl font-bold text-red-500 leading-none">
@@ -205,6 +216,47 @@ import Layout from '../layouts/Layout.astro';
           <a href="/arsenal" class="inline-flex items-center gap-2 font-mono text-xs text-cyan-400 hover:text-cyan-300 border border-cyan-900/50 px-3 py-2 rounded bg-cyan-950/20 transition-colors">
             Вооружение, авиация и Су-47 (SYS-011) →
           </a>
+        </div>
+      </section>
+
+
+      <!-- 5. Единый реквизит документов и шкала индекса C -->
+      <section>
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-px bg-purple-500"></div>
+          <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-wider">5. РЕГЛАМЕНТ ДОКУМЕНТООБОРОТА (СТАНДАРТ-6 И ИНДЕКС C)</h2>
+        </div>
+
+        <p class="mb-4 text-sm text-neutral-300 text-justify">
+          Каждый внутренний документ терминала CCD маркируется единой 6-польной шапкой реквизитов (<strong>Комплекс</strong>, <strong>Зона</strong>, <strong>Допуск</strong>, <strong>Класс угрозы</strong>, <strong>Адресат</strong> и <strong>Индекс C</strong>). Перехваты <a href="/wso" class="text-slate-300 hover:underline">WSO</a> и <a href="/fih" class="text-red-400 hover:underline">ФИХ</a> оформляются в асимметричных 6-польных формах с собственной расшифровкой шестой графы: у CCD — <strong class="font-mono text-white">Classified</strong> (секретность файла), у WSO — <strong class="font-mono text-slate-300">Cleanse</strong> (статус зачистки цели), у ФИХ — <strong class="font-mono text-red-400">Compromise</strong> (степень засветки ячейки). Шкала индекса <strong class="font-mono text-white">C (Classified)</strong> для документов CCD:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 font-mono text-xs mb-5">
+          <div class="bg-neutral-900/50 border border-neutral-800 p-3 rounded">
+            <span class="text-neutral-300 font-bold block mb-1">C-0</span>
+            <span class="text-neutral-400 font-sans">Открытый внутри комплекса.</span>
+          </div>
+          <div class="bg-blue-950/15 border border-blue-900/40 p-3 rounded">
+            <span class="text-blue-300 font-bold block mb-1">C-1</span>
+            <span class="text-neutral-400 font-sans">Только для профильного отдела.</span>
+          </div>
+          <div class="bg-amber-950/15 border border-amber-900/40 p-3 rounded">
+            <span class="text-amber-300 font-bold block mb-1">C-2</span>
+            <span class="text-neutral-400 font-sans">Запрет на копирование вне терминала.</span>
+          </div>
+          <div class="bg-red-950/15 border border-red-900/50 p-3 rounded">
+            <span class="text-red-400 font-bold block mb-1">C-3</span>
+            <span class="text-neutral-400 font-sans">Зашифрованный контур, логирование каждого открытия.</span>
+          </div>
+          <div class="bg-purple-950/25 border border-purple-800/60 p-3 rounded">
+            <span class="text-purple-300 font-bold block mb-1">C-4</span>
+            <span class="text-neutral-400 font-sans">Только бумажный носитель / уничтожение после прочтения.</span>
+          </div>
+        </div>
+
+        <div class="bg-black/75 border border-neutral-800 p-3.5 rounded font-mono text-[11px] text-neutral-400">
+          <span class="text-neutral-500 block mb-1">ПРИМЕР МАРКИРОВКИ ИНЖЕНЕРНОГО ПРИКАЗА:</span>
+          <span class="text-neutral-200">[ КОМПЛЕКС: Т-01 ] [ ЗОНА: ЯРУС 06 / РЕАКТОР ] [ ДОПУСК: УР. 6+ ] [ КЛАСС УГРОЗЫ: Н/П ] [ АДРЕСАТ: ИНЖ-ТЕХ / АДМ ] [ ИНДЕКС: C-4 ]</span>
         </div>
       </section>
 

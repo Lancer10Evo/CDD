@@ -1,10 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
 ---
 
 <Layout title="CCD | Реестр объектов">
 
   <div class="max-w-5xl mx-auto">
+
+
+    <DocHeader
+      complex="Т-01"
+      zone="ЯРУСЫ 03–05 (ЗБС / ЗСС / ЗТС)"
+      clearance="УР. 4+"
+      threatClass="СВОДНЫЙ РЕЕСТР"
+      recipient="НАУКА / МОД / ОВР"
+      indexC="C-2"
+    />
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
       <div class="absolute top-0 right-0 opacity-10 pointer-events-none font-mono text-9xl font-bold text-red-600 overflow-hidden">
@@ -129,6 +140,20 @@ import Layout from '../layouts/Layout.astro';
             </div>
             <h3 class="font-bold text-white group-hover:text-cyan-300 transition-colors">«Эхо-сервер»</h3>
             <p class="text-sm text-neutral-500 mt-1">МОГ «Егор-18» · Самораспространяющийся цифровой объект</p>
+          </div>
+          <span class="font-mono text-xs text-neutral-600 shrink-0">→</span>
+        </div>
+      </a>
+
+      <a href="/obj/ccd-512" class="block bg-neutral-900/40 border border-neutral-800 hover:border-rose-700/60 p-4 rounded transition-all group">
+        <div class="flex justify-between items-start gap-4">
+          <div>
+            <div class="flex items-center gap-3 mb-1">
+              <span class="font-mono text-rose-400 text-sm">CCD-512</span>
+              <span class="text-[10px] font-mono text-blue-400 border border-blue-900/50 px-1.5 py-0.5 rounded">ГАЛИЛЕСУС</span>
+            </div>
+            <h3 class="font-bold text-white group-hover:text-rose-300 transition-colors">«Невинная Астра»</h3>
+            <p class="text-sm text-neutral-500 mt-1">МОГ «Око-17» / Отдел Науки · Обонятельно-зрительная ловушка, вакуумное хранение (Ярус 03)</p>
           </div>
           <span class="font-mono text-xs text-neutral-600 shrink-0">→</span>
         </div>

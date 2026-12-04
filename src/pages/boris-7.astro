@@ -1,10 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
 ---
 
 <Layout title="CCD | МОГ «Борис-7»">
 
   <div class="max-w-5xl mx-auto">
+
+
+    <DocHeader
+      complex="Т-01 / ОКРУГ РФ-СНГ"
+      zone="ЯРУСЫ 01–04 / ПЕРИМЕТР"
+      clearance="УР. 3+"
+      threatClass="Н/П (ГНР)"
+      recipient="МОД / ОБВ-ООТ"
+      indexC="C-1"
+    />
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
       <div class="absolute top-0 right-0 opacity-10 pointer-events-none font-mono text-9xl font-bold text-red-600 overflow-hidden">

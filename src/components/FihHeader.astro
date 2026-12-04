@@ -1,0 +1,81 @@
+---
+interface Props {
+  cell: string;
+  district: string;
+  contour: string;
+  trophyProfile: 'ИНСТРУМЕНТ' | 'КЛИНОК' | 'РЫЧАГ' | 'ШЛАК' | string;
+  source: string;
+  indexC: 'C-0' | 'C-1' | 'C-2' | 'C-3';
+}
+
+const { cell, district, contour, trophyProfile, source, indexC } = Astro.props;
+
+const indexDescriptions: Record<Props['indexC'], string> = {
+  'C-0': 'C-0 (Compromise): ячейка чиста',
+  'C-1': 'C-1 (Compromise): замечен интерес ОВР / «хвост»',
+  'C-2': 'C-2 (Compromise): срочная смена частот и точек',
+  'C-3': 'C-3 (Compromise): «сжечь всё и уйти на дно»',
+};
+
+const indexColors: Record<Props['indexC'], string> = {
+  'C-0': 'text-neutral-300 border-neutral-600 bg-neutral-900/70',
+  'C-1': 'text-amber-300 border-amber-700/70 bg-amber-950/40',
+  'C-2': 'text-orange-400 border-orange-700/70 bg-orange-950/50',
+  'C-3': 'text-red-400 border-red-600 bg-red-950/60',
+};
+
+const tpUpper = trophyProfile.toUpperCase();
+const trophyColor = tpUpper.includes('КЛИНОК')
+  ? 'text-red-400'
+  : tpUpper.includes('РЫЧАГ')
+    ? 'text-purple-400'
+    : tpUpper.includes('ИНСТРУМЕНТ')
+      ? 'text-amber-400'
+      : 'text-neutral-400';
+---
+
+<div class="mb-3 bg-black/85 border border-dashed border-red-900/70 rounded overflow-hidden font-mono">
+  <div class="px-3 py-1 bg-red-950/30 border-b border-dashed border-red-900/60 flex items-center justify-between text-[10px] text-red-400/90 tracking-widest uppercase">
+    <span>ПЕРЕХВАЧЕННАЯ ЗАКЛАДКА ФИХ // ФОРМА-F6</span>
+    <span class="text-neutral-500 hidden sm:inline">СТЕПЕНЬ ЗАСВЕТКИ: COMPROMISE (C-0 — C-3)</span>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:gap-px bg-red-950/40">
+    <div class="bg-[#0a0707] px-3 py-1.5">
+      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase">1. ЯЧЕЙКА</span>
+      <span class="text-xs font-bold text-red-300">{cell}</span>
+    </div>
+    <div class="bg-[#0a0707] px-3 py-1.5">
+      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase">2. РАЙОН</span>
+      <span class="text-xs font-bold text-neutral-200">{district}</span>
+    </div>
+    <div class="bg-[#0a0707] px-3 py-1.5">
+      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase">3. КОНТУР</span>
+      <span class="text-xs font-bold text-orange-300">{contour}</span>
+    </div>
+    <div class="bg-[#0a0707] px-3 py-1.5">
+      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase">4. ПРОФИЛЬ ТРОФЕЯ</span>
+      <span class={`text-xs font-bold ${trophyColor}`}>{trophyProfile}</span>
+    </div>
+    <div class="bg-[#0a0707] px-3 py-1.5">
+      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase">5. ИСТОЧНИК</span>
+      <span class="text-xs font-bold text-neutral-300">{source}</span>
+    </div>
+    <div class="bg-[#0a0707] px-3 py-1.5 flex items-center justify-between gap-2">
+      <div>
+        <span class="block text-[9px] text-neutral-500 tracking-widest uppercase">6. ИНДЕКС C</span>
+        <span class="text-[10px] text-neutral-400 leading-tight block" title={indexDescriptions[indexC]}>
+          {indexC === 'C-0' && 'Ячейка чиста'}
+          {indexC === 'C-1' && 'Замечен интерес ОВР / «хвост»'}
+          {indexC === 'C-2' && 'Срочная смена частот и точек'}
+          {indexC === 'C-3' && 'Сжечь всё и уйти на дно'}
+        </span>
+      </div>
+      <span
+        class={`px-2 py-0.5 rounded border text-xs font-bold shrink-0 cursor-help ${indexColors[indexC]}`}
+        title={indexDescriptions[indexC]}
+      >
+        {indexC}
+      </span>
+    </div>
+  </div>
+</div>

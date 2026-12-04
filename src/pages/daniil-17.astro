@@ -1,10 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DocHeader from '../components/DocHeader.astro';
 ---
 
 <Layout title="CCD | МОГ «Даниил-17»">
 
   <div class="max-w-5xl mx-auto">
+
+
+    <DocHeader
+      complex="Т-19 / Т-164"
+      zone="АРКТИКА / БАЙКАЛ / ТИХИЙ ОК."
+      clearance="УР. 4+"
+      threatClass="Н/П (ГЛУБОКОВОДНЫЙ КОНТУР)"
+      recipient="МОД / ИНЖ-ТЕХ"
+      indexC="C-2"
+    />
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative">
       <div class="absolute top-0 right-0 opacity-10 pointer-events-none font-mono text-9xl font-bold text-blue-500 overflow-hidden">
@@ -156,10 +167,10 @@ import Layout from '../layouts/Layout.astro';
           <!-- CCD-217 -->
           <a href="/obj/ccd-217" class="block bg-neutral-900/50 border border-neutral-800 p-5 rounded hover:border-blue-800/50 transition-colors">
             <div class="flex justify-between items-start mb-2">
-              <h3 class="font-mono font-bold text-white">CCD-217 «Ледяной Хор» →</h3>
+              <h3 class="font-mono font-bold text-white">CCD-217 «Голос под льдом» / «Ледяной Хор» →</h3>
               <span class="text-[10px] font-mono text-amber-500 border border-amber-800/40 px-1.5 py-0.5 rounded">ПЕРСИЛО</span>
             </div>
-            <p class="text-[11px] font-mono text-blue-400/80 mb-2">Баренцево море · Шпицберген</p>
+            <p class="text-[11px] font-mono text-blue-400/80 mb-2">Баренцево / Карское море · р-н Шпицбергена</p>
             <p class="text-sm text-neutral-400">Скопление кристаллических структур под паковым льдом. При приближении человека начинают издавать низкочастотный звук, вызывающий сильнейшую клаустрофобию и потерю ориентации. Несколько оперативников пытались «уплыть вниз».</p>
           </a>
 

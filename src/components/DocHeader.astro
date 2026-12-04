@@ -1,0 +1,88 @@
+---
+interface Props {
+  complex: string;
+  zone: string;
+  clearance: string;
+  threatClass: string;
+  recipient: string;
+  indexC: 'C-0' | 'C-1' | 'C-2' | 'C-3' | 'C-4';
+}
+
+const { complex, zone, clearance, threatClass, recipient, indexC } = Astro.props;
+
+const indexDescriptions: Record<Props['indexC'], string> = {
+  'C-0': 'C-0 (Classified): открытый доступ внутри комплекса',
+  'C-1': 'C-1 (Classified): только для профильного отдела',
+  'C-2': 'C-2 (Classified): запрет на копирование вне терминала',
+  'C-3': 'C-3 (Classified): зашифрованный контур, логирование каждого открытия',
+  'C-4': 'C-4 (Classified): только бумажный носитель / уничтожение после прочтения',
+};
+
+const indexColors: Record<Props['indexC'], string> = {
+  'C-0': 'text-neutral-300 border-neutral-700 bg-neutral-900/60',
+  'C-1': 'text-blue-300 border-blue-900/60 bg-blue-950/30',
+  'C-2': 'text-amber-300 border-amber-900/60 bg-amber-950/30',
+  'C-3': 'text-red-400 border-red-900/60 bg-red-950/30',
+  'C-4': 'text-purple-300 border-purple-700/70 bg-purple-950/40',
+};
+
+const tcUpper = threatClass.toUpperCase();
+const threatColor = tcUpper.includes('ЭКВАС')
+  ? 'text-purple-400'
+  : tcUpper.includes('НИМИСПЕР')
+    ? 'text-red-400'
+    : tcUpper.includes('ПЕРСИЛО')
+      ? 'text-amber-400'
+      : tcUpper.includes('ТАУМПЕР')
+        ? 'text-yellow-400'
+        : tcUpper.includes('ГАЛИЛЕСУС')
+          ? 'text-blue-400'
+          : 'text-neutral-300';
+---
+
+<div class="mb-6 bg-black/75 border border-neutral-800 rounded overflow-hidden font-mono relative z-10">
+  <div class="px-3 py-1.5 bg-neutral-950 border-b border-neutral-800/90 flex items-center justify-between text-[10px] text-neutral-500 tracking-widest uppercase">
+    <span>РЕКВИЗИТ ДОКУМЕНТА CCD // СТАНДАРТ-6</span>
+    <span class="text-neutral-600 hidden sm:inline">КЛАССИФИКАЦИЯ ОБРАЩЕНИЯ: CLASSIFIED (C-0 — C-4)</span>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:gap-px bg-neutral-800/70">
+    <div class="bg-[#090909] px-3 py-2">
+      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase mb-0.5">1. КОМПЛЕКС</span>
+      <span class="text-xs font-bold text-neutral-200">{complex}</span>
+    </div>
+    <div class="bg-[#090909] px-3 py-2">
+      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase mb-0.5">2. ЗОНА</span>
+      <span class="text-xs font-bold text-neutral-200">{zone}</span>
+    </div>
+    <div class="bg-[#090909] px-3 py-2">
+      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase mb-0.5">3. ДОПУСК</span>
+      <span class="text-xs font-bold text-amber-400">{clearance}</span>
+    </div>
+    <div class="bg-[#090909] px-3 py-2">
+      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase mb-0.5">4. КЛАСС УГРОЗЫ</span>
+      <span class={`text-xs font-bold ${threatColor}`}>{threatClass}</span>
+    </div>
+    <div class="bg-[#090909] px-3 py-2">
+      <span class="block text-[9px] text-neutral-500 tracking-widest uppercase mb-0.5">5. АДРЕСАТ</span>
+      <span class="text-xs font-bold text-neutral-300">{recipient}</span>
+    </div>
+    <div class="bg-[#090909] px-3 py-2 flex items-center justify-between gap-2">
+      <div>
+        <span class="block text-[9px] text-neutral-500 tracking-widest uppercase mb-0.5">6. ИНДЕКС C</span>
+        <span class="text-[10px] text-neutral-500 leading-tight block" title={indexDescriptions[indexC]}>
+          {indexC === 'C-0' && 'Открытый в комплексе'}
+          {indexC === 'C-1' && 'Профильный отдел'}
+          {indexC === 'C-2' && 'Без копирования'}
+          {indexC === 'C-3' && 'Шифр + лог доступа'}
+          {indexC === 'C-4' && 'Бумага / уничтожение'}
+        </span>
+      </div>
+      <span
+        class={`px-2 py-0.5 rounded border text-xs font-bold shrink-0 cursor-help ${indexColors[indexC]}`}
+        title={indexDescriptions[indexC]}
+      >
+        {indexC}
+      </span>
+    </div>
+  </div>
+</div>
