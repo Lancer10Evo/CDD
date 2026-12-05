@@ -41,7 +41,7 @@ import DocHeader from '../../components/DocHeader.astro';
           <span class="font-mono text-xs text-cyan-500 group-hover:text-cyan-300">ОТКРЫТЬ →</span>
         </div>
         <h2 class="font-mono font-bold text-lg text-white group-hover:text-cyan-200 mb-1">Реестр объектов (Активные досье)</h2>
-        <p class="text-sm text-neutral-400">Открытые технические досье «Территории-1» (включая CCD-512 «Невинная Астра», CCD-029, CCD-102, CCD-156, CCD-741 и др.): условия содержания, физика и тесты.</p>
+        <p class="text-sm text-neutral-400">Открытые технические досье «Территории-1» (включая CCD-401 «Мёртвый Эталон», CCD-512 «Невинная Астра», CCD-029, CCD-102, CCD-156, CCD-741 и др.): условия содержания, физика и тесты.</p>
       </a>
 
       <a href="/classes" class="block bg-cyan-950/15 border border-cyan-900/40 hover:border-cyan-500 p-5 rounded transition-colors group relative overflow-hidden">
@@ -82,7 +82,11 @@ import DocHeader from '../../components/DocHeader.astro';
         <h2 class="font-mono font-bold text-sm text-cyan-300 uppercase tracking-wider">Кросс-хабовые досье Отдела Науки (пример сквозного дела)</h2>
         <span class="font-mono text-[10px] text-neutral-500">НАУКА ↔ ОВР ↔ ДАМП WSO</span>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-xs">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
+        <a href="/obj/ccd-401" class="bg-black/60 border border-yellow-900/50 hover:border-yellow-500 p-3.5 rounded transition-colors">
+          <span class="text-yellow-400 font-bold block mb-1">CCD-401 // «МЁРТВЫЙ ЭТАЛОН»</span>
+          <span class="text-neutral-300 font-sans">Ярус 05 (ЗТС) · КМЖ до 3,80 ↔ д-р К. А. Шестаков (PER-003) ↔ дрейф 1,034.</span>
+        </a>
         <a href="/obj/ccd-512" class="bg-black/60 border border-cyan-900/50 hover:border-cyan-500 p-3.5 rounded transition-colors">
           <span class="text-cyan-400 font-bold block mb-1">1. ХАБ НАУКИ // ТЕХДОСЬЕ</span>
           <span class="text-neutral-300 font-sans">CCD-512 «Невинная Астра» — вакуум Viton, хемосорбция, протоколы тестов 2019 г.</span>

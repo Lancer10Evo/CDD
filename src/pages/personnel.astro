@@ -17,7 +17,7 @@ import DocHeader from '../components/DocHeader.astro';
     />
 
     <div class="mb-10 border-b border-neutral-800 pb-6 relative overflow-hidden">
-      <div class="absolute top-0 right-0 opacity-[0.06] pointer-events-none select-none font-mono text-8xl sm:text-6xl sm:text-8xl md:text-9xl font-bold text-amber-500 leading-none">
+      <div class="absolute top-0 right-0 opacity-[0.06] pointer-events-none select-none font-mono text-6xl sm:text-8xl md:text-9xl font-bold text-amber-500 leading-none">
         ОВР
       </div>
       <div class="flex items-center gap-3 mb-3 relative z-10 flex-wrap">
@@ -31,6 +31,24 @@ import DocHeader from '../components/DocHeader.astro';
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10 relative z-10">
+
+      <!-- Карточка 0: д-р Константин Аркадьевич Шестаков (PER-003) -->
+      <a href="/personnel/konstantin-shestakov" class="block bg-slate-950/50 border border-slate-700/80 hover:border-slate-300 p-6 rounded transition-all group relative overflow-hidden md:col-span-2">
+        <div class="absolute top-0 left-0 w-1 h-full bg-slate-300"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-xs text-slate-100 border border-slate-500 bg-slate-800/80 px-2 py-0.5 rounded font-bold">PER-003 · КУРАТОР Т-01</span>
+            <span class="font-mono text-[10px] text-rose-300 border border-rose-800 bg-rose-950/60 px-2 py-0.5 rounded">КОНТРОЛЬ ПЕРЕПИСКИ ОВР</span>
+          </div>
+          <span class="font-mono text-[10px] text-amber-400">УР. 5 (МАНДАТ УР. 6) · C-3</span>
+        </div>
+        <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white group-hover:text-slate-200 transition-colors mb-1">д-р Константин Аркадьевич Шестаков</h2>
+        <p class="text-xs font-mono text-neutral-400 mb-3">76 лет (1950 г. р.) · Главный научный куратор «Территории-1», архитектор систем метрического сдерживания (в штате с 1974 г.)</p>
+        <p class="text-sm text-neutral-400 leading-relaxed mb-4">
+          Руководил локализацией Инцидента-78 и извлечением CCD-401 («Мёртвый Эталон»), создатель стационарных стабилизаторов КМЖ и раннего проекта «Импульс-М». Санкционировал приём перебежчиков Ковальских в 2020 г. Фактор риска ОВР: дезертирство старшего ассистента в 1991 г. с тетрадями по КМЖ (предположительно истоки «Ремесленников» ФИХ).
+        </p>
+        <span class="font-mono text-xs text-slate-200 group-hover:underline">Открыть личное дело PER-003 →</span>
+      </a>
 
       <!-- Карточка 1: д-р Артур Ковальских -->
       <a href="/personnel/artur-kovalskikh" class="block bg-neutral-900/40 border border-neutral-800 hover:border-amber-700/70 p-6 rounded transition-all group relative overflow-hidden">
@@ -74,7 +92,7 @@ import DocHeader from '../components/DocHeader.astro';
         <p><strong class="font-mono text-neutral-200">2017–2019 гг.:</strong> д-р Мрия завербована в теневую биолабораторию при верхушке WSO (отдел «Трофей»); Артур (снайпер L-1) периодически прикрывает объект и закрывает внешние хвосты. Строго деловое взаимодействие.</p>
         <p><strong class="font-mono text-neutral-200">08.2019:</strong> Инцидент <a href="/obj/ccd-512" class="text-rose-400 hover:underline">CCD-512 («Невинная Астра»)</a> в Саратовской области; образец с гравировкой «Dr.Mria» попадает в CCD через МОГ «Око-17».</p>
         <p><strong class="font-mono text-neutral-200">Весна 2020 г.:</strong> Верхушка WSO приказывает зачистить скомпрометированную лабораторию; Артур после контакта со «Срывником» (СЛС) попадает под списание в «Меченые». Он срывает зачистку, эвакуирует Мрию с частью архивов и через резидентуру <a href="/olga-19" class="text-neutral-200 hover:underline">МОГ «Ольга-19»</a> выменивает у CCD убежище для обоих на внутренние протоколы WSO.</p>
-        <p><strong class="font-mono text-neutral-200">2020–2021 гг.:</strong> Годовой цикл фильтрации ОВР и адаптации в «Территории-1». На фоне общего пережитого и изоляции доверие добровольно перерастает в личные отношения.</p>
+        <p><strong class="font-mono text-neutral-200">2020–2021 гг.:</strong> Годовой цикл фильтрации ОВР и адаптации в «Территории-1» (приём в штат санкционирован <a href="/personnel/konstantin-shestakov" class="text-slate-200 hover:underline">д-ром К. А. Шестаковым</a> в обход возражений фильтрационной комиссии). На фоне общего пережитого и изоляции доверие добровольно перерастает в личные отношения.</p>
         <p><strong class="font-mono text-neutral-200">2023 г. (заключение ОВР от 14.06.2023):</strong> Добровольная регистрация брака внутри системы под общей фамилией Ковальских. ОВР признал союз подлинным, не создающим угрозы сговора и повышающим психологическую стабильность обоих специалистов.</p>
       </div>
     </section>

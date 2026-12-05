@@ -1,0 +1,121 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import DocHeader from '../../components/DocHeader.astro';
+---
+
+<Layout title="CCD | Личное дело: д-р Константин Аркадьевич Шестаков">
+
+  <div class="max-w-5xl mx-auto">
+
+    <DocHeader
+      complex="Т-01"
+      zone="ЯРУС 02 / ЯРУС 06"
+      clearance="УР. 5 (МАНДАТ УР. 6)"
+      threatClass="Н/П (ЛИЧНОЕ ДЕЛО)"
+      recipient="АДМ / НАУКА / ОВР"
+      indexC="C-3"
+    />
+
+    <div class="mb-10 border-b border-neutral-800 pb-6 relative overflow-hidden">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-6 relative z-10">
+        <div>
+          <div class="flex items-center gap-3 mb-3 flex-wrap">
+            <span class="bg-slate-800 text-slate-200 border border-slate-500 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ЛИЧНОЕ ДЕЛО #03 · PER-003</span>
+            <span class="bg-amber-950/50 text-amber-300 border border-amber-700/70 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">МАНДАТ УР. 6 · ЯРУС 06</span>
+            <span class="bg-rose-950/60 text-rose-300 border border-rose-800 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">КОНТРОЛЬ ПЕРЕПИСКИ ОВР (УР. 5)</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl break-words font-mono font-bold text-white uppercase tracking-tight">д-р Константин Аркадьевич Шестаков</h1>
+          <p class="text-slate-300 font-mono mt-1 text-sm">76 лет (1950 г. р.) · В штате CCD с 1974 года</p>
+          <p class="text-neutral-400 font-mono mt-2 text-xs max-w-2xl">
+            Главный научный куратор «Территории-1», архитектор систем метрического сдерживания
+          </p>
+        </div>
+
+        <div class="w-full sm:w-36 h-auto sm:h-40 shrink-0 bg-neutral-950 border border-slate-700 rounded flex flex-row sm:flex-col items-center justify-start sm:justify-center gap-3 sm:gap-0 p-3 text-left sm:text-center font-mono">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-full border border-slate-600 flex items-center justify-center text-slate-300 text-sm sm:text-base sm:mb-2">К.Ш.</div>
+          <div>
+            <span class="text-[9px] text-slate-300 tracking-widest uppercase block">КУРАТОР Т-01</span>
+            <span class="text-[8px] text-neutral-500 mt-1 block">СТАЖ: 52 ГОДА · УР. 5 / МАНДАТ 6</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-10 text-neutral-300 font-sans leading-relaxed relative z-10">
+
+      <!-- Дополнительные полномочия -->
+      <div class="bg-slate-950/60 border border-slate-700/70 border-l-4 border-l-slate-300 p-4 rounded font-mono text-xs text-neutral-300 space-y-1.5">
+        <strong class="text-slate-100 block tracking-wider uppercase">ДОПОЛНИТЕЛЬНЫЕ ПОЛНОМОЧИЯ:</strong>
+        <p class="font-sans text-sm text-neutral-300 leading-relaxed">
+          Прямой защищённый канал связи с Президиумом (Руководители № 1–5); право технического вето на испытания в секторах ЗСС и ЗТС; допуск к узлам Яруса 06.
+        </p>
+      </div>
+
+      <!-- 1. Биографическая справка -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-slate-400"></div>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">1. БИОГРАФИЧЕСКАЯ СПРАВКА</h2>
+        </div>
+        <div class="space-y-4 text-left md:text-justify">
+          <p>
+            В штате CCD с 1974 года (специализация — квантовая метрология и физика конденсированного состояния). В 1978 году возглавил аварийную расчётную группу при ликвидации <a href="/about" class="text-amber-400 hover:underline">Инцидента-78</a>, обеспечив временную локализацию очага (извлечение и стабилизацию <a href="/obj/ccd-401" class="text-yellow-400 hover:underline">CCD-401 «Мёртвый Эталон»</a>) до вступления в силу Закрытого Пакта.
+          </p>
+          <p>
+            В 1979–1985 гг. руководил созданием промышленных стационарных стабилизаторов <a href="/sls" class="text-purple-400 hover:underline">КМЖ</a> (на базе реверс-инжиниринга поля CCD-401) и ранним этапом проектирования систем направленной энергии (впоследствии — лаборатория <a href="/floors" class="text-purple-300 hover:underline">«Импульс-М»</a> на Ярусе 06).
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Особые отметки ОВР -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-rose-600"></div>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">2. ОСОБЫЕ ОТМЕТКИ ОВР</h2>
+        </div>
+
+        <ul class="space-y-3 text-sm text-neutral-300">
+          <li class="bg-neutral-900/40 border border-neutral-800 p-4 rounded">
+            <strong class="text-slate-200 block font-mono text-xs mb-1">ПСИХОЛОГИЧЕСКИЙ ПРОФИЛЬ</strong>
+            Характеризуется абсолютным утилитаризмом и полным отсутствием эмпатии к потерям среди Ур. 0–2 при условии сохранения целостности гермоконтура.
+          </li>
+          <li class="bg-neutral-900/40 border border-neutral-800 p-4 rounded">
+            <strong class="text-amber-400 block font-mono text-xs mb-1">КАДРОВАЯ САНКЦИЯ ПО ПЕРЕБЕЖЧИКАМ WSO (2020)</strong>
+            Причастен к санкционированию приёма в штат перебежчиков WSO (<a href="/personnel/artur-kovalskikh" class="text-amber-400 hover:underline">д-ра А.</a> и <a href="/personnel/mria-kovalskikh" class="text-rose-400 hover:underline">д-ра М. Ковальских</a>) в обход стандартных возражений фильтрационной комиссии.
+          </li>
+          <li class="bg-rose-950/20 border border-rose-900/60 p-4 rounded">
+            <strong class="text-rose-400 block font-mono text-xs mb-1">ФАКТОР РИСКА · ДЕЗЕРТИРСТВО 1991 ГОДА</strong>
+            В 1991 году старший ассистент Шестакова (личное дело переведено в спецфонд ОВР) дезертировал с массивом рабочих тетрадей по калибровке КМЖ; предположительно стоит у истоков инженерного контура <a href="/fih#cells" class="text-purple-400 hover:underline">«Ремесленников» ФИХ</a>. Прямой связи Шестакова с беглецом не выявлено, однако переписка куратора находится на постоянном контроле Ур. 5.
+          </li>
+        </ul>
+      </section>
+
+      <!-- Кросс-хабовые связи дела -->
+      <section class="bg-neutral-950/80 border border-neutral-800 p-5 rounded font-mono text-xs space-y-3">
+        <span class="text-[10px] text-neutral-500 uppercase tracking-widest block">СВЯЗАННЫЕ МАТЕРИАЛЫ ПО КОНТУРАМ</span>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <a href="/obj/ccd-401" class="bg-yellow-950/15 border border-yellow-900/50 hover:border-yellow-500 p-3 rounded transition-colors">
+            <span class="text-yellow-400 font-bold block mb-1">ХАБ НАУКИ → CCD-401</span>
+            <span class="text-neutral-300 font-sans">«Мёртвый Эталон» — объект Инцидента-78 и основа стационарных стабилизаторов КМЖ.</span>
+          </a>
+          <a href="/personnel" class="bg-rose-950/20 border border-rose-900/60 hover:border-rose-500 p-3 rounded transition-colors">
+            <span class="text-rose-400 font-bold block mb-1">ХАБ ОВР → ДЕЛО КОВАЛЬСКИХ</span>
+            <span class="text-neutral-300 font-sans">Перебежчики WSO, принятые в штат по прямой санкции Шестакова в 2020 году.</span>
+          </a>
+          <a href="/fih#cells" class="bg-red-950/20 border border-dashed border-red-900/70 hover:border-red-500 p-3 rounded transition-colors">
+            <span class="text-red-400 font-bold block mb-1">СЕТЬ ФИХ → «РЕМЕСЛЕННИКИ»</span>
+            <span class="text-neutral-300 font-sans">Инженерный контур ФИХ, предположительно основанный беглым ассистентом 1991 года.</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-neutral-800 flex flex-wrap gap-4">
+      <a href="/personnel" class="font-mono text-sm text-neutral-500 hover:text-white transition-colors">← Кадровый реестр ОВР</a>
+      <a href="/obj/ccd-401" class="font-mono text-sm text-neutral-500 hover:text-yellow-400 transition-colors">Досье CCD-401 «Мёртвый Эталон» →</a>
+      <a href="/hub/ovr" class="font-mono text-sm text-neutral-500 hover:text-rose-400 transition-colors">Хаб ОВР и надзора →</a>
+    </div>
+
+  </div>
+</Layout>

@@ -1,0 +1,162 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import DocHeader from '../../components/DocHeader.astro';
+---
+
+<Layout title="CCD | CCD-401 «Мёртвый Эталон»">
+
+  <div class="max-w-5xl mx-auto">
+
+    <DocHeader
+      complex="Т-01"
+      zone="ЯРУС 05 / ЗТС"
+      clearance="УР. 5+"
+      threatClass="ТАУМПЕР"
+      recipient="НАУКА / ИНЖ-ТЕХ / АДМ"
+      indexC="C-3"
+    />
+
+    <div class="mb-10 border-b border-neutral-800 pb-6 relative overflow-hidden">
+      <div class="absolute top-0 right-0 opacity-10 pointer-events-none select-none font-mono text-5xl sm:text-7xl md:text-8xl font-bold text-yellow-600">
+        CCD-401
+      </div>
+      <div class="flex items-center gap-3 mb-3 relative z-10 flex-wrap">
+        <span class="bg-yellow-900/50 text-yellow-400 border border-yellow-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ТАУМПЕР</span>
+        <span class="bg-neutral-800 text-neutral-400 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">CCD-401</span>
+        <span class="bg-red-950/40 text-red-300 border border-red-900/50 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ЯРУС 05 · ЗТС</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl break-words font-mono font-bold text-white uppercase tracking-tight relative z-10">«Мёртвый Эталон»</h1>
+      <p class="text-neutral-500 font-mono mt-2 text-sm relative z-10">
+        Кураторство: <a href="/personnel/konstantin-shestakov" class="text-slate-300 hover:underline">д-р К. А. Шестаков</a> · Отдел Науки / Инженерно-технический контур · Эпицентр Инцидента-78
+      </p>
+    </div>
+
+    <div class="space-y-10 relative z-10 text-neutral-300 font-sans leading-relaxed">
+
+      <!-- Особые условия содержания -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-yellow-500"></div>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">ОСОБЫЕ УСЛОВИЯ СОДЕРЖАНИЯ</h2>
+        </div>
+        <div class="space-y-4 text-left md:text-justify">
+          <p>
+            CCD-401 размещён на Ярусе 05 (ЗТС) в сферической камере диаметром 18 м на гидравлическом демпферном подвесе, изолированном от несущих конструкций этажа. В радиусе 25 м от оси камеры запрещено размещение любых полупроводниковых и цифровых систем: контроль параметров, блокировка шлюзов и телеметрия обеспечиваются исключительно электромеханическими реле, пневмоклапанами, механическими манометрами и волоконно-оптическими перископами.
+          </p>
+          <p>
+            По периметру камеры установлены 12 сменных балластных плит из обеднённого свинца и парафино-графитового композита, принимающих избыточную метрическую нагрузку. При падении механической прочности балласта (хрупкое растрескивание наступает каждые 90–110 суток) замена плит выполняется дистанционными гидравлическими манипуляторами. Прямой вход персонала в радиус ближе 14 м от объекта запрещён.
+          </p>
+        </div>
+
+        <!-- Ключевые параметры контура -->
+        <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-xs text-center">
+          <div class="bg-neutral-900/50 border border-neutral-800 p-3 rounded">
+            <span class="text-[9px] text-neutral-500 block">КАМЕРА ЗТС</span>
+            <span class="text-base font-bold text-white">Ø 18 м</span>
+          </div>
+          <div class="bg-neutral-900/50 border border-neutral-800 p-3 rounded">
+            <span class="text-[9px] text-neutral-500 block">ЗАПРЕТ ЭЛЕКТРОНИКИ</span>
+            <span class="text-base font-bold text-amber-400">R = 25 м</span>
+          </div>
+          <div class="bg-neutral-900/50 border border-neutral-800 p-3 rounded">
+            <span class="text-[9px] text-neutral-500 block">ЗАПРЕТ ВХОДА</span>
+            <span class="text-base font-bold text-red-400">R &lt; 14 м</span>
+          </div>
+          <div class="bg-neutral-900/50 border border-neutral-800 p-3 rounded">
+            <span class="text-[9px] text-neutral-500 block">СМЕНА БАЛЛАСТА</span>
+            <span class="text-base font-bold text-yellow-400">90–110 СУТ</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Описание -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-amber-500"></div>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">ОПИСАНИЕ</h2>
+        </div>
+        <div class="space-y-4 text-left md:text-justify">
+          <p>
+            CCD-401 представляет собой неразборный маятниково-гироскопический узел высотой 1,42 м и массой 684 кг, выполненный из неизвестного тугоплавкого сплава на основе вольфрама и осмия без видимых следов сварки, литья или механической обработки. Внутренний ротор объекта совершает непрерывные колебания с неизменным периодом 0,814 с без внешнего источника энергии; попытки принудительно затормозить узел приводили к мгновенному разрушению стальных захватов.
+          </p>
+          <p>
+            В радиусе до 22 м вокруг CCD-401 формируется стабильная зона аномально высокого <a href="/sls" class="text-purple-400 hover:underline">коэффициента метрической жёсткости (КМЖ)</a>, нарастающего от <strong>1,35</strong> на границе зоны до <strong>3,80</strong> непосредственно у корпуса объекта:
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
+            <div class="bg-amber-950/15 border border-amber-900/40 p-4 rounded space-y-2">
+              <span class="text-amber-400 font-bold block">1. ПОРОГ 1,60 КМЖ · ОТКАЗ ЭЛЕКТРОНИКИ</span>
+              <p class="font-sans text-sm text-neutral-300 leading-relaxed text-left">
+                Подавление квантово-вероятностных процессов в p-n переходах приводит к немедленной остановке любых цифровых вычислительных и радиосистем без их физического выгорания (после выноса за границу зоны техника остаётся исправной).
+              </p>
+            </div>
+            <div class="bg-red-950/15 border border-red-900/40 p-4 rounded space-y-2">
+              <span class="text-red-400 font-bold block">2. ПОРОГ 2,20 КМЖ · ЗАЦИКЛИВАНИЕ</span>
+              <p class="font-sans text-sm text-neutral-300 leading-relaxed text-left">
+                Живые организмы теряют способность корректировать двигательные и речевые программы. Субъект начинает с машинной точностью повторять последние 2–4 секунды своих действий (шаги, вдох, поворот головы, обрывок фразы). Сознание на раннем этапе сохраняется, вызывая острую панику, неспособную пробить моторный блок; через 15–40 минут наступают разрывы сухожилий, острая гипоксия или фибрилляция сердца.
+              </p>
+            </div>
+            <div class="bg-purple-950/15 border border-purple-900/40 p-4 rounded space-y-2">
+              <span class="text-purple-400 font-bold block">3. ПОРОГ &gt; 1,80 КМЖ · ПОДАВЛЕНИЕ СЛС</span>
+              <p class="font-sans text-sm text-neutral-300 leading-relaxed text-left">
+                Внутри зоны &gt; 1,80 КМЖ полностью блокируются любые пространственные сдвиги и воздействие субъектов локального сдвига (<a href="/sls" class="text-purple-300 hover:underline">СЛС / «Переписчиков»</a>).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- История обнаружения -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-neutral-500"></div>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">ИСТОРИЯ ОБНАРУЖЕНИЯ</h2>
+        </div>
+        <div class="bg-neutral-900/40 border border-neutral-800 border-l-2 border-l-amber-500 p-5 rounded text-sm text-neutral-300 text-left md:text-justify space-y-3">
+          <span class="font-mono text-xs font-bold text-amber-400 block">НОЯБРЬ 1978 ГОДА · ЭПИЦЕНТР ИНЦИДЕНТА-78 (СВЕРДЛОВСКАЯ ОБЛАСТЬ)</span>
+          <p>
+            Объект извлечён в ноябре 1978 года из эпицентра <a href="/about" class="text-amber-400 hover:underline">Инцидента-78</a> (закрытый полигон в Свердловской области) после неконтролируемого коллапса пространственной аномалии. На момент прибытия аварийной группы CCD в радиусе 300 м вокруг CCD-401 были обнаружены 19 военнослужащих оцепления, погибших от истощения и разрывов мышечной ткани при непрерывном повторении строевого шага. Стабилизация объекта и его транспортировка в «Территорию-1» выполнены под руководством <a href="/personnel/konstantin-shestakov" class="text-slate-200 hover:underline">д-ра К. А. Шестакова</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Приложение А -->
+      <section class="bg-purple-950/20 border border-purple-700/60 p-5 rounded font-mono text-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-900/50 pb-2">
+          <span class="text-purple-300 font-bold">ПРИЛОЖЕНИЕ А [ДОПУСК: УР. 6+ / АДМ / ОВР]</span>
+          <span class="text-purple-200 border border-purple-700 px-1.5 py-0.5 rounded bg-purple-950/60">ГРИФ: C-4</span>
+        </div>
+        <p class="text-neutral-200 font-sans text-sm leading-relaxed text-left md:text-justify">
+          Все стационарные стабилизаторы реальности (КМЖ), используемые в комплексах сети <a href="/territories" class="text-blue-400 hover:underline">«Территорий 1–199»</a> (включая контур <a href="/sapr" class="text-purple-300 hover:underline">САПР-7</a>), созданы на базе реверс-инжиниринга поля CCD-401, проведённого группой Шестакова в 1979–1984 гг. По закрытым замерам Отдела Науки за 2021–2026 гг., круглосуточная работа промышленных стабилизаторов «Территории-1» вызывает медленный фоновый дрейф метрики внутри комплекса (с <strong>1,00</strong> до <strong>1,034 КМЖ</strong> на Ярусах 03–05). Психологи ОВР фиксируют статистически значимый рост навязчивых ритуалов, сниженной эмоциональной гибкости и речевых повторов среди персонала со стажем службы в комплексе свыше 10 лет. Отключение стабилизаторов признано невозможным; сведения закрыты от сотрудников Ур. 1–5.
+        </p>
+      </section>
+
+      <!-- Кросс-хабовые связи дела -->
+      <section class="bg-neutral-950/80 border border-neutral-800 p-5 rounded font-mono text-xs space-y-3">
+        <span class="text-[10px] text-neutral-500 uppercase tracking-widest block">КРОСС-ХАБОВЫЙ КОНТУР ДЕЛА CCD-401</span>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="bg-cyan-950/20 border border-cyan-800/60 p-3 rounded">
+            <span class="text-cyan-400 font-bold block mb-1">ХАБ НАУКИ (ТЕКУЩИЙ)</span>
+            <span class="text-neutral-400 font-sans">Сверхвысокий КМЖ (до 3,80), безэлектронный контур Яруса 05, балласт из обеднённого свинца.</span>
+          </div>
+          <a href="/personnel/konstantin-shestakov" class="bg-rose-950/20 border border-rose-900/60 hover:border-rose-500 p-3 rounded transition-colors">
+            <span class="text-rose-400 font-bold block mb-1">ХАБ ОВР → Д-Р К. А. ШЕСТАКОВ</span>
+            <span class="text-neutral-300 font-sans">Личное дело архитектора систем КМЖ, руководившего извлечением объекта в 1978 г.</span>
+          </a>
+          <a href="/about" class="bg-slate-900/40 border border-slate-700 hover:border-slate-400 p-3 rounded transition-colors">
+            <span class="text-slate-300 font-bold block mb-1">ХАБ АДМ → ИНЦИДЕНТ-78 И ПАКТ</span>
+            <span class="text-neutral-300 font-sans">События ноября 1978 года, приведшие к подписанию Закрытого Пакта и созданию САПР-7.</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-neutral-800 flex flex-wrap gap-4">
+      <a href="/objects" class="font-mono text-sm text-neutral-500 hover:text-white transition-colors">← Реестр объектов</a>
+      <a href="/personnel/konstantin-shestakov" class="font-mono text-sm text-neutral-500 hover:text-slate-200 transition-colors">Личное дело д-ра К. А. Шестакова →</a>
+      <a href="/sls" class="font-mono text-sm text-neutral-500 hover:text-purple-400 transition-colors">Физика КМЖ и СЛС (SYS-012) →</a>
+    </div>
+
+  </div>
+</Layout>
