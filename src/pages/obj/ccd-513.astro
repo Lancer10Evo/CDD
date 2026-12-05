@@ -1,0 +1,188 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import DocHeader from '../../components/DocHeader.astro';
+---
+
+<Layout title="CCD | CCD-513 «Алая Хризантема»">
+
+  <div class="max-w-5xl mx-auto">
+
+    <DocHeader
+      complex="Т-01"
+      zone="ЯРУС 03 / ЗБС"
+      clearance="УР. 3+"
+      threatClass="ГАЛИЛЕСУС"
+      recipient="НАУКА / ПРОСВЕЩЕНИЕ"
+      indexC="C-1"
+    />
+
+    <div class="mb-10 border-b border-neutral-800 pb-6 relative overflow-hidden">
+      <div class="absolute top-0 right-0 opacity-10 pointer-events-none select-none font-mono text-5xl sm:text-7xl md:text-8xl font-bold text-red-600">
+        CCD-513
+      </div>
+      <div class="flex items-center gap-3 mb-3 relative z-10 flex-wrap">
+        <span class="bg-blue-900/50 text-blue-400 border border-blue-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ГАЛИЛЕСУС</span>
+        <span class="bg-neutral-800 text-neutral-400 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">CCD-513</span>
+        <span class="bg-red-950/40 text-red-300 border border-red-900/50 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ЯРУС 03 · ЗБС</span>
+        <span class="bg-neutral-900 text-neutral-400 border border-neutral-700 px-2 py-0.5 text-[10px] font-mono tracking-widest rounded">ПРОЕКТ «ХРИЗАНТЕМА»</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl break-words font-mono font-bold text-white uppercase tracking-tight relative z-10">«Алая Хризантема»</h1>
+      <p class="text-neutral-500 font-mono mt-2 text-sm relative z-10">
+        Изъятие: <a href="/boris-7" class="text-red-400 hover:underline">МОГ «Борис-7»</a> / <a href="/rudolf-5" class="text-purple-400 hover:underline">МОГ «Рудольф-5»</a> (19.04.2020) · Кураторство: Отдел Науки / Отдел Просвещения · Связанный объект: <a href="/obj/ccd-512" class="text-rose-400 hover:underline">CCD-512</a>
+      </p>
+    </div>
+
+    <div class="space-y-10 relative z-10 text-neutral-300 font-sans leading-relaxed">
+
+      <!-- Особые условия содержания -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-red-500"></div>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">ОСОБЫЕ УСЛОВИЯ СОДЕРЖАНИЯ</h2>
+        </div>
+        <div class="space-y-4 text-left md:text-justify">
+          <p>
+            CCD-513 размещён в герметичном кварцевом цилиндре в центре изолированного помещения размером 13 × 13 м на Ярусе 03 (ЗБС), окружённого необитаемыми техническими буферными отсеками. Поскольку стандартные бетонные и стальные перегородки не экранируют аномальное поле, основным средством сдерживания является буферный периметр радиусом 6 м (обозначен красной разметкой).
+          </p>
+          <p>
+            Постоянное нахождение персонала в радиусе ближе 6,5 м от объекта запрещено. Техническое обслуживание камеры выполняется дистанционными манипуляторами. В исключительных случаях допускается кратковременный вход сотрудников Ур. 3+ строго по двое, с обязательным внешним таймером и пределом экспозиции не более 4 минут; входить в зону поражения в состоянии усталости, стресса или болевого синдрома запрещено. При признаках активации объекта (покраснение центра соцветия) помещение немедленно покидается.
+          </p>
+        </div>
+
+        <!-- Параметры сдерживания -->
+        <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-xs text-center">
+          <div class="bg-neutral-900/50 border border-neutral-800 p-3 rounded">
+            <span class="text-[9px] text-neutral-500 block">КАМЕРА ЗБС</span>
+            <span class="text-base font-bold text-white">13 × 13 м</span>
+          </div>
+          <div class="bg-neutral-900/50 border border-neutral-800 p-3 rounded">
+            <span class="text-[9px] text-neutral-500 block">БУФЕР / ЗАПРЕТ</span>
+            <span class="text-base font-bold text-red-400">6 м / 6,5 м</span>
+          </div>
+          <div class="bg-neutral-900/50 border border-neutral-800 p-3 rounded">
+            <span class="text-[9px] text-neutral-500 block">РАДИУС ПОЛЯ</span>
+            <span class="text-base font-bold text-amber-400">5,5 м</span>
+          </div>
+          <div class="bg-neutral-900/50 border border-neutral-800 p-3 rounded">
+            <span class="text-[9px] text-neutral-500 block">ЛИМИТ ВХОДА</span>
+            <span class="text-base font-bold text-blue-400">≤ 4 МИН (×2)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Описание -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-rose-500"></div>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">ОПИСАНИЕ</h2>
+        </div>
+        <div class="space-y-4 text-left md:text-justify">
+          <p>
+            CCD-513 представляет собой корневой экземпляр садовой хризантемы (<em>Chrysanthemum × morifolium</em>) в металлическом транспортном контейнере со стерильным минеральным субстратом. Растение не нуждается в поливе и освещении и не проявляет признаков увядания.
+          </p>
+          <p>
+            В отсутствие людей в радиусе действия объект находится в состоянии покоя: лепестки имеют тусклый пепельно-белый оттенок и частично сомкнуты. При появлении живого человека в радиусе 5,5 м (зрительный и обонятельный контакт не требуются; фото- и видеонаблюдение безопасны) объект в течение 40–90 секунд активируется. От центра бутона к краям лепестков распространяется насыщенное алое окрашивание, интенсивность которого прямо коррелирует с уровнем стресса, кортизола и катехоламинов у субъекта. При удалении людей цветок возвращается к пепельно-белому состоянию за 18–24 часа.
+          </p>
+          <p>
+            Аномальное воздействие CCD-513 носит накопительный нейрокогнитивный характер и проходит три стадии (на животных эффект выражен слабо и ограничивается лёгкой заторможенностью):
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
+            <div class="bg-blue-950/15 border border-blue-900/40 p-4 rounded space-y-2">
+              <span class="text-blue-400 font-bold block">1. СТАДИЯ I (2–12 МИН) · «АНЕСТЕЗИЯ»</span>
+              <p class="font-sans text-sm text-neutral-300 leading-relaxed text-left">
+                У субъекта полностью купируются страх, тревога, паника и субъективное восприятие физической боли. Пульс стабилизируется в диапазоне 58–65 уд./мин, речь становится ровной, решения — предельно расчётливыми. Моторика и когнитивные функции сохранены полностью.
+              </p>
+            </div>
+            <div class="bg-amber-950/15 border border-amber-900/40 p-4 rounded space-y-2">
+              <span class="text-amber-400 font-bold block">2. СТАДИЯ II (12–45 МИН) · «ИНСТРУМЕНТАЛЬНАЯ АБУЛИЯ»</span>
+              <p class="font-sans text-sm text-neutral-300 leading-relaxed text-left">
+                Подавление затрагивает всю эмоционально-волевую сферу, включая инстинкт самосохранения, голод и усталость. Субъект теряет собственную инициативу, но безупречно и без сопротивления выполняет последнюю чёткую устную инструкцию, игнорируя травмы, кровопотерю или прямую угрозу жизни.
+              </p>
+            </div>
+            <div class="bg-red-950/20 border border-red-900/60 p-4 rounded space-y-2">
+              <span class="text-red-400 font-bold block">3. СТАДИЯ III (&gt; 45 МИН / &gt; 90 МИН ЗА 7 СУТ) · «ЭМОЦИОНАЛЬНОЕ ВЫГОРАНИЕ»</span>
+              <p class="font-sans text-sm text-neutral-300 leading-relaxed text-left">
+                Необратимое уплощение психики. После вывода из зоны действия субъект сохраняет фактическую память (имена, навыки, биографию), но навсегда утрачивает эмоциональную связь с воспоминаниями и личную мотивацию. Без внешних команд пострадавший остаётся неподвижным вплоть до истощения. Стандартные <a href="/amnestics" class="text-amber-400 hover:underline">амнезиаки Отдела Просвещения</a> неэффективны; длительная клиническая реабилитация даёт частичное восстановление менее чем в 15% случаев.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- История обнаружения -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-px bg-neutral-500"></div>
+          <h2 class="text-lg sm:text-xl md:text-2xl break-words font-mono font-bold text-white uppercase tracking-wider">ИСТОРИЯ ОБНАРУЖЕНИЯ</h2>
+        </div>
+        <div class="bg-neutral-900/40 border border-neutral-800 border-l-2 border-l-red-500 p-5 rounded text-sm text-neutral-300 text-left md:text-justify space-y-3">
+          <span class="font-mono text-xs font-bold text-red-400 block">19.04.2020 · ИЗЪЯТИЕ НА МЕСТЕ ЛИКВИДИРОВАННОЙ БИОЛАБОРАТОРИИ WSO</span>
+          <p>
+            Объект изъят 19.04.2020 оперативной группой <a href="/boris-7" class="text-red-400 hover:underline">МОГ «Борис-7»</a> при поддержке аналитиков <a href="/rudolf-5" class="text-purple-400 hover:underline">МОГ «Рудольф-5»</a> на территории сгоревшего промышленного ангара в [СВЕДЕНИЯ СКРЫТЫ ОВР], использовавшегося в качестве нелегальной лаборатории <a href="/wso" class="text-slate-300 hover:underline">Синдиката WSO</a>. Пожар был инициирован самой группой зачистки WSO перед отходом.
+          </p>
+          <p>
+            В ходе осмотра подвального сейфа обнаружен уцелевший контейнер с CCD-513 (маркировка на корпусе: <span class="font-mono text-xs text-rose-300 bg-rose-950/40 px-1.5 py-0.5 rounded border border-rose-900/50">«ПРОЕКТ ХРИЗАНТЕМА // ОБРАЗЕЦ С-04 // РЕЗЕРВ КОРПУСА "ПЕПЕЛ"»</span>). В соседнем отсеке найдены тела троих бойцов охраны лаборатории: судя по характеру ожогов и позам, они спокойно стояли на постах с оружием на изготовке до полного отравления угарным газом, не предприняв попытки покинуть горящее помещение.
+          </p>
+        </div>
+      </section>
+
+      <!-- Приложение А и Приложение Б -->
+      <section class="space-y-4">
+
+        <!-- Приложение А -->
+        <div class="bg-amber-950/15 border border-amber-800/50 p-5 rounded font-mono text-xs space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-900/40 pb-2">
+            <span class="text-amber-400 font-bold">ПРИЛОЖЕНИЕ А [ДОПУСК: УР. 5+ / ОВР]</span>
+            <span class="text-amber-300 border border-amber-800 px-1.5 py-0.5 rounded bg-amber-950/40">ГРИФ: C-2</span>
+          </div>
+          <p class="text-neutral-300 font-sans text-sm leading-relaxed text-left md:text-justify">
+            В ходе закрытых консультаций перебежчик WSO <a href="/personnel/mria-kovalskikh" class="text-rose-400 hover:underline">д-р М. Ковальских</a> подтвердила, что CCD-513 являлся параллельной разработкой той же теневой лаборатории, где был создан <a href="/obj/ccd-512" class="text-rose-300 hover:underline">CCD-512</a>. Целью проекта было подавление паники и дезертирства среди штрафного авангарда <a href="/wso#directorates" class="text-green-400 hover:underline">«Меченые» (Корпус «Пепел»)</a> перед вводом в пространственные зоны уровня L-4. Проект был признан условно провальным из-за необратимого перехода личного состава в Стадию III.
+          </p>
+        </div>
+
+        <!-- Приложение Б -->
+        <div class="bg-red-950/20 border border-red-800/60 p-5 rounded font-mono text-xs space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-red-900/50 pb-2">
+            <span class="text-red-400 font-bold">ПРИЛОЖЕНИЕ Б [11.09.2021 · ПРОТОКОЛ ВЕРИФИКАЦИИ | ДОПУСК: УР. 5+ / ОВР]</span>
+            <span class="text-red-300 border border-red-800 px-1.5 py-0.5 rounded bg-red-950/50">ГРИФ: C-3</span>
+          </div>
+          <p class="text-neutral-200 font-sans text-sm leading-relaxed text-left md:text-justify">
+            11.09.2021 с санкции <a href="/personnel/konstantin-shestakov" class="text-slate-200 hover:underline">д-ра К. А. Шестакова</a> и под наблюдением ОВР проведён контрольный тест на устойчивость старшего методиста <a href="/personnel/artur-kovalskikh" class="text-amber-400 hover:underline">д-ра А. Ковальских (позывной «Штиль»)</a> к нейроаномалиям происхождения WSO. В течение 10 минут нахождения субъекта на дистанции 3 м от CCD-513 (при предварительно созданной стрессовой нагрузке) объект сохранял полную пепельно-белую окраску и не перешёл в активную фазу; изменений на ЭЭГ и в пульсе А. Ковальских не зафиксировано.
+          </p>
+          <p class="text-xs font-mono text-rose-200/90 bg-black/60 p-3 rounded border border-red-900/50">
+            <strong class="text-red-400">ЗАКЛЮЧЕНИЕ ОВР:</strong> подтверждена глубокая «когнитивная глухота» субъекта; происхождение феномена (последствие контакта со <a href="/sls" class="text-purple-400 hover:underline">СЛС</a> либо скрытая обработка ранним прототипом серии «Хризантема» в период службы в WSO) остаётся предметом закрытого наблюдения.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- Кросс-хабовые связи дела -->
+      <section class="bg-neutral-950/80 border border-neutral-800 p-5 rounded font-mono text-xs space-y-3">
+        <span class="text-[10px] text-neutral-500 uppercase tracking-widest block">КРОСС-ХАБОВЫЙ КОНТУР ДЕЛА CCD-513</span>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <a href="/obj/ccd-512" class="bg-cyan-950/20 border border-cyan-800/60 hover:border-cyan-400 p-3 rounded transition-colors">
+            <span class="text-cyan-400 font-bold block mb-1">ХАБ НАУКИ → CCD-512</span>
+            <span class="text-neutral-300 font-sans">«Невинная Астра» — парная разработка той же лаборатории WSO (противоположный вектор паники).</span>
+          </a>
+          <a href="/personnel/artur-kovalskikh" class="bg-rose-950/20 border border-rose-900/60 hover:border-rose-500 p-3 rounded transition-colors">
+            <span class="text-rose-400 font-bold block mb-1">ХАБ ОВР → ТЕСТ «ШТИЛЯ»</span>
+            <span class="text-neutral-300 font-sans">Верификация 11.09.2021 (PER-001 / PER-003) и гипотеза о раннем прототипе «Хризантемы».</span>
+          </a>
+          <a href="/wso#directorates" class="bg-slate-900/40 border border-slate-700 hover:border-slate-400 p-3 rounded transition-colors">
+            <span class="text-slate-300 font-bold block mb-1">ДАМП WSO → КОРПУС «ПЕПЕЛ»</span>
+            <span class="text-neutral-300 font-sans">Резерв для подавления паники у «Меченых» перед заходом в зоны L-4 (отдел «Трофей»).</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-neutral-800 flex flex-wrap gap-4">
+      <a href="/objects" class="font-mono text-sm text-neutral-500 hover:text-white transition-colors">← Реестр объектов</a>
+      <a href="/obj/ccd-512" class="font-mono text-sm text-neutral-500 hover:text-rose-400 transition-colors">Парное досье CCD-512 →</a>
+      <a href="/personnel/artur-kovalskikh" class="font-mono text-sm text-neutral-500 hover:text-amber-400 transition-colors">Личное дело «Штиля» (PER-001) →</a>
+    </div>
+
+  </div>
+</Layout>
